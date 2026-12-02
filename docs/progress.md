@@ -2,6 +2,11 @@
 
 Newest first. What was done, what's next, blockers.
 
+## 2026-12-02 — New logo
+
+- New mark (thin globe, layers of sky, a plane lifting out of them) and a one-line wordmark: site header,
+  favicon, app icon, `logo.svg`/`logo.png`, link-preview image. No copy, data or results changed.
+
 ## 2026-11-13 — Website ready for the Conrad judges (checklist of 37 items)
 
 **Done**

@@ -38,14 +38,24 @@ const QUICK = ["/map", "/now", "/3d", "/how-it-works", "/results"];
 const isOn = (path: string, href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 const two = (n: number) => String(n).padStart(2, "0");
 
-/** The mark: a plane (red) and its short trail above the humid layer (teal). */
+/** The mark: layers of sky inside a thin globe, and a plane (red) lifting out of them. */
 export function Mark() {
   return (
-    <svg class="mark" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true">
-      <path class="mk-trail" d="M9 4h14" />
-      <circle class="mk-plane" cx="26" cy="4" r="2.1" />
-      <path class="mk-layer" d="M2 10.5h26" />
-      <path class="mk-low" d="M2 16.5h17" />
+    <svg class="mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+      <path class="mk-ring" d="M58.74 28.24A27 27 0 1 1 55.61 18.91" />
+      <path class="mk-path" d="M5 40.8C27.2 40.6 36.6 21.4 59 21.4A1.6 1.6 0 0 1 59 24.6C37.6 24.6 27.6 41.4 5 41.2Z" />
+      <path class="mk-layer" d="M9.6 47C29 47 38.5 31.4 59 31.4" />
+      <path class="mk-low" d="M14.4 52.4C31 52.4 40 40 57.8 40" />
+      <circle class="mk-plane" cx="59.4" cy="23" r="3.6" />
+    </svg>
+  );
+}
+
+/** The name, drawn as one fine line (the A has no bar, like a climbing wing). */
+export function Wordmark() {
+  return (
+    <svg class="wm" viewBox="0 -1 358 42" aria-hidden="true">
+      <path d="M26.4 8.2C24.4 3.4 19.6 1 14.4 1 8 1 2.6 4.4 2.6 10.4 2.6 22 27.4 16.6 27.4 29.2 27.4 35.6 21.6 39 14.8 39 8.6 39 3.2 36.4 1 30.8 M52 1.05H82M67 1.05V40 M107 40V1.05H121a11 11 0 0 1 0 22H107M120.5 23L133.5 40 M154 40L171 1.6 188 40 M210 1.05H240M225 1.05V40 M265 0V25a14 14 0 0 0 28 0V0 M319 40V2.4L338 28 357 2.4V40" />
     </svg>
   );
 }
@@ -133,7 +143,7 @@ export function Header() {
         <div class="wrap header-row">
           <a href="/" class="wordmark" aria-label="STRATUM home">
             <Mark />
-            <b>STRATUM</b>
+            <Wordmark />
           </a>
           <nav class="quick" aria-label="Shortcuts">
             {QUICK.map((href) => {

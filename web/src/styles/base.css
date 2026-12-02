@@ -543,13 +543,16 @@ main {
   gap: 12px;
   white-space: nowrap;
 }
-.wordmark b {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-stretch: 112%;
-  font-size: 15.5px;
-  letter-spacing: 0.3em;
-  line-height: 1;
+.wm {
+  display: block;
+  height: 16px;
+  width: auto;
+  overflow: visible;
+}
+.wm path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.3;
 }
 .mark {
   flex: none;
@@ -557,35 +560,38 @@ main {
 }
 .mark path {
   fill: none;
-  stroke-linecap: square;
-}
-.mk-trail {
   stroke: var(--ink);
-  stroke-width: 1.4;
-  stroke-dasharray: 2.5 2.5;
-  opacity: 0.7;
+  stroke-linecap: round;
+}
+.mk-ring {
+  stroke-width: 2;
+}
+.mark .mk-path {
+  fill: var(--ink);
+  stroke-width: 0.5;
+}
+.mk-layer {
+  stroke-width: 1.7;
+  opacity: 0.55;
+}
+.mk-low {
+  stroke-width: 1.5;
+  opacity: 0.3;
 }
 .mk-plane {
   fill: var(--red);
-}
-.mk-layer {
-  stroke: var(--teal);
-  stroke-width: 2.6;
-}
-.mk-low {
-  stroke: var(--ink);
-  stroke-width: 1.4;
-  opacity: 0.45;
 }
 .wordmark:hover .mk-plane {
   animation: mk-fly 1.6s var(--ease) both;
 }
 @keyframes mk-fly {
   0% {
-    transform: translate(-22px, 6.5px);
+    transform: translate(-54px, 18px);
+    opacity: 0;
   }
   45% {
-    transform: translate(-10px, 6.5px);
+    transform: translate(-26px, 9px);
+    opacity: 1;
   }
   100% {
     transform: none;
@@ -1053,9 +1059,8 @@ main {
   .header-tools {
     gap: 6px;
   }
-  .wordmark b {
-    font-size: 13.5px;
-    letter-spacing: 0.22em;
+  .wm {
+    height: 13px;
   }
   .wordmark {
     gap: 9px;
