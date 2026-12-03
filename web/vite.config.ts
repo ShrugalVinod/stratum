@@ -25,6 +25,25 @@ function preloadFonts(): Plugin {
   };
 }
 
+// In development there is no Worker: the film is joined from its parts here, by the same code.
+function devFilm(): Plugin {
+  return {
+    name: "stratum-dev-film",
+    configureServer(server) {
+      server.middlewares.use("/film", async (req, res, next) => {
+        const m = /^\/([\w-]+)\.mp4/.exec(req.url ?? "");
+        if (!m) return next();
+        const { film, partName } = await import("./worker/film.js");
+        const { readFile } = await import("node:fs/promises");
+        const r: Response = film(m[1]!, new Request("http://x/", { method: req.method, headers: req.headers.range ? { range: req.headers.range } : {} }), async (name: string, n: number) => new Uint8Array(await readFile(`public/film/${partName(name, n)}`)));
+        res.writeHead(r.status, Object.fromEntries(r.headers));
+        if (r.body) for await (const chunk of r.body as unknown as AsyncIterable<Uint8Array>) { if (res.destroyed) break; res.write(chunk); }
+        res.end();
+      });
+    },
+  };
+}
+
 // In development there is no Worker. By default /api/live comes from the deployed site (with
 // aircraft types and routes); with STRATUM_LOCAL_LIVE=1 it is answered here like
 // worker/index.js does (OpenSky for India, anonymous, cached 10 min, like the `live` Action's
@@ -81,7 +100,7 @@ const fromSite = {
 
 // `base` is set per host at deploy time (e.g. "/" for Cloudflare Pages).
 export default defineConfig({
-  plugins: [preact(), preloadFonts(), devLiveApi()],
+  plugins: [devFilm(), preact(), preloadFonts(), devLiveApi()],
   base: BASE,
   server: { proxy: process.env.STRATUM_LOCAL_LIVE === "1" ? fromSite : { ...fromSite, "/api/live": { target: SITE, changeOrigin: true } } },
   preview: { proxy: { ...fromSite, "/api/live": { target: SITE, changeOrigin: true } } },

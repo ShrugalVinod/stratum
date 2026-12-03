@@ -4,9 +4,11 @@ Newest first. What was done, what's next, blockers.
 
 ## 2026-12-03 — The film is on Home
 
-- Innovation Video on YouTube (id ssClGwkOsmw): the film's own opening screen (Earth, logo drawing on,
-  "Play the film") near the top of Home opens the player in place (youtube-nocookie, loaded only after the click), plus a YouTube link.
-  Copy and id in `site.film`; `site.videoUrl` is gone.
+- The Innovation Video plays inside Home, hosted on this site: the film's own opening screen, then click or Space
+  to pause, arrows to skip, F for full screen, R to restart; nothing is downloaded before play. A link below goes
+  to YouTube (id ssClGwkOsmw). `FilmPlayer.tsx`, `site.film`.
+- Workers assets are limited to 25 MB a file, so each version (1920 px, 128 MB; phones 854 px, 33 MB) is kept as
+  2 MB parts in `web/public/film/` and joined with byte ranges by `web/worker/film.js` (tests/film.test.ts).
 - Tab icon: browsers kept the old one, so the icons have new file names (`icon-v2.svg`, `icon-48-v2.png`,
   `icon-512-v2.png`), `favicon.ico` exists, and the service worker cache is v4.
 

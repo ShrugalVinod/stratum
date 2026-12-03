@@ -12,31 +12,119 @@ const LETTERS = [
   "M319 40V2.4L338 28 357 2.4V40",
 ];
 
-/** the film's own opening screen; YouTube is contacted only after the visitor presses play */
+type FsVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+
+/** the film, behaving like the film's own page: its opening screen, then click or Space to pause */
 export function FilmPlayer() {
-  const [on, setOn] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [paused, setPaused] = useState(false);
   const [seen, setSeen] = useState(false);
+  const [broken, setBroken] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  const video = useRef<FsVideo>(null);
+  const bar = useRef<HTMLElement>(null);
+  const inView = useRef(false);
   const f = site.film;
+
   useEffect(() => {
     if (!box.current || typeof IntersectionObserver === "undefined") return setSeen(true);
-    const o = new IntersectionObserver(([e]) => e?.isIntersecting && (setSeen(true), o.disconnect()), { threshold: 0.35 });
+    const o = new IntersectionObserver(
+      ([e]) => {
+        inView.current = !!e && e.intersectionRatio >= 0.35;
+        if (inView.current) setSeen(true);
+        else if (e && !e.isIntersecting) video.current?.pause(); // scrolled away: the film waits
+      },
+      { threshold: [0, 0.35] },
+    );
     o.observe(box.current);
     return () => o.disconnect();
   }, []);
+
+  const start = () => {
+    const v = video.current;
+    if (!v) return;
+    if (!v.src) v.src = innerWidth < 800 && devicePixelRatio * innerWidth < 1700 ? f.small : f.src; // nothing is downloaded before this
+    setStarted(true);
+    void v.play().catch(() => undefined);
+    box.current?.focus({ preventScroll: true });
+  };
+  const toggle = () => {
+    const v = video.current;
+    if (!v) return;
+    if (v.paused) void v.play().catch(() => undefined);
+    else v.pause();
+  };
+  const full = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else if (box.current?.requestFullscreen) void box.current.requestFullscreen().catch(() => undefined);
+    else video.current?.webkitEnterFullscreen?.();
+  };
+
+  useEffect(() => {
+    if (!started) return;
+    const key = (e: KeyboardEvent) => {
+      const v = video.current;
+      const t = e.target as HTMLElement | null;
+      if (!v || e.metaKey || e.ctrlKey || e.altKey || !(inView.current || document.fullscreenElement)) return;
+      if (t && (t.closest("input,textarea,select,a,dialog") || (t.closest("button") && !box.current?.contains(t)))) return;
+      const k = e.key.toLowerCase();
+      if (k === " ") toggle();
+      else if (k === "f") full();
+      else if (k === "r") v.currentTime = 0;
+      else if (k === "arrowright") v.currentTime = Math.min(v.duration || 0, v.currentTime + 5);
+      else if (k === "arrowleft") v.currentTime = Math.max(0, v.currentTime - 5);
+      else return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    };
+    window.addEventListener("keydown", key, true);
+    return () => window.removeEventListener("keydown", key, true);
+  }, [started]);
+
   return (
     <figure class="j-film">
-      <div ref={box} class={`j-gate${seen ? " seen" : ""}${on ? " on" : ""}`}>
-        {on ? (
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${f.id}?autoplay=1&rel=0&playsinline=1`}
-            title={f.title}
-            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          />
-        ) : (
-          <button type="button" class="j-start" onClick={() => setOn(true)} aria-label={`Play the film: ${f.title}`}>
+      <div ref={box} tabIndex={-1} class={`j-gate${seen ? " seen" : ""}${started ? " on" : ""}${paused ? " paused" : ""}`}>
+        <video
+          ref={video}
+          preload="none"
+          playsInline
+          aria-label={f.title}
+          onClick={toggle}
+          onPlay={() => setPaused(false)}
+          onPause={() => setPaused(true)}
+          onEnded={() => {
+            setStarted(false);
+            if (document.fullscreenElement) void document.exitFullscreen();
+          }}
+          onError={() => started && setBroken(true)}
+          onTimeUpdate={(e) => {
+            const v = e.currentTarget;
+            if (bar.current) bar.current.style.width = `${((100 * v.currentTime) / (v.duration || 1)).toFixed(2)}%`;
+          }}
+        />
+        <span class="j-paused" aria-hidden="true">
+          Paused
+        </span>
+        <div
+          class="j-bar"
+          aria-hidden="true"
+          onClick={(e) => {
+            const v = video.current;
+            const r = e.currentTarget.getBoundingClientRect();
+            if (v?.duration) v.currentTime = ((e.clientX - r.left) / r.width) * v.duration;
+          }}
+        >
+          <i ref={bar} />
+        </div>
+        {started && (
+          <button type="button" class="j-full" onClick={full} aria-label="Full screen">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+          </button>
+        )}
+        {broken && <p class="j-broken">The film did not load. The YouTube link below has it too.</p>}
+          <button type="button" class="j-start" onClick={start} tabIndex={started ? -1 : 0} aria-hidden={started} aria-label={`Play the film: ${f.title}`}>
             <img src={f.poster} width={2240} height={1260} alt="" loading="lazy" decoding="async" />
             <span class="j-veil" aria-hidden="true">
               <svg class="j-mark" viewBox="0 0 64 64">
@@ -54,16 +142,15 @@ export function FilmPlayer() {
               <span class="j-tag">A short film</span>
               <span class="j-go">Play the film</span>
               <span class="j-hint">
-                Headphones on.<span> &nbsp; F full screen &nbsp;·&nbsp; Space pause &nbsp;·&nbsp; ← → skip</span>
+                Headphones on.<span> &nbsp; F full screen &nbsp;·&nbsp; Space pause &nbsp;·&nbsp; ← → skip &nbsp;·&nbsp; R restart</span>
               </span>
             </span>
           </button>
-        )}
       </div>
       <figcaption class="wrap">
-        <span class="mono-s">{f.length} · nothing loads from YouTube until you press play</span>
+        <span class="mono-s">{f.length} · with sound · click or Space to pause</span>
         <a class="link" href={`https://www.youtube.com/watch?v=${f.id}`} target="_blank" rel="noopener noreferrer">
-          Watch on YouTube ↗
+          Or watch it on YouTube ↗
         </a>
       </figcaption>
     </figure>

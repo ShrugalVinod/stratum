@@ -15,8 +15,11 @@
 //   per 10 min per Cloudflare location). Only callsign, type, position, level, track and speed
 //   reach the browser: no ICAO24 address, nothing is stored.
 //
+// * /film/<name>.mp4  the film, joined from 2 MB parts (worker/film.js) with byte ranges.
+//
 // Everything else is the static site (wrangler.jsonc: assets, single-page fallback).
 
+import { film, partName } from "./film.js";
 import { cell, fromReadsb, merge, outlookStale, scheduleStale, USER_AGENT } from "./live.js";
 
 const RAW = "https://raw.githubusercontent.com/ShrugalVinod/stratum/";
@@ -39,6 +42,13 @@ export default {
     if (req.method === "GET" && url.pathname.startsWith("/data/report/")) return branchFile(url, "report", env, ctx);
     if (req.method === "GET" && url.pathname.startsWith("/data/schedule/")) return branchFile(url, "schedule", env, ctx);
     if (req.method === "GET" && url.pathname === "/api/live") return live(url, env, ctx);
+    const f = /^\/film\/([\w-]+)\.mp4$/.exec(url.pathname);
+    if (f && (req.method === "GET" || req.method === "HEAD"))
+      return film(f[1], req, async (name, n) => {
+        const r = await env.ASSETS.fetch(new URL(`/film/${partName(name, n)}`, url));
+        if (!r.ok) throw new Error(`part ${n}: ${r.status}`);
+        return new Uint8Array(await r.arrayBuffer());
+      });
     return env.ASSETS.fetch(req);
   },
 };
