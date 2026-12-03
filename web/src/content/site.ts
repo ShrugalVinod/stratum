@@ -12,8 +12,13 @@ export const site = {
     "Some of the white lines planes leave in the sky spread into cloud that lasts for hours and warms the planet. STRATUM predicts which flights over India will make them, checks those forecasts against satellite images, and suggests flying 2,000 ft higher or lower only where that would help.",
   email: "aerospaceonyx@gmail.com" as string | null, // team email (17 Oct 2026) → shown on Contact
   paperPdf: "/STRATUM_Research_Protocol_v1.2.pdf",
-  // the Innovation Video (YouTube embed URL, e.g. https://www.youtube-nocookie.com/embed/<id>); shown on Home once set
-  videoUrl: null as string | null,
+  // the Innovation Video (uploaded 3 Dec 2026): plays inside Home after a click, with a link to YouTube
+  film: {
+    id: "ssClGwkOsmw",
+    title: "STRATUM: Move the plane. Lose the cloud.",
+    poster: "/img/film_poster.webp",
+    length: "3:55",
+  },
 };
 
 export const whyCards = [

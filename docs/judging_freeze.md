@@ -4,7 +4,7 @@ Judging runs from 7 Jan to 16 Feb 2027; the Innovation Summit is 21 to 24 Apr 20
 the Innovation Brief and the video must show the same thing for that whole time.
 
 ## Before submitting (by 5 Jan 2027)
-1. Last content changes in: team photo, video URL (`site.videoUrl`), final numbers.
+1. Last content changes in: team photo, video URL (`site.film`, set 3 Dec 2026), final numbers.
 2. Check that the site, brief and video match: every number, name, satellite (Meteosat-9),
    date, price and claim. `npm run numbers` (in `web/`) lists every number on the site.
 3. `make check` and `npm test && npm run e2e` in `web/` pass.

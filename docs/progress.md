@@ -2,6 +2,14 @@
 
 Newest first. What was done, what's next, blockers.
 
+## 2026-12-03 — The film is on Home
+
+- Innovation Video on YouTube (id ssClGwkOsmw): the film's own opening screen (Earth, logo drawing on,
+  "Play the film") near the top of Home opens the player in place (youtube-nocookie, loaded only after the click), plus a YouTube link.
+  Copy and id in `site.film`; `site.videoUrl` is gone.
+- Tab icon: browsers kept the old one, so the icons have new file names (`icon-v2.svg`, `icon-48-v2.png`,
+  `icon-512-v2.png`), `favicon.ico` exists, and the service worker cache is v4.
+
 ## 2026-12-02 — New logo
 
 - New mark (thin globe, layers of sky, a plane lifting out of them) and a one-line wordmark: site header,

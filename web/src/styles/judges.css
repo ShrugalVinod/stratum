@@ -331,13 +331,188 @@
   color: var(--muted);
 }
 
-/* the video slot on Home */
-.j-video {
-  aspect-ratio: 16 / 9;
+/* the film on Home: the film's own opening screen, then the player in the same place */
+.j-film-sec {
+  scroll-margin-top: 70px;
+}
+.j-film {
+  margin: 0;
+}
+.j-gate {
+  position: relative;
   width: 100%;
+  height: clamp(440px, 56.25vw, calc(100svh - 72px));
+  background: #05080e;
+  overflow: hidden;
+}
+.j-gate iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   border: 0;
-  border-radius: 4px;
-  background: var(--card);
+  background: #000;
+}
+.j-start {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #05080e;
+  cursor: pointer;
+  text-align: center;
+}
+.j-start img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: j-breathe 26s ease-in-out infinite alternate;
+}
+@keyframes j-breathe {
+  to {
+    transform: scale(1.06);
+  }
+}
+.j-veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(90% 90% at 50% 50%, rgb(5 8 14 / 0.35), #05080e 92%);
+}
+.j-mark {
+  width: clamp(64px, 7.4vw, 124px);
+  height: auto;
+  overflow: visible;
+}
+.j-word {
+  width: clamp(260px, 38vw, 640px);
+  height: auto;
+  margin-top: clamp(22px, 3vw, 48px);
+  overflow: visible;
+}
+.j-mark path,
+.j-word path {
+  fill: none;
+  stroke: #f6f3ec;
+}
+.j-word path {
+  stroke: #fff;
+  stroke-width: 2.05;
+}
+.j-mark .fl {
+  fill: #f6f3ec;
+  stroke: none;
+  clip-path: inset(-10% 100% -10% -5%);
+}
+.j-mark .pl {
+  fill: #ff5a5f;
+  opacity: 0;
+  filter: drop-shadow(0 0 7px rgb(255 90 95 / 0.85));
+}
+.j-gate .dr {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.j-gate.seen .dr {
+  animation: j-draw 2.2s cubic-bezier(0.5, 0, 0.15, 1) both;
+  animation-delay: calc(0.35s + var(--i, 0) * 0.11s);
+}
+.j-gate.seen .fl {
+  animation: j-wipe 1.5s cubic-bezier(0.5, 0, 0.15, 1) 0.8s both;
+}
+.j-gate.seen .pl {
+  animation: j-plane 1.5s cubic-bezier(0.5, 0, 0.15, 1) 0.8s both;
+}
+@keyframes j-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes j-wipe {
+  to {
+    clip-path: inset(-10% -10% -10% -5%);
+  }
+}
+@keyframes j-plane {
+  0% {
+    opacity: 0;
+    transform: translate(-54px, 18px);
+  }
+  25% {
+    opacity: 1;
+  }
+  55% {
+    transform: translate(-25px, 9px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.j-tag {
+  margin-top: 24px;
+  color: #ffb36b;
+  font: italic 300 clamp(18px, 2vw, 30px) / 1.3 "Iowan Old Style", "Newsreader Variable", Palatino, Georgia, serif;
+}
+.j-go {
+  margin-top: clamp(26px, 3.4vw, 48px);
+  padding: 17px 22px 17px 28px;
+  border: 1px solid rgb(220 235 255 / 0.35);
+  background: rgb(0 0 0 / 0.35);
+  color: #fff;
+  font: 500 11px/1 "SF Mono", Menlo, var(--font-mono, monospace);
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s;
+}
+.j-start:hover .j-go,
+.j-start:focus-visible .j-go {
+  background: #fff;
+  color: #05080e;
+}
+.j-hint {
+  margin-top: 26px;
+  color: #aab2c0;
+  font: 400 11px/1.9 "SF Mono", Menlo, var(--font-mono, monospace);
+  letter-spacing: 0.04em;
+}
+.j-film figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 18px;
+  color: var(--muted);
+}
+@media (max-width: 700px) {
+  .j-hint span {
+    display: none;
+  }
+  .j-gate.on {
+    height: auto;
+    aspect-ratio: 2940 / 1846;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .j-start img,
+  .j-gate.seen :is(.dr, .fl, .pl) {
+    animation: none;
+  }
+  .j-gate .dr {
+    stroke-dashoffset: 0;
+  }
+  .j-mark .fl {
+    clip-path: none;
+  }
+  .j-mark .pl {
+    opacity: 1;
+  }
 }
 
 /* hover definitions */
