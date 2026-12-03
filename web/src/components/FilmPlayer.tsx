@@ -12,6 +12,21 @@ const LETTERS = [
   "M319 40V2.4L338 28 357 2.4V40",
 ];
 
+/** the film itself (WebGL) needs a real graphics chip and a big screen; everyone else gets the video */
+function canRunLive(): boolean {
+  if (!matchMedia("(min-width: 1000px) and (pointer: fine)").matches) return false;
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    const ext = gl?.getExtension("WEBGL_debug_renderer_info");
+    const name = gl ? String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) : "";
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!name && !/swiftshader|llvmpipe|software|basic render|intel.*(hd|uhd) graphics/i.test(name);
+  } catch {
+    return false;
+  }
+}
+type LiveWindow = Window & { setPaused?: (p: boolean) => void };
+
 type FsVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
 /** the film, behaving like the film's own page: its opening screen, then click or Space to pause */
@@ -20,6 +35,8 @@ export function FilmPlayer() {
   const [paused, setPaused] = useState(false);
   const [seen, setSeen] = useState(false);
   const [broken, setBroken] = useState(false);
+  const [live, setLive] = useState(false);
+  const frame = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<FsVideo>(null);
   const bar = useRef<HTMLElement>(null);
@@ -32,7 +49,10 @@ export function FilmPlayer() {
       ([e]) => {
         inView.current = !!e && e.intersectionRatio >= 0.35;
         if (inView.current) setSeen(true);
-        else if (e && !e.isIntersecting) video.current?.pause(); // scrolled away: the film waits
+        else if (e && !e.isIntersecting) {
+          video.current?.pause();
+          (frame.current?.contentWindow as LiveWindow | null)?.setPaused?.(true); // scrolled away: the film waits
+        }
       },
       { threshold: [0, 0.35] },
     );
@@ -41,6 +61,15 @@ export function FilmPlayer() {
   }, []);
 
   const start = () => {
+    if (!broken && canRunLive()) {
+      setLive(true);
+      setStarted(true);
+      return;
+    }
+    playVideo();
+  };
+  const playVideo = () => {
+    setLive(false);
     const v = video.current;
     if (!v) return;
     if (!v.src) v.src = innerWidth < 800 && devicePixelRatio * innerWidth < 1700 ? f.small : f.src; // nothing is downloaded before this
@@ -61,7 +90,7 @@ export function FilmPlayer() {
   };
 
   useEffect(() => {
-    if (!started) return;
+    if (!started || live) return; // the live film has its own keys
     const key = (e: KeyboardEvent) => {
       const v = video.current;
       const t = e.target as HTMLElement | null;
@@ -79,7 +108,15 @@ export function FilmPlayer() {
     };
     window.addEventListener("keydown", key, true);
     return () => window.removeEventListener("keydown", key, true);
-  }, [started]);
+  }, [started, live]);
+
+  useEffect(() => {
+    const failed = (e: MessageEvent) => {
+      if (e.origin === location.origin && e.data === "film-failed") playVideo();
+    };
+    window.addEventListener("message", failed);
+    return () => window.removeEventListener("message", failed);
+  }, []);
 
   return (
     <figure class="j-film">
@@ -102,6 +139,15 @@ export function FilmPlayer() {
             if (bar.current) bar.current.style.width = `${((100 * v.currentTime) / (v.duration || 1)).toFixed(2)}%`;
           }}
         />
+        {live && (
+          <iframe
+            ref={frame}
+            src="/film/live/index.html?play"
+            title={f.title}
+            allow="autoplay; fullscreen"
+            onLoad={() => frame.current?.contentWindow?.focus()}
+          />
+        )}
         <span class="j-paused" aria-hidden="true">
           Paused
         </span>
@@ -116,7 +162,7 @@ export function FilmPlayer() {
         >
           <i ref={bar} />
         </div>
-        {started && (
+        {started && !live && (
           <button type="button" class="j-full" onClick={full} aria-label="Full screen">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.6" />
@@ -148,7 +194,17 @@ export function FilmPlayer() {
           </button>
       </div>
       <figcaption class="wrap">
-        <span class="mono-s">{f.length} · with sound · click or Space to pause</span>
+        <span class="mono-s">
+          {f.length} · with sound · click or Space to pause
+          {live && (
+            <>
+              {" · "}
+              <button type="button" class="j-swap" onClick={playVideo}>
+                not smooth? play the video instead
+              </button>
+            </>
+          )}
+        </span>
         <a class="link" href={`https://www.youtube.com/watch?v=${f.id}`} target="_blank" rel="noopener noreferrer">
           Or watch it on YouTube ↗
         </a>

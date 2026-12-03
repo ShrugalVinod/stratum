@@ -9,6 +9,9 @@ Newest first. What was done, what's next, blockers.
   to YouTube (id ssClGwkOsmw). `FilmPlayer.tsx`, `site.film`.
 - Workers assets are limited to 25 MB a file, so each version (1920 px, 128 MB; phones 854 px, 33 MB) is kept as
   2 MB parts in `web/public/film/` and joined with byte ranges by `web/worker/film.js` (tests/film.test.ts).
+- Film v11: a live-advice scene (recorded 3 Dec 2026), new flight cameras, seven screens under spotlights. On computers with a
+  graphics chip, "Play the film" runs the film itself (`web/public/film/live/`, about 29 MB, fetched only after the click);
+  phones and weak computers get the video, which is still the earlier cut until the new recording is in.
 - Tab icon: browsers kept the old one, so the icons have new file names (`icon-v2.svg`, `icon-48-v2.png`,
   `icon-512-v2.png`), `favicon.ico` exists, and the service worker cache is v4.
 

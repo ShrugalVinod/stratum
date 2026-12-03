@@ -19,7 +19,7 @@ export const site = {
     src: "/film/stratum-v1.mp4", // joined from parts by the Worker (worker/film.js)
     small: "/film/stratum-v1-small.mp4", // phones
     poster: "/img/film_poster.webp",
-    length: "3:55",
+    length: "about four minutes",
   },
 };
 

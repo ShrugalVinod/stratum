@@ -360,6 +360,22 @@
 .j-gate:fullscreen {
   height: 100%;
 }
+.j-gate iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #05080e;
+}
+.j-swap {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
 .j-paused {
   position: absolute;
   left: 50%;
