@@ -142,14 +142,14 @@ body.paused #paused{opacity:1}
 
 <script>
 (async () => {
-  const M = {"map":[1,1530152],"era5":[1,891648],"sandbox":[1,1096425],"proof":[2,2079228],"replay":[1,1301386],"layer":[1,690267],"live":[3,4776799],"night":[1,604169],"dayw":[1,1814592],"nightw":[1,125134],"dayf":[2,2745155],"nightf":[1,677352],"cloudw":[1,785588],"cloudf":[2,3745950],"cloudh":[2,3647315],"dayh":[1,1906413],"wx":[1,638352],"ground":[1,79796],"flights":[1,337020]}, TOT = 29472740, go = document.getElementById('go'), gate = document.getElementById('gate'), A = window.__A = {}; let got = 0, auto = /play/.test(location.search); gate.style.pointerEvents = 'none';
+  const M = {"map":[1,1530152],"era5":[1,891648],"sandbox":[1,1096425],"proof":[2,2079228],"replay":[1,1301386],"layer":[1,690267],"live":[3,4776799],"night":[1,604169],"dayw":[1,1814592],"nightw":[1,125134],"dayf":[2,2745155],"nightf":[1,677352],"cloudw":[1,785588],"cloudf":[2,3745950],"cloudh":[2,3647315],"dayh":[1,1906413],"wx":[1,638352],"ground":[1,79796],"flights":[1,337020]}, TOT = 29472741, go = document.getElementById('go'), gate = document.getElementById('gate'), A = window.__A = {}; let got = 0, auto = /play/.test(location.search); gate.style.pointerEvents = 'none';
   const show = () => { go.textContent = 'Loading ' + Math.min(99, Math.round(100 * got / TOT)) + '%'; }; show();
   const one = async (id, n, size) => { const u = new Uint8Array(size); let at = []; await Promise.all(Array.from({ length: n }, async (_, i) => { for (let k = 0; ; k++) { try { const r = await fetch(id + '.' + String(i).padStart(2, '0')); if (!r.ok) throw r.status; const b = new Uint8Array(await r.arrayBuffer()); u.set(b, i * 2000000); got += b.length; show(); return; } catch (e) { if (k > 2) throw e; } } })); A[id] = u; };
   try {
     const q = Object.entries(M); await Promise.all(Array.from({ length: 6 }, async () => { for (let e; (e = q.shift());) await one(e[0], e[1][0], e[1][1]); }));
     const f = document.createElement('script'); f.type = 'application/json'; f.id = 'a-flights'; f.textContent = new TextDecoder().decode(A.flights); document.body.append(f); delete A.flights;
     window.__autoplay = auto; const run = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = no; document.body.append(e); });
-    await run('models.js?12748385'); await run('film.js?12748385'); go.textContent = auto ? 'Starting' : 'Play the film'; gate.style.pointerEvents = '';
+    await run('models.js?7178969'); await run('film.js?7178969'); go.textContent = auto ? 'Starting' : 'Play the film'; gate.style.pointerEvents = '';
   } catch (e) { go.textContent = 'Could not load'; console.error(e); parent !== window && parent.postMessage('film-failed', location.origin); }
 })();
 </script>

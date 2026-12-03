@@ -1599,6 +1599,7 @@ function frame(now) {
   avgDt = lerp(avgDt, dt, .05); qTimer += dt;                          // sharpness first: only ease off if the computer really struggles, and recover after
   if (!document.hidden && dt < .099 && started && !paused) { nDt++; if (dt > 1 / 42) slow++; else if (dt < 1 / 50) fast++; }
   if (qTimer > 3) {
+    if (nDt > 30 && slow > nDt * .6) { if (++badRuns === 2 && parent !== window) parent.postMessage({ film: 'slow', t: clockT }, location.origin); } else if (nDt > 30) badRuns = 0;
     if (nDt > 40 && slow > nDt * .6 && QUALITY > .74) { QUALITY = Math.max(.72, QUALITY - .1); resize(); }
     else if (nDt > 100 && fast > nDt * .96 && QUALITY < 1 && slow < 2) { QUALITY = Math.min(1, QUALITY + .06); resize(); }
     qTimer = 0; slow = fast = nDt = 0;
@@ -1606,7 +1607,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 $('gate').addEventListener('click', start);
-let startedAt = 0; addEventListener('pointerdown', () => { if (AC && started && !paused && AC.state === 'suspended') AC.resume(); }, true); $('gate').addEventListener('click', () => { startedAt = performance.now(); });
+let badRuns = 0, startedAt = 0; addEventListener('pointerdown', () => { if (AC && started && !paused && AC.state === 'suspended') AC.resume(); }, true); $('gate').addEventListener('click', () => { startedAt = performance.now(); });
 addEventListener('click', e => { if (started && performance.now() - startedAt > 500 && !e.target.closest('a')) setPaused(!paused); });
 let hideCur = 0;
 addEventListener('pointermove', () => { if (!started) return; document.body.style.cursor = 'default'; clearTimeout(hideCur); hideCur = setTimeout(() => { document.body.style.cursor = 'none'; }, 1200); });

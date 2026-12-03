@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { PART, film, parseRange, partName } from "../worker/film.js";
 import { FILM } from "../worker/film-manifest.js";
 
-const size = FILM["stratum-v1"];
+const size = FILM["stratum-v2"];
 const part = async (_: string, n: number) => new Uint8Array(Math.min(PART, size - n * PART)).fill(n);
-const ask = (range?: string) => film("stratum-v1", new Request("http://x/", range ? { headers: { range } } : {}), part);
+const ask = (range?: string) => film("stratum-v2", new Request("http://x/", range ? { headers: { range } } : {}), part);
 
 describe("the film, joined from parts", () => {
   it("reads byte ranges", () => {

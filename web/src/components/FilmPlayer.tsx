@@ -36,6 +36,7 @@ export function FilmPlayer() {
   const [seen, setSeen] = useState(false);
   const [broken, setBroken] = useState(false);
   const [live, setLive] = useState(false);
+  const [switched, setSwitched] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<FsVideo>(null);
@@ -68,12 +69,13 @@ export function FilmPlayer() {
     }
     playVideo();
   };
-  const playVideo = () => {
+  const playVideo = (at = 0) => {
     setLive(false);
     const v = video.current;
     if (!v) return;
     if (!v.src) v.src = innerWidth < 800 && devicePixelRatio * innerWidth < 1700 ? f.small : f.src; // nothing is downloaded before this
     setStarted(true);
+    if (at > 1) v.currentTime = at;
     void v.play().catch(() => undefined);
     box.current?.focus({ preventScroll: true });
   };
@@ -112,7 +114,12 @@ export function FilmPlayer() {
 
   useEffect(() => {
     const failed = (e: MessageEvent) => {
-      if (e.origin === location.origin && e.data === "film-failed") playVideo();
+      if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
+      if (e.data === "film-failed") playVideo();
+      else if (e.data?.film === "slow") {
+        setSwitched(true);
+        playVideo(Number(e.data.t) || 0); // the same moment of the film, as a video
+      }
     };
     window.addEventListener("message", failed);
     return () => window.removeEventListener("message", failed);
@@ -196,10 +203,11 @@ export function FilmPlayer() {
       <figcaption class="wrap">
         <span class="mono-s">
           {f.length} · with sound · click or Space to pause
+          {switched && " · switched to the video: it runs smoother here"}
           {live && (
             <>
               {" · "}
-              <button type="button" class="j-swap" onClick={playVideo}>
+              <button type="button" class="j-swap" onClick={() => playVideo()}>
                 not smooth? play the video instead
               </button>
             </>

@@ -14,10 +14,10 @@ export const site = {
   paperPdf: "/STRATUM_Research_Protocol_v1.2.pdf",
   // the Innovation Video (uploaded 3 Dec 2026): hosted on this site, plays inside Home; `id` is for the YouTube link
   film: {
-    id: "ssClGwkOsmw",
+    id: "KpcwmnZ-3jY",
     title: "STRATUM: Move the plane. Lose the cloud.",
-    src: "/film/stratum-v1.mp4", // joined from parts by the Worker (worker/film.js)
-    small: "/film/stratum-v1-small.mp4", // phones
+    src: "/film/stratum-v2.mp4", // joined from parts by the Worker (worker/film.js)
+    small: "/film/stratum-v2-small.mp4", // phones
     poster: "/img/film_poster.webp",
     length: "about four minutes",
   },
