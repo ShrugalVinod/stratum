@@ -1,6 +1,5 @@
 import { Arrow } from "../components/Footer";
 import { SpreadFigure } from "../components/Figures";
-import { FilmPlayer } from "../components/FilmPlayer";
 import { HomeFilm } from "../components/film/HomeFilm";
 import { Plane } from "../components/Plane";
 import { Split } from "../components/Split";
@@ -102,10 +101,8 @@ export function Home() {
         </div>
       </div>
 
-      {/* the Innovation Video: the film's own opening screen */}
-      <section class="j-film-sec" id="film" aria-label="Watch our film">
-        <FilmPlayer />
-      </section>
+      {/* the film is off the site until the new (Paradigm) recording is uploaded; to bring it back:
+          <section class="j-film-sec" id="film" aria-label="Watch our film"><FilmPlayer /></section> */}
 
       {/* for judges: the path through the site, and the four results in one sentence each */}
       <section class="section" aria-labelledby="start-title">
