@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { PART, film, parseRange, partName } from "../worker/film.js";
 import { FILM } from "../worker/film-manifest.js";
 
-const size = FILM["stratum-v2"];
+FILM["test-film"] = 5_000_123; // a made-up film, so the joining logic is tested without a real file
+const size = FILM["test-film"];
 const part = async (_: string, n: number) => new Uint8Array(Math.min(PART, size - n * PART)).fill(n);
-const ask = (range?: string) => film("stratum-v2", new Request("http://x/", range ? { headers: { range } } : {}), part);
+const ask = (range?: string) => film("test-film", new Request("http://x/", range ? { headers: { range } } : {}), part);
 
 describe("the film, joined from parts", () => {
   it("reads byte ranges", () => {
