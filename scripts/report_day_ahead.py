@@ -154,6 +154,12 @@ def main(outlook_dir: str, report_dir: str, out_path: str) -> None:
         "days_with_both": len(both),
         "rows": rows,
     }
+    # the exact day-ahead score (same checkable sky as the report card), written daily since
+    # 9 Dec 2026 by the report Action to <report_dir>/ahead/; one file keeps the page to one request
+    exact = rep / "ahead" / "index.json"
+    if exact.exists():
+        ix = json.loads(exact.read_text())
+        out["exact"] = {**ix["totals"], "since": min(d["date"] for d in ix["days"])}
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     Path(out_path).write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: out[k] for k in ("same_day", "day_ahead", "days_with_both")}, indent=1))

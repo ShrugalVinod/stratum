@@ -1,7 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { PageHead } from "../components/PageHead";
 import type { ReportDay, ReportIndex } from "../data/contract";
-import { loadAheadIndex, loadReportDay, loadReportIndex } from "../data/load";
+import { loadReportDay, loadReportIndex } from "../data/load";
 import { T } from "../i18n";
 import "../styles/map.css";
 
@@ -27,10 +27,9 @@ export function Report() {
   const [shapes, setShapes] = useState<{ india: boolean; d: string }[]>([]);
   // stricter, descriptive re-score: the same lines against the forecast issued before the day began
   type Pool = { days: number; lines: number; hits: number; hit_rate: number | null; chance_grid: number | null; lift_grid: number | null };
-  const [ahead, setAhead] = useState<{ same_day: Pool; day_ahead: Pool; days_with_both: number } | null>(null);
-  const [aheadIdx, setAheadIdx] = useState<ReportIndex | null>(null);
+  type Exact = { days: number; contrails_seen: number; hit_rate: number | null; chance: number | null; lift: number | null; since: string };
+  const [ahead, setAhead] = useState<{ same_day: Pool; day_ahead: Pool; days_with_both: number; exact?: Exact } | null>(null);
   useEffect(() => {
-    loadAheadIndex().then(setAheadIdx);
     fetch(`${BASE}/data/report/day_ahead.json`)
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => setAhead(j && j.day_ahead && j.same_day ? j : null))
@@ -121,9 +120,9 @@ export function Report() {
                     <p>
                       {`The forecast above is each day's own ECMWF run, which is usually published during that day, after some of its satellite images. So we also scored the same contrail lines against the previous day's forecast, kept only when it was published before the day began (${ahead.day_ahead.days} days, ${ahead.day_ahead.lines.toLocaleString()} contrails): ${pc(ahead.day_ahead.hit_rate)} were in its forecast air, against ${pc(ahead.same_day.hit_rate)} for the same-day forecast on the same method. Chance, measured here as the share of the whole map in forecast air at each contrail's hour (an approximation): ${pc(ahead.day_ahead.chance_grid)} and ${pc(ahead.same_day.chance_grid)}. Less impressive than the headline above, and the fairer test.`}
                     </p>
-                    {aheadIdx && aheadIdx.totals.days > 0 && (
+                    {ahead.exact && ahead.exact.days > 0 && (
                       <p>
-                        {`Scored exactly, against the same clear, checkable sky as the headline, since ${aheadIdx.days[aheadIdx.days.length - 1].date}: ${pc(aheadIdx.totals.hit_rate)} of ${aheadIdx.totals.contrails_seen.toLocaleString()} contrails in the day-ahead forecast air, against ${pc(aheadIdx.totals.chance)} by chance (${times(aheadIdx.totals.lift)}, ${aheadIdx.totals.days} days).`}
+                        {`Scored exactly, against the same clear, checkable sky as the headline, since ${ahead.exact.since}: ${pc(ahead.exact.hit_rate)} of ${ahead.exact.contrails_seen.toLocaleString()} contrails in the day-ahead forecast air, against ${pc(ahead.exact.chance)} by chance (${times(ahead.exact.lift)}, ${ahead.exact.days} days).`}
                       </p>
                     )}
                   </div>
