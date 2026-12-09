@@ -50,7 +50,7 @@ export function Footer() {
               <br />
               {T("BENGALURU")}
               <br />
-              CONRAD 2026–27
+              SINCE OCT 2026
             </p>
           </div>
         </div>

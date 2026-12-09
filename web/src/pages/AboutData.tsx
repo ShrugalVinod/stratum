@@ -83,7 +83,7 @@ export function AboutData() {
             </p>
             <p>
               {T(
-                "In short, as the Conrad Challenge asks: Tools: Anthropic Claude Code (Claude Opus 5.5 and Claude Fable 5.2), October to December 2026. How: code generation and debugging, this website, our film (an HTML animation, whose aircraft livery and scenes are illustrations), first-draft satellite labels, finding and summarising papers, and editing text. Extent: large for code, website and film; first drafts only for labels and writing. How we checked it: automated tests and known-answer physics tests that must not be edited to pass, a hand review of every AI-drafted label, a recount of our published numbers from the public data release, and our own rewriting of every text we publish.",
+                "In short: Tools: Anthropic Claude Code (Claude Opus 5.5 and Claude Fable 5.2), October to December 2026. How: code generation and debugging, this website, our film (an HTML animation, whose aircraft livery and scenes are illustrations), first-draft satellite labels, finding and summarising papers, and editing text. Extent: large for code, website and film; first drafts only for labels and writing. How we checked it: automated tests and known-answer physics tests that must not be edited to pass, a hand review of every AI-drafted label, a recount of our published numbers from the public data release, and our own rewriting of every text we publish.",
               )}
             </p>
           </section>

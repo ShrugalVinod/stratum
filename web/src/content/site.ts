@@ -5,7 +5,7 @@
 export const site = {
   name: "STRATUM",
   school: "Indus International School · Bengaluru",
-  competition: "Conrad Challenge 2026–27",
+  competition: "Student research project 2026–27",
   tagline: "Move the plane. Lose the cloud.", // team tagline (16 Oct 2026)
   heroTitle: ["Move the plane.", "Lose the cloud."],
   heroLede:

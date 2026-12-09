@@ -7,7 +7,7 @@ export const updated = "9 Dec 2026";
 
 // ---------------------------------------------------------------- story, mission, values
 export const story = [
-  "We are four Grade 9 students at Indus International School in Bengaluru. For the Conrad Challenge 2026–27 we picked a problem most people have never heard of: the white lines planes leave in the sky. A few of them spread into thin cloud that lasts for hours and traps heat.",
+  "We are four Grade 9 students at Indus International School in Bengaluru. In October 2026 we picked a problem most people have never heard of: the white lines planes leave in the sky. A few of them spread into thin cloud that lasts for hours and traps heat.",
   "Our Lean Canvas and research plan are dated 12 October 2026, and we locked our hypotheses the next day, before any result existed. On 18 October we photographed a long contrail over South India. That line is exactly what we are trying to predict: will it fade in seconds, or spread into cloud for hours?",
   "Why India? Almost all contrail research is over Europe, the North Atlantic and the United States, and the first avoidance trials in Asia began only in 2026 (Google with Cathay Pacific). India is now the world's third-largest domestic aviation market, and we had not found a study that checks contrail forecasts over Indian skies against what a satellite sees.",
 ];
@@ -209,9 +209,9 @@ export const roadmap: { when: string; title: string; body: string; done?: boolea
     body: "We will offer an Indian airline that flies to Europe a free shadow trial: STRATUM forecasts its flights each day and the satellite scores the forecast. Only if that works would a real level change be discussed, with the airline and air traffic control.",
   },
   {
-    when: "21–24 Apr 2027",
-    title: "Conrad Innovation Summit",
-    body: "If we are selected: the live demo, the daily report card so far, and what the airline and air traffic conversations taught us.",
+    when: "Apr – May 2027",
+    title: "Sharing what we found",
+    body: "The live demo, the daily report card so far, and what the airline and air traffic conversations taught us, shared with scientists, airlines and student science competitions.",
   },
   {
     when: "Jun – Sep 2027",
@@ -335,7 +335,7 @@ export const funding = {
     "Compute on Google Colab Pro (about US$120)",
   ],
   sources: [
-    "Prize and grant money for student innovation, such as the Conrad Challenge and India's INSPIRE-MANAK award for school students in classes 6 to 12 (nominations go through the school; the 2026–27 round has closed, so we would apply in the next round, in 2027).",
+    "Prize and grant money for student innovation, such as India's INSPIRE-MANAK award for school students in classes 6 to 12 (nominations go through the school; the 2026–27 round has closed, so we would apply in the next round, in 2027).",
     "Our school, for the domain and printing.",
     "After a successful shadow trial: the first airline subscription.",
   ],

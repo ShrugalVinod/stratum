@@ -218,7 +218,7 @@ export function Header() {
                 </span>
               </div>
               <p class="nav-tag">{T(site.tagline)}</p>
-              <p class="mono-s muted side-nav-foot">{T("Conrad Challenge 2026–27 · Indus International School, Bengaluru")}</p>
+              <p class="mono-s muted side-nav-foot">{T("Student research · Indus International School, Bengaluru")}</p>
             </div>
             <div class="nav-groups">
               {GROUPS.map(([title, a, b], g) => (
