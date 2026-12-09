@@ -606,7 +606,7 @@ export function Sky3D() {
     if (!seenTimes?.length || listened) return null;
     const next = seenTimes.find((t) => t > clock);
     const last = [...seenTimes].reverse().find((t) => t <= clock);
-    if (last != null && clock - last <= 30) return `✓ Confirmed by Meteosat-9 at ${hhmm(last)} UTC: our detector found this contrail in the real satellite image.`;
+    if (last != null && clock - last <= 30) return `✓ Matched in Meteosat-9 at ${hhmm(last)} UTC: our detector found a line where this contrail should be in the real satellite image.`;
     if (next != null && last == null) return `Meteosat-9 will image this stretch at ${hhmm(next)} UTC. Watch for cyan.`;
     return null;
   })();
@@ -721,7 +721,7 @@ export function Sky3D() {
               <div class="s3-saved s3-seen" aria-live="polite">
                 <p class="label">{T("What the satellite saw")}</p>
                 <b class="display">{seenSoFar}</b>
-                <span>{`contrails confirmed by Meteosat-9 so far today, of ${seenRef.current.length}`}</span>
+                <span>{`contrails matched in Meteosat-9 images so far today, of ${seenRef.current.length}`}</span>
                 <span class="mono-s">{T("Over our 12 days, physics flags about 6× more lasting contrails than the satellite sees (H1): most are too thin to detect.")}</span>
               </div>
             )}

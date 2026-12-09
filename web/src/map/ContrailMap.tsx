@@ -271,7 +271,7 @@ export function ContrailMap(p: Props) {
           const ev = props.current.seen?.find((x) => x.id === seenHit[0].properties.id);
           if (ev) {
             m.getCanvas().style.cursor = "pointer";
-            tip.current!.setLngLat(e.lngLat).setHTML(tipHtml(ev.callsign ?? "", ev.airline ?? null, `FL${ev.fl ?? "?"} · ${ev.t_start.slice(11, 16)} UTC`, `Contrail confirmed by the satellite · ${ev.slots.length} images · click for the proof`)).addTo(m);
+            tip.current!.setLngLat(e.lngLat).setHTML(tipHtml(ev.callsign ?? "", ev.airline ?? null, `FL${ev.fl ?? "?"} · ${ev.t_start.slice(11, 16)} UTC`, `Contrail matched in ${ev.slots.length} satellite images · click to see them`)).addTo(m);
             return;
           }
         }

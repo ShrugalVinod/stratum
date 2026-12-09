@@ -4,7 +4,7 @@ import { PageHead } from "../components/PageHead";
 import type { Results as ResultsT } from "../data/contract";
 import { loadManifest, loadResults, loadWeightedSummary } from "../data/load";
 import { T } from "../i18n";
-import { detectorCheck as DC, hypotheses as HYP, literature as LIT, secondAnalysis as SA } from "../content/site";
+import { crosswalk, detectorCheck as DC, fairBaselines, hypotheses as HYP, literature as LIT, secondAnalysis as SA } from "../content/site";
 
 type Est = { value?: number; lo?: number; hi?: number } | null | undefined;
 type Curve = { distance_share: number[]; ef_share: number[] } | null | undefined;
@@ -122,6 +122,70 @@ export function Results() {
               <Reliability rel={r.reliability?.phase7} />
             </section>
 
+            <section class="section" aria-labelledby="check">
+              <div class="sec-head rv">
+                <p class="label red" id="check">
+                  {T("§2b · Check it yourself: full run and public release")}
+                </p>
+                <span class="mono-s">{T("recounted from the v1.0.0 files, 9 Dec 2026")}</span>
+              </div>
+              <p class="rv">
+                {T("Our headline numbers come from the full logged run. The public release holds commercial flights only, so its counts are a little smaller. Here are both, so anyone opening the release can match them.")}
+              </p>
+              <div class="table-wrap rv rv-fade">
+                <table class="src-table res-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">{T("What")}</th>
+                      <th scope="col">{T("Full logged run")}</th>
+                      <th scope="col">{T("Public release (commercial)")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {crosswalk.map(([w, a, b]) => (
+                      <tr>
+                        <th scope="row">{T(w)}</th>
+                        <td class="mono">{a}</td>
+                        <td class="mono">{b}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p class="rv" style={{ marginTop: "1.5rem" }}>
+                {T("A fairer test of H2: B3 only says yes or no, so we also turned its answer into the contrail rate the training seasons saw for each answer (calibrated B3), and compared the model with a constant rate and with a simple humidity-only model. On the public data the model is no better than these as a probability. It ranks better than physics, about as well as humidity alone. The monsoon has a single matched contrail, so its numbers mean little.")}
+              </p>
+              <div class="table-wrap rv rv-fade">
+                <table class="src-table res-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">{T("Held-out season")}</th>
+                      <th scope="col">{T("Matched contrails")}</th>
+                      <th scope="col">{T("Skill vs B3 (logged)")}</th>
+                      <th scope="col">{T("vs calibrated B3")}</th>
+                      <th scope="col">{T("vs constant rate")}</th>
+                      <th scope="col">{T("AUROC: STRATUM / humidity only")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {fairBaselines.map((b) => (
+                      <tr>
+                        <th scope="row">{T(b.season)}</th>
+                        <td class="mono">{b.positives}</td>
+                        <td class="mono">{b.vsB3}</td>
+                        <td class="mono">{b.vsCalB3}</td>
+                        <td class="mono">{b.vsRate}</td>
+                        <td class="mono">{`${b.aucStratum} / ${b.aucHumidity}`}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p class="small muted">
+                {T("Season averages on the public data: vs B3 0.86, vs calibrated B3 −0.04, vs constant rate −0.18. Descriptive re-scoring of the released predictions, no confidence intervals; the logged H2 result is unchanged.")}
+              </p>
+            </section>
+
             {h("H1") && r.h1_sensitivity && (
               <section class="section" aria-labelledby="sens">
                 <div class="sec-head rv">
@@ -178,7 +242,7 @@ export function Results() {
                       <th scope="col">Recall</th>
                       <th scope="col">F1 [95 % CI]</th>
                       <th scope="col">{T("Pixel Dice")}</th>
-                      <th scope="col">{T("Unanimous contrails found")}</th>
+                      <th scope="col">{T("Unanimous pixels found")}</th>
                     </tr>
                   </thead>
                   <tbody>

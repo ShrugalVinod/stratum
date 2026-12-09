@@ -78,7 +78,7 @@ jobs:
             --dir "$STRATUM_DRIVE_ROOT/interim/detector_nn_v3"
           # the forecast that covered the day: that day's own model run if kept, else the newest
           # build that covered it (outlook-data keeps one commit per build)
-          git clone -q --filter=blob:none --branch outlook-data "https://github.com/${{ github.repository }}.git" "$RUNNER_TEMP/outlook"
+          git clone -q --single-branch --branch outlook-data "https://github.com/${{ github.repository }}.git" "$RUNNER_TEMP/outlook"
           day="${{ steps.day.outputs.day }}"
           exact=""; newest=""
           for c in $(git -C "$RUNNER_TEMP/outlook" log --format=%H); do
@@ -106,6 +106,33 @@ jobs:
           uv run --no-sync stratum report-card --day "${{ steps.day.outputs.day }}" \
             --outlook "$RUNNER_TEMP/outlook" --out "$RUNNER_TEMP/report"
           cat "$RUNNER_TEMP/report/days/${{ steps.day.outputs.day }}.json" | jq '{date, images, contrails_seen, contrails_in_forecast_air, hit_rate, chance, lift, notices, notices_checked, notices_confirmed}'
+
+      - name: Score the day-ahead forecast (the build issued before the day began; same checkable sky)
+        if: steps.day.outputs.skip != '1' && steps.fetch.outputs.none != '1'
+        continue-on-error: true # never block the daily report card
+        run: |
+          day="${{ steps.day.outputs.day }}"
+          prev=$(date -u -d "$day -1 day" +%F)
+          ahead=""
+          # git log lists newest first, so the last match is the earliest build of the previous day's run
+          for c in $(git -C "$RUNNER_TEMP/outlook" log --format=%H outlook-data); do
+            info=$(git -C "$RUNNER_TEMP/outlook" show "$c:outlook.json" 2>/dev/null) || continue
+            ok=$(echo "$info" | jq -r --arg d "$day" --arg p "$prev" \
+              '.run[0:10] == $p and (.days | index($d) != null) and ((.issued // "9") < ($d + "T00:00Z"))')
+            [ "$ok" = true ] && ahead=$c
+          done
+          if [ -z "$ahead" ]; then echo "::notice::no build of the $prev run was issued before $day began"; exit 0; fi
+          git -C "$RUNNER_TEMP/outlook" worktree add -q -f "$RUNNER_TEMP/ahead" "$ahead"
+          echo "day-ahead forecast for $day: $(jq -r '.run + " issued " + .issued' "$RUNNER_TEMP/ahead/outlook.json")"
+          uv run --no-sync stratum report-card --day "$day" --outlook "$RUNNER_TEMP/ahead" \
+            --out "$RUNNER_TEMP/report/ahead" --skip-ingest
+
+      - name: Day-ahead re-score of past days (forecast issued before the day began; descriptive)
+        if: steps.day.outputs.skip != '1' && steps.fetch.outputs.none != '1'
+        continue-on-error: true # never block the daily report card
+        run: |
+          uv run --no-sync python scripts/report_day_ahead.py "$RUNNER_TEMP/outlook" "$RUNNER_TEMP/report" \
+            "$RUNNER_TEMP/report/day_ahead.json" | tail -n 25
 
       - name: Publish to the report-data branch
         # scheduled runs always publish; a manual run unless "publish" is unticked (a test run).

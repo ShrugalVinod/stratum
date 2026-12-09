@@ -24,12 +24,12 @@ export function ResultsFilm({ r, skipTo }: { r: R; skipTo: string }) {
     {
       k: "H1 · logged 18 Oct 2026",
       t: `We expected too few. Physics predicted ${f2(e1.value)}× too many.`,
-      b: `Raw-ERA5 physics against what Meteosat-9 saw, 12 days: ratio ${f2(e1.value)} (95 % CI ${f2(e1.lo)}–${f2(e1.hi)}). Not supported. Allowing for contrails too thin to see, it is ${f2(h1.secondary?.ratio?.value)}.`,
+      b: `Raw-ERA5 physics against what Meteosat-9 saw, 12 days: ratio ${f2(e1.value)} (95 % CI ${f2(e1.lo)}–${f2(e1.hi)}). Not supported. A model-based allowance for contrails too thin to see gives ${f2(h1.secondary?.ratio?.value)}, an assumption-dependent check, not proof that they agree.`,
     },
     {
       k: "H2 · primary endpoint",
       t: `Skill ${f2(h2.estimate?.value)} against the pycontrails latitude correction. With a catch.`,
-      b: `Supported. But B3 only says yes or no, and a constant guess of the average contrail rate does as well; against that constant the model scores ${f2(h2.vs_RATE?.value)}. Where it clearly wins is ranking.`,
+      b: `Supported. But B3 only says yes or no, and a constant guess of the average contrail rate does as well; against that constant the model scores ${f2(h2.vs_RATE?.value)}, and against a calibrated B3 about zero. Where it clearly beats physics is ranking.`,
     },
     {
       k: "H3 · concentration",
@@ -43,13 +43,13 @@ export function ResultsFilm({ r, skipTo }: { r: R; skipTo: string }) {
     },
     {
       k: "Second analysis · D-005",
-      t: "A detector close to a human expert.",
-      b: `On ${DC.scenes} expert scenes it never saw: pixel Dice ${v3.dice}, against about ${DC.expertPixelDiceMax} for a single expert at most; it finds ${v3.unanimous} of the contrails all three experts agreed on. Chance matches fall from ${SA[0].chance} to ${SA[SA.length - 1].chance}.`,
+      t: "A much stronger detector.",
+      b: `On ${DC.scenes} expert scenes it never saw: pixel Dice ${v3.dice}, against about ${DC.expertPixelDiceMax} for a single expert at most; it finds ${v3.unanimous} of the pixels all three experts marked (39 % of their contrails as whole objects). Chance matches fall from ${SA[0].chance} to ${SA[SA.length - 1].chance}.`,
     },
     {
       k: "Decisions · 12 held-out days",
       t: `${nf(dec.alerts ?? 0)} alerts. Most of them on one humid day.`,
-      b: `Every alert needs a positive cautious estimate at 20 and 100 years. Together they avoid about ${nf(Math.round((dec.alerts_net_warming_avoided_h100_p50_kgCO2e ?? 0) / 1000))} t CO₂e (100 yr, median), and ${nf(dec.alerts_per_day?.["2026-02-01"] ?? 0)} fall on 1 Feb 2026. We say so rather than hide it.`,
+      b: `Every alert needs a positive cautious estimate at 20 and 100 years. Adding up each alert's modelled median gives about ${nf(Math.round((dec.alerts_net_warming_avoided_h100_p50_kgCO2e ?? 0) / 1000))} t CO₂e (100 yr), a model estimate, and ${nf(dec.alerts_per_day?.["2026-02-01"] ?? 0)} fall on 1 Feb 2026. We say so rather than hide it.`,
     },
   ];
 
@@ -366,7 +366,7 @@ function Det({ t }: { t: number }) {
   const bars = DC.rows.map((d) => ({ name: d.name, f1: parseFloat(d.f1) }));
   const bT = seg(t, 0.45, 0.85);
   return (
-    <svg viewBox="0 0 640 440" class="pf-svg" role="img" aria-label={"Detector quality against expert level"}>
+    <svg viewBox="0 0 640 440" class="pf-svg" role="img" aria-label={"Detector quality against a single expert"}>
       <path d={`M${cx - R0},${cy} A${R0},${R0} 0 0 1 ${cx + R0},${cy}`} class="rf-gauge" />
       <path d={`M${cx - R0},${cy} A${R0},${R0} 0 0 1 ${ex},${ey}`} class="rf-gauge on" />
       <line x1={cx} y1={cy} x2={mx} y2={my} class="rf-exp" />
@@ -402,7 +402,7 @@ function Det({ t }: { t: number }) {
           {v3.unanimous}
         </text>
         <text x="40" y="344" class="pf-lab">
-          {"of contrails all three experts agreed on"}
+          {"of the pixels all three experts marked"}
         </text>
         <text x="360" y="320" class="rf-mid">
           {SA[0].chance} → {SA[SA.length - 1].chance}

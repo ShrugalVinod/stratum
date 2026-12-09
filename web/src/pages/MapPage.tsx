@@ -589,7 +589,7 @@ export function MapPage() {
                     ["flights", "Flights"],
                     ["corridor", "Delhi–Mumbai corridor"],
                     ["cities", "City labels"],
-                    ...(cIdx ? ([["seen", "Satellite-confirmed contrails"]] as const) : []),
+                    ...(cIdx ? ([["seen", "Satellite-matched contrails"]] as const) : []),
                   ] as const
                 ).map(([k, label]) => (
                   <label>
@@ -698,7 +698,7 @@ export function MapPage() {
               </div>
               {!!seen?.length && layers.seen !== false && (
                 <div class="legend-row">
-                  <i class="sw seen" /> {T("Contrail confirmed by the satellite (click for the proof)")}
+                  <i class="sw seen" /> {T("Contrail matched in satellite images (click to see the images)")}
                 </div>
               )}
               {hourly && (

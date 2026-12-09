@@ -2,6 +2,34 @@
 
 Newest first. What was done, what's next, blockers.
 
+## 2026-12-09 — Corrections after an independent review; day-ahead report card score
+
+Requested by Shrugal ("fix everything which we have left"), working from an outside audit (7 Dec) and four
+AI review lists (5 Dec). The logged results (H1–H4, the logged decision layer) are unchanged.
+
+- **Recounted from the v1.0.0 release** (`segments_predictions_labels.parquet`, `decisions/*.csv`): 312,276 rows,
+  309,771 labelled, 1,460 matched positives (344 flights), B1 9,607; 321 alerts / 388 stretches, 249 on 1 Feb,
+  533 t summed medians; 91 % of logged alerts' alternative levels use less fuel in OpenAP (fuel total −12 t in the
+  full run). Shown next to the full-run numbers on /results ("§2b · Check it yourself").
+- **Fairer H2 comparison** (descriptive, public data): mean season BSS vs B3 0.860, vs calibrated B3 −0.036,
+  vs RATE −0.179, vs LOGIT +0.049; RHi-only logistic AUROC ≥ STRATUM in 3 of 4 folds. On /results.
+- **Wording fixed site-wide:** "physics and satellite agree" (1.05 is an assumption-dependent check; v3 gives 1.48);
+  "82.5 % of contrails" → of the *pixels* all three experts marked (object recall 0.39); "confirmed" contrails →
+  matched (~14 % chance); "close to expert level" removed; EU rule = non-CO₂ MRV mandatory for all flights to and
+  from the EEA from 1 Jan 2027 (European Commission page, checked 9 Dec); competitors add Sankar et al. 2026
+  (AA/Flightkeys RCT), Google–Cathay (Sep 2026) and SATAVIA–Etihad; "first" removed. Teoh 2024's "2 % of
+  flights → 80 % of EF (2019)" checked against the abstract (the audit's "2.7 %" was wrong; kept 2 %).
+- **/airlines** calculator: per advised change from D-006 (79 kg fuel, ~13 t modelled CO₂e), no yearly
+  extrapolation, no per-airline allocation, no "× cheaper than the EU carbon price".
+- **/now**: renamed experimental outlook; shows forecast run age, position age and coverage; **advice pauses** when
+  positions are > 20 min old, the forecast run is > 36 h old, or the sky is a recording.
+- **Home**: Problem / Product / Customer / Ask panel, limits line, DOI link. **About the data §4**: AI
+  acknowledgment in the form Conrad asked for (tools, how, extent, how we checked).
+- **Report card**: the same-day forecast is usually published during the day it covers (issued 09–22 UTC), so
+  `scripts/report_day_ahead.py` re-scores the stored lines against the previous day's build, kept only if issued
+  before the day began; the `report` Action now publishes `day_ahead.json` daily; `forecast_issued` is recorded.
+- Innovation Brief v2 (STRATUM folder `Documents/STRATUM_Innovation_Brief_v2.md/.pdf`, 2,123 / 3,000 words).
+
 ## 2026-12-03 — The film is on Home
 
 - The Innovation Video plays inside Home, hosted on this site: the film's own opening screen, then click or Space

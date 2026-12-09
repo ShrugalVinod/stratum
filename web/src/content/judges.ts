@@ -3,13 +3,13 @@
 // invented facts. Every number is from our own logged runs or from a source listed in `references`.
 // Plans and proposals (price, budget, dates ahead) are labelled as plans.
 
-export const updated = "13 Nov 2026";
+export const updated = "9 Dec 2026";
 
 // ---------------------------------------------------------------- story, mission, values
 export const story = [
   "We are four Grade 9 students at Indus International School in Bengaluru. For the Conrad Challenge 2026–27 we picked a problem most people have never heard of: the white lines planes leave in the sky. A few of them spread into thin cloud that lasts for hours and traps heat.",
   "Our Lean Canvas and research plan are dated 12 October 2026, and we locked our hypotheses the next day, before any result existed. On 18 October we photographed a long contrail over South India. That line is exactly what we are trying to predict: will it fade in seconds, or spread into cloud for hours?",
-  "Why India? Almost all contrail research, and every avoidance trial we found, is over Europe, the North Atlantic and the United States. India is now the world's third-largest domestic aviation market, and we had not found a study that checks contrail forecasts over Indian skies against what a satellite sees.",
+  "Why India? Almost all contrail research is over Europe, the North Atlantic and the United States, and the first avoidance trials in Asia began only in 2026 (Google with Cathay Pacific). India is now the world's third-largest domestic aviation market, and we had not found a study that checks contrail forecasts over Indian skies against what a satellite sees.",
 ];
 
 export const mission =
@@ -85,9 +85,39 @@ export const tools: Tool[] = [
     where: "United States",
     satIndia: "No",
     open: "Published paper; the tool is not public",
-    vs: "STRATUM checks the forecasts over India, where no trial has run, and publishes its daily score.",
+    vs: "STRATUM checks the forecasts over India, where we found no published trial, and publishes its daily score.",
     src: "Sonabend-W et al. 2024",
     href: "https://doi.org/10.1038/s44172-024-00329-7",
+  },
+  {
+    name: "American Airlines, Flightkeys and Google: randomised trial",
+    what: "Dispatcher-led avoidance in a randomised trial (Jan–May 2025): 11.6 % lower contrail formation across 1,232 eligible flights, 62 % for the 112 flights that followed the advice, with no significant fuel difference.",
+    where: "United States",
+    satIndia: "No",
+    open: "Published paper; commercial software",
+    vs: "Shows avoidance can work inside a real airline workflow. STRATUM's job is the step before: how far the forecast can be trusted over India.",
+    src: "Sankar et al. 2026",
+    href: "https://doi.org/10.5194/jecats-1-6-2026",
+  },
+  {
+    name: "Google with Cathay Pacific",
+    what: "An Asia-Pacific avoidance trial in 2026: more than 80 flights followed contrail-avoidance routes, with a roughly 40 % estimated reduction in their contrails' warming from satellite analysis.",
+    where: "Asia-Pacific, including Hong Kong–Singapore",
+    satIndia: "No",
+    open: "Company blog; the tool is not public",
+    vs: "Avoidance has reached Asia. We have not found a published satellite check of contrail forecasts over India itself.",
+    src: "Google, 7 Sep 2026",
+    href: "https://blog.google/innovation-and-ai/models-and-research/google-research/contrail-avoidance-ultra-long-haul-flights/",
+  },
+  {
+    name: "SATAVIA (DECISIONX:NETZERO)",
+    what: "Contrail-aware flight planning from weather models; a multi-year commercial agreement with Etihad Airways after proof-of-concept work with Etihad and KLM.",
+    where: "Etihad's network, among others",
+    satIndia: "No published India check",
+    open: "Commercial",
+    vs: "A commercial product already exists. STRATUM is an open, satellite-checked evidence layer for Indian skies, not a rival planning tool.",
+    src: "European Space Agency",
+    href: "https://business.esa.int/projects/decisionxnetzero",
   },
   {
     name: "Google Research with FlightKeys",
@@ -121,11 +151,11 @@ export const tools: Tool[] = [
   },
   {
     name: "EU non-CO₂ monitoring (default method)",
-    what: "From 2027, estimates each EU-linked flight's contrail effect with CoCiP for airlines' reports.",
-    where: "Every flight into and out of the EEA, India–Europe included",
+    what: "Since 2025 airlines monitor and report the non-CO₂ effects of flights inside the EEA, as CO₂-equivalent per flight, with models that include CoCiP; from January 2027 this is mandatory for all flights to and from the EEA.",
+    where: "Flights to and from the European Economic Area (from 2027)",
     satIndia: "No",
     open: "Public rules",
-    vs: "The same physics we found over-predicts lasting contrails over India about six-fold. STRATUM can check those estimates for Indian skies.",
+    vs: "STRATUM does not replace the airline's approved method. It shows how far the same physics can be trusted over India: raw physics flagged about six times more lasting contrails than Meteosat-9 matched on our 12 days.",
     src: "European Commission",
     href: "https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-aviation_en",
   },
@@ -138,11 +168,11 @@ export const ip: [string, string][] = [
   ],
   [
     "What is hard to copy",
-    "A growing, satellite-labelled record of contrails over India; the daily report card, whose history cannot be rebuilt later; the know-how in our matching and detector rules (what failed, and why); and being first to check contrail forecasts over India in public.",
+    "A growing, satellite-labelled record of contrails over India; the daily report card, whose history cannot be rebuilt later; the know-how in our matching and detector rules (what failed, and why); and a public, dated record of how the forecast did over India.",
   ],
   [
     "What we would keep",
-    "The public map, the daily score and the research data stay open. A paid service would add what an airline needs on top: alerts sent into its own systems, reports for the EU rule, and support. That service code and new labels made for customers would not have to be public.",
+    "The public map, the daily score and the research data stay open. A paid service would add what an airline needs on top: route-group evidence reports, alerts sent into its own systems, and support. That service code and new labels made for customers would not have to be public.",
   ],
   [
     "The DLR licence",
@@ -204,7 +234,7 @@ export const cantDo: string[] = [
   "Air traffic control is not modelled, so every alert is a suggestion for a person to decide on.",
   "The research rests on 12 flight days; the uncertainty ranges per season are wide.",
   "The monsoon cannot be tested yet: cloud hides contrails from the satellite.",
-  "Our model ranks risky flights well, but its probabilities barely beat a constant guess.",
+  "Our model ranks risky flights better than physics rules, but its probabilities are no better than a constant guess, and a simple humidity-only model ranks about as well.",
   "No airline uses STRATUM yet.",
 ];
 
@@ -212,8 +242,8 @@ export const cantDo: string[] = [
 export const customers: { who: string; why: string; pays: string; uses: string }[] = [
   {
     who: "Indian airlines flying to Europe",
-    why: "From 1 Jan 2027 the EU makes every flight between India and Europe report its contrails' climate effect, using the same physics we found over-predicts over India.",
-    pays: "Sustainability or compliance team",
+    why: "From January 2027 EU monitoring and reporting of non-CO₂ effects becomes mandatory for all flights to and from the European Economic Area, with models that include the same physics we found over-predicts over India.",
+    pays: "Sustainability team",
     uses: "Flight dispatch and the reporting team",
   },
   {
@@ -274,12 +304,12 @@ export const marketMath =
 
 export const offer: [string, string, string][] = [
   ["Free", "Public map, daily report card, open data", "₹0, for everyone"],
-  ["STRATUM Report", "For the EU rule: each India–Europe flight's contrail estimate, checked against the satellite, in a report the airline can file", "₹50,000 per aircraft a year (proposed)"],
+  ["STRATUM Report", "For a group of routes: how far the contrail forecast can be trusted over India, the satellite-checked and unknown cases, and the modelled fuel and contrail trade-off of each alternative level. It sits beside the airline's own approved EU reporting, not in place of it", "₹50,000 per aircraft a year (a price we have not tested)"],
   ["STRATUM Alerts", "Daily level advice for the airline's own flights, sent into its dispatch or flight-planning system", "Included with STRATUM Report"],
   ["First pilot", "A three-month shadow trial with one airline", "Free"],
 ];
 export const priceNote =
-  "Our proposed price is ₹50,000 per aircraft a year. We have not tested it with any airline yet. For comparison, in our runs one advised level change used about 79 kg of extra fuel (about 98 litres, so about ₹13,500 at ₹137 a litre, the Delhi jet-fuel price from 1 October 2026) and avoided about 6 t of CO₂-equivalent warming even on the cautious estimate.";
+  "Our proposed price is ₹50,000 per aircraft a year. We have not tested it with any airline yet. For scale: in our second, descriptive analysis (D-006), one advised level change used about 79 kg of extra fuel (about 98 litres, so about ₹13,500 at ₹137 a litre, the Delhi jet-fuel price from 1 October 2026) and avoided about 13 t of modelled CO₂-equivalent warming (about 6 t on the cautious estimate). In the logged decision run the alternative levels mostly used slightly less fuel in the aircraft model. These are model estimates, not measured savings, and contrails carry no carbon price.";
 
 export const costsNow: [string, string, string][] = [
   ["Website and live data (Cloudflare Workers, free plan)", "₹0", "Free plan: 100,000 requests a day"],
@@ -337,13 +367,14 @@ export const glossary: [string, string][] = [
 
 // ---------------------------------------------------------------- references (same list as the brief)
 export const references: { ref: string; href?: string }[] = [
-  { ref: "Lee, D. S., et al. (2021). The contribution of global aviation to anthropogenic climate forcing for 2000 to 2018. Atmospheric Environment, 244, 117834.", href: "https://doi.org/10.1016/j.atmosenv.2020.117834" },
+  { ref: "Lee, D. S., et al. (2021). The contribution of global aviation to anthropogenic climate forcing for 2000 to 2018. Atmospheric Environment, 244, 117834. Values cited are 2018 effective radiative forcing.", href: "https://doi.org/10.1016/j.atmosenv.2020.117834" },
   { ref: "Teoh, R., Schumann, U., Majumdar, A., & Stettler, M. E. J. (2020). Mitigating the climate forcing of aircraft contrails by small-scale diversions and technology adoption. Environmental Science & Technology, 54(5), 2941–2950.", href: "https://doi.org/10.1021/acs.est.9b05608" },
   { ref: "Teoh, R., Schumann, U., Gryspeerdt, E., Shapiro, M., Molloy, J., Koudis, G., Voigt, C., & Stettler, M. E. J. (2022). Aviation contrail climate effects in the North Atlantic from 2016 to 2021. Atmospheric Chemistry and Physics, 22, 10919–10935.", href: "https://doi.org/10.5194/acp-22-10919-2022" },
-  { ref: "Teoh, R., Engberg, Z., Schumann, U., Voigt, C., Shapiro, M., Rohs, S., & Stettler, M. E. J. (2024). Global aviation contrail climate effects from 2019 to 2021. Atmospheric Chemistry and Physics, 24, 6071–6093.", href: "https://doi.org/10.5194/acp-24-6071-2024" },
+  { ref: "Teoh, R., Engberg, Z., Schumann, U., Voigt, C., Shapiro, M., Rohs, S., & Stettler, M. E. J. (2024). Global aviation contrail climate effects from 2019 to 2021. Atmospheric Chemistry and Physics, 24, 6071–6093. 2019 contrail net radiative forcing 62.1 mW/m², 44 % below the 111 mW/m² best estimate for 2018; 2 % of flights caused 80 % of contrail energy forcing in 2019.", href: "https://doi.org/10.5194/acp-24-6071-2024" },
   { ref: "Stuber, N., & Forster, P. (2007). The impact of diurnal variations of air traffic on contrail radiative forcing. Atmospheric Chemistry and Physics, 7, 3153–3162.", href: "https://doi.org/10.5194/acp-7-3153-2007" },
   { ref: "Martín Frías, A., Shapiro, M. L., Engberg, Z., Zopp, R., Soler, M., & Stettler, M. E. J. (2024). Feasibility of contrail avoidance in a commercial flight planning system: an operational analysis. Environmental Research: Infrastructure and Sustainability, 4, 015013.", href: "https://doi.org/10.1088/2634-4505/ad310c" },
   { ref: "Sonabend-W, A., Elkin, C., Dean, T., et al. (2024). Feasibility test of per-flight contrail avoidance in commercial aviation. Communications Engineering, 3, 184.", href: "https://doi.org/10.1038/s44172-024-00329-7" },
+  { ref: "Sankar, T., Dean, T., Abbott, T., et al. (2026). Efficacy of scalable airline-led contrail avoidance. Journal of Environmentally Compatible Air Transport System, 1, 6.", href: "https://doi.org/10.5194/jecats-1-6-2026" },
   { ref: "Gierens, K., Matthes, S., & Rohs, S. (2020). How well can persistent contrails be predicted? Aerospace, 7(12), 169.", href: "https://doi.org/10.3390/aerospace7120169" },
   { ref: "Wolf, K., Bellouin, N., Boucher, O., Rohs, S., & Li, Y. (2025). Correction of ERA5 temperature and relative humidity biases by bivariate quantile mapping for contrail formation analysis. Atmospheric Chemistry and Physics, 25, 157–181.", href: "https://doi.org/10.5194/acp-25-157-2025" },
   { ref: "Driver, O. G. A., Stettler, M. E. J., & Gryspeerdt, E. (2025). Factors limiting contrail detection in satellite imagery. Atmospheric Measurement Techniques, 18, 1115–1134.", href: "https://doi.org/10.5194/amt-18-1115-2025" },
@@ -360,10 +391,12 @@ export const references: { ref: string; href?: string }[] = [
   { ref: "EUMETSAT. Meteosat-9 (IODC) SEVIRI Level 1.5 images and cloud mask. Images © EUMETSAT.", href: "https://data.eumetsat.int/" },
   { ref: "EUMETSAT. Data Policy.", href: "https://www-cdn.eumetsat.int/files/2026-01/45173%20-%20Data_Policy.pdf" },
   { ref: "ECMWF open data (IFS forecasts), CC BY 4.0.", href: "https://www.ecmwf.int/en/forecasts/datasets/open-data" },
-  { ref: "European Commission. Reducing emissions from aviation.", href: "https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-aviation_en" },
+  { ref: "European Commission. Reducing emissions from aviation: monitoring, reporting and verification of non-CO₂ effects.", href: "https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-aviation_en" },
   { ref: "Directive (EU) 2023/958 amending Directive 2003/87/EC as regards aviation's contribution to the Union's economy-wide emission reduction target.", href: "https://eur-lex.europa.eu/legal-content/en/TXT/?uri=CELEX%3A32023L0958" },
   { ref: "AIR News (2025, 20 December). India emerges as world's third largest domestic aviation market.", href: "https://www.newsonair.gov.in/india-emerges-as-worlds-third-largest-domestic-aviation-market" },
   { ref: "Airbus (2026, 29 January). Indian commercial aircraft fleet to reach 2,250 by 2035.", href: "https://www.airbus.com/en/newsroom/press-releases/2026-01-indian-aircraft-fleet-to-reach-2250-by-2035-mro-market-to-hit-us95-billion" },
+  { ref: "Google (2026, 7 September). Our new contrail avoidance trial in Asia-Pacific.", href: "https://blog.google/innovation-and-ai/models-and-research/google-research/contrail-avoidance-ultra-long-haul-flights/" },
+  { ref: "European Space Agency. DECISIONX:NETZERO (SATAVIA), including its multi-year agreement with Etihad Airways.", href: "https://business.esa.int/projects/decisionxnetzero" },
   { ref: "Google (2026, 18 August). Operation Blue Skies: reducing aviation climate impact with AI.", href: "https://blog.google/innovation-and-ai/models-and-research/google-research/blue-skies/" },
   { ref: "Cloudflare. Workers pricing.", href: "https://developers.cloudflare.com/workers/platform/pricing/" },
   { ref: "ICAO / DGCA (2025). CORSIA implementation in India (ICAO Asia-Pacific CORSIA seminar presentation).", href: "https://www.icao.int/sites/default/files/APAC/Meetings/2025/2025%20CORSIASAP/Presentations/PPT-FOR-ICAO-CORSIA-SEMINAR_India.pdf" },
@@ -371,7 +404,7 @@ export const references: { ref: string; href?: string }[] = [
   { ref: "IndiGo (InterGlobe Aviation). Business Responsibility and Sustainability Report FY2025–26, filed 28 July 2026.", href: "https://nsearchives.nseindia.com/corporate/Indigo1_28072026133647_BRSR.pdf" },
   { ref: "The Patents Act, 1970 (India), Section 3(k), as reproduced by WIPO.", href: "https://wipo.int/ip-development/en/agenda/flexibilities/details.jsp?id=8825" },
   { ref: "Department of Science and Technology, Government of India. INSPIRE Awards – MANAK.", href: "https://www.inspireawards-dst.gov.in/" },
-  { ref: "Vinod S., Harsoda A., Kupnur I., Shah A. (2026). STRATUM: how well can persistent contrails be predicted over India? Zenodo (all versions).", href: "https://doi.org/10.5281/zenodo.23480201" },
-  { ref: "Anthropic (2026). Claude Code [AI coding assistant], running Claude Opus 5.5 and Claude Fable 5.2. Used October–November 2026 to write much of the analysis code and the website, and to draft the contrail lines on 100 India satellite scenes that the team then reviewed. Accessed 13 October to 13 November 2026.", href: "https://www.anthropic.com/claude-code" },
-  { ref: "Anthropic (2026). Claude Opus 5.5 and Claude Fable 5.2 [large language models]. Used October–November 2026 to help find and summarise papers and to help draft and edit the Innovation Brief and this website's text from the team's notes and results. Accessed 13 October to 13 November 2026.", href: "https://claude.ai/" },
+  { ref: "Vinod S., Harsoda A., Kupnur I., Shah A. (2026). STRATUM: how well can persistent contrails be predicted over India? Version 1.0.0, Zenodo.", href: "https://doi.org/10.5281/zenodo.23480201" },
+  { ref: "AI acknowledgment (tools). Anthropic Claude Code, running Claude Opus 5.5 and Claude Fable 5.2, used 13 October to December 2026. How we used it: it wrote much of the analysis code, this website and our film (an HTML animation) to our written specifications; drafted contrail lines on 100 India satellite scenes; and helped find and summarise papers and draft and edit text from our notes and results. Extent: large for code, website and film; first drafts for labels and text.", href: "https://www.anthropic.com/claude-code" },
+  { ref: "AI acknowledgment (how we checked it). We chose the research question, wrote and locked the hypotheses and analysis plan, approved every change of plan in writing (deviation log), and decided what to claim. We checked the code with automated tests and known-answer physics tests, reviewed every AI-drafted satellite label by hand, compared the published numbers with the public data release, and rewrote AI-drafted text. The film's aircraft livery and scenes are illustrations." },
 ];

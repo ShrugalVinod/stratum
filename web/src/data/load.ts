@@ -211,6 +211,10 @@ export function loadDashboard(): Promise<Record<string, any> | null> {
 export function loadReportIndex(): Promise<ReportIndex | null> {
   return json(`${BASE}/data/report/index.json`, ReportIndex).catch(() => null);
 }
+/** The same score against the forecast issued before the day began (report-data/ahead/, from 9 Dec 2026). */
+export function loadAheadIndex(): Promise<ReportIndex | null> {
+  return json(`${BASE}/data/report/ahead/index.json`, ReportIndex).catch(() => null);
+}
 export function loadReportDay(date: string): Promise<ReportDay | null> {
   return json(`${BASE}/data/report/days/${date}.json`, ReportDay).catch(() => null);
 }

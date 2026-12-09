@@ -227,7 +227,7 @@ def update_index(index_path: Path, card: dict[str, Any]) -> dict[str, Any]:
     """Add (or replace) the day's summary in the running record, newest first, with totals."""
     keys = ("date", "contrails_seen", "contrails_in_forecast_air", "hit_rate", "chance", "lift",
             "notices", "notices_checked", "notices_confirmed", "checkable_share", "forecast_run",
-            "detector")  # fmt: skip
+            "forecast_issued", "detector")  # fmt: skip
     days = []
     if index_path.exists():
         days = [

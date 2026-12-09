@@ -3,18 +3,16 @@ import { PageHead } from "../components/PageHead";
 import { loadDashboard, loadWeightedSummary } from "../data/load";
 import { Bars, Hours, pc, type Row } from "../components/WarmingCharts";
 import { T } from "../i18n";
-import { ATF_KG_PER_L, type Decisions, perAlert, rupees, year } from "../lib/business";
+import { ATF_KG_PER_L, type Decisions, perAlert, rupees } from "../lib/business";
 
 /** /airlines — the business case: the EU now makes airlines monitor and report their contrails'
- *  climate effect (from 2027 for every flight between India and Europe), where STRATUM fits, and
- *  a calculator for what avoiding contrails would cost an Indian airline in rupees. Facts checked
+ *  non-CO₂ effects (from 2027 for all flights to and from the European Economic Area), where STRATUM
+ *  fits, and what one advised level change costs in fuel, per change (no yearly extrapolation). Facts checked
  *  against the European Commission's aviation page and EUR-Lex on 24 Oct 2026; calculator from
  *  the D-006 decisions (lib/business.ts). */
 
 // defaults, editable on the page (checked 24 Oct 2026)
 const ATF_RS_PER_L = 137; // Delhi ATF from 1 Oct 2026, ₹121 → ₹137 a litre (Business Standard, 1 Oct 2026)
-const EUR_PER_T = 85; // EU ETS allowance, mid-October 2026
-const INR_PER_EUR = 106.56; // reference rate of 19 Oct 2026
 
 const SOURCES = {
   ec: "https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-aviation_en",
@@ -22,30 +20,22 @@ const SOURCES = {
   corsia: "https://www.icao.int/sites/default/files/APAC/Meetings/2025/2025%20CORSIASAP/Presentations/PPT-FOR-ICAO-CORSIA-SEMINAR_India.pdf",
 };
 
-type Airline = { key: string; share: number };
-
 export function Airlines() {
   const [dec, setDec] = useState<Decisions | null | undefined>(undefined);
-  const [airlines, setAirlines] = useState<Airline[]>([]);
-  const [who, setWho] = useState("all");
   const [atf, setAtf] = useState(ATF_RS_PER_L);
-  const [eur, setEur] = useState(EUR_PER_T);
-  const [fx, setFx] = useState(INR_PER_EUR);
   const [dash, setDash] = useState<Record<string, any> | null>(null);
 
   useEffect(() => {
     loadWeightedSummary().then((w) => setDec(w ? (w.decisions as Decisions) : null));
-    loadDashboard().then((d) => {
-      setDash(d);
-      setAirlines(((d?.by_airline ?? []) as { key: string; share_warm_w: number }[]).filter((r) => r.key !== "other").map((r) => ({ key: r.key, share: r.share_warm_w })));
-    });
+    loadDashboard().then((d) => setDash(d));
   }, []);
 
   const p = useMemo(() => (dec ? perAlert(dec) : null), [dec]);
-  const share = who === "all" ? 1 : (airlines.find((a) => a.key === who)?.share ?? 0);
-  const y = p ? year(p, { alertsPerDay: p.perDay * share, atfRsPerL: atf, eurPerT: eur, inrPerEur: fx }) : null;
+  // one advised level change, from the descriptive second analysis (D-006)
+  const fuelRs = p ? (p.fuelKg / ATF_KG_PER_L) * atf : 0;
+  const perT = p && p.avoidedKg > 0 ? fuelRs / (p.avoidedKg / 1000) : Infinity;
+  const perTCautious = p && p.cautiousKg > 0 ? fuelRs / (p.cautiousKg / 1000) : Infinity;
   const rs = (v: number) => rupees(v);
-  const cautiousRsPerT = y && y.cautiousT > 0 ? y.fuelCostRs / y.cautiousT : Infinity;
 
   return (
     <div class="page airlines">
@@ -53,7 +43,7 @@ export function Airlines() {
         label="For airlines · the business case"
         note="EU rules checked 24 Oct 2026"
         lines={["The rules now", "count contrails."]}
-        lede="Since 2025 the European Union has made airlines monitor and report the climate effect of their contrails, and from 2027 that includes every flight between India and Europe. Here is the rule, where STRATUM fits, and what avoiding contrails would cost an airline over India."
+        lede="Since 2025 the European Union has made airlines monitor and report the non-CO₂ effects of their flights, contrails among them, and from 2027 that is mandatory for all flights to and from the European Economic Area. Here is the rule, where STRATUM fits, and what one advised level change costs in fuel in our model."
       />
       <div class="wrap">
         <section class="section pt0" aria-labelledby="rule">
@@ -83,7 +73,7 @@ export function Airlines() {
             </li>
             <li class="al-key">
               <b class="mono">{"1 Jan 2027"}</b>
-              <span>{T("Mandatory for all flights into and out of the European Economic Area: every flight between India and Europe.")}</span>
+              <span>{T("Mandatory for all flights to and from the European Economic Area, which includes Indian airlines' Europe routes.")}</span>
             </li>
             <li>
               <b class="mono">{"End 2027"}</b>
@@ -118,12 +108,12 @@ export function Airlines() {
           <div class="al-cols rv stagger">
             <div>
               <p class="label">{T("What the EU uses")}</p>
-              <p>{T("Its default method estimates each flight's contrail effect with CoCiP, the contrail model STRATUM also uses, driven by weather forecasts, and turns it into CO₂-equivalent (20, 50 and 100 years) in the EU's own tracking system.")}</p>
+              <p>{T("Its default, weather-based method uses climate models including CoCiP, the contrail model STRATUM also uses, and turns each flight's non-CO₂ effects into CO₂-equivalent in the EU's own tracking system.")}</p>
             </div>
             <div>
               <p class="label">{T("What we found over India")}</p>
               <p>
-                {T("That physics flags about six times more lasting contrails over India than the satellite sees (our test H1), and the humidity it relies on is poorly measured at cruise height here. Estimates for India's skies need checking against India's skies.")}{" "}
+                {T("Raw physics flagged about six times more lasting contrails over India than the satellite matched on our 12 days (our test H1), and the humidity it relies on is poorly measured at cruise height here. Estimates for India's skies need checking against India's skies.")}{" "}
                 <a href="/results#h1">H1 →</a>
               </p>
             </div>
@@ -143,75 +133,48 @@ export function Airlines() {
             <p class="label red" id="calc">
               {T("§3 · What would it cost?")}
             </p>
-            <span class="mono-s">{T("per year · from our decision runs (D-006)")}</span>
+            <span class="mono-s">{T("per advised change · descriptive second analysis (D-006)")}</span>
           </div>
           {dec === null && <p class="muted mono">{T("The decision data are not published yet.")}</p>}
-          {p && y && (
+          {p && (
             <>
               <form class="fp-form al-form" onSubmit={(e) => e.preventDefault()}>
                 <label>
-                  <span class="label">{T("Airline")}</span>
-                  <select value={who} onChange={(e) => setWho((e.target as HTMLSelectElement).value)}>
-                    <option value="all">{T("All airlines over India")}</option>
-                    {airlines.map((a) => (
-                      <option value={a.key}>{a.key}</option>
-                    ))}
-                  </select>
-                </label>
-                <label>
                   <span class="label">{T("Jet fuel, ₹ per litre")}</span>
                   <input type="number" min={1} step={1} value={atf} onInput={(e) => setAtf(Number((e.target as HTMLInputElement).value) || 0)} />
-                </label>
-                <label>
-                  <span class="label">{T("Carbon price, € per tonne")}</span>
-                  <input type="number" min={0} step={1} value={eur} onInput={(e) => setEur(Number((e.target as HTMLInputElement).value) || 0)} />
-                </label>
-                <label>
-                  <span class="label">{T("₹ per €")}</span>
-                  <input type="number" min={1} step={0.01} value={fx} onInput={(e) => setFx(Number((e.target as HTMLInputElement).value) || 0)} />
                 </label>
               </form>
 
               <div class="rt-tiles al-tiles">
                 <div>
-                  <b>{Math.round(y.alerts).toLocaleString()}</b>
-                  <span>{`altitude changes a year (${(p.perDay * share).toFixed(1)} a day)`}</span>
+                  <b>{`${Math.round(p.fuelKg)} kg`}</b>
+                  <span>{`extra fuel for one advised level change, about ${rs(fuelRs)}`}</span>
+                </div>
+                <div class="al-good">
+                  <b>{`${(p.avoidedKg / 1000).toFixed(1)} t`}</b>
+                  <span>{`modelled CO₂e of contrail warming avoided (100 years, median; cautious estimate ${(p.cautiousKg / 1000).toFixed(1)} t)`}</span>
                 </div>
                 <div>
-                  <b>{rs(y.fuelCostRs)}</b>
-                  <span>{`extra fuel (${Math.round(y.fuelT).toLocaleString()} t a year)`}</span>
+                  <b>{rs(perT)}</b>
+                  <span>{`of fuel per modelled tonne avoided (cautious estimate ${rs(perTCautious)})`}</span>
                 </div>
-                <div class="al-good">
-                  <b>{Math.round(y.cautiousT).toLocaleString()} t</b>
-                  <span>{`CO₂e of warming avoided, cautious estimate (100 years; median ${Math.round(y.avoidedT).toLocaleString()} t)`}</span>
-                </div>
-                <div class="al-good">
-                  <b>{rs(cautiousRsPerT)}</b>
-                  <span>{`of fuel per tonne avoided on the cautious estimate (median ${rs(y.rsPerTonne)}), against a carbon price of ${rupees(y.carbonRsPerT)} a tonne`}</span>
+                <div>
+                  <b>{dec!.alerts.toLocaleString()}</b>
+                  <span>{`advised changes on ${dec!.days} sample days (the 60 strongest stretches each day were checked)`}</span>
                 </div>
               </div>
 
-              <p class="lede al-line rv">
-                {<>
-                    Even on the cautious estimate, avoiding contrails would cost about <b>{rs(cautiousRsPerT)}</b> of fuel per tonne of CO₂-equivalent warming
-                    avoided: <b>{y.carbonRsPerT > 0 && cautiousRsPerT > 0 ? Math.round(y.carbonRsPerT / cautiousRsPerT) : "—"}×</b> cheaper than the EU's carbon price
-                    (median estimate: {rs(y.rsPerTonne)} a tonne). Contrails carry no carbon price today; the comparison shows how cheap this warming is to avoid.
-                  </>}
-              </p>
-
               <p class="now-warn mono-s">
-                {T("These yearly numbers scale up 12 sample days of flights (the 1st of each month) and only the 60 strongest stretches a day. Read them as an order of magnitude, not a forecast.")}
+                {T("These are model estimates from 12 sample days, not measured savings, and contrails carry no carbon price today. In our logged decision run (the pre-registered one) most alternative levels used slightly less fuel in the aircraft model, so this descriptive analysis is the more cautious picture of cost.")}
               </p>
 
               <p class="small muted">
                 {<>
-                    How: our decision layer redone with STRATUM's probabilities (second analysis D-006) flagged {dec!.alerts} altitude changes on{" "}
-                    {dec!.days} days over India; each used {Math.round(p.fuelKg)} kg of extra fuel and avoided about {(p.avoidedKg / 1000).toFixed(1)} t CO₂e of warming
-                    (100-year median; 20 years: {(p.avoided20Kg / 1000).toFixed(1)} t). An airline's share of the alerts is its share of STRATUM-weighted contrail warming
-                    (Routes & airlines). Only the 60 strongest stretches a day were checked, so the real number of useful changes is higher. Fuel at{" "}
-                    {ATF_KG_PER_L} kg per litre; the extra fuel's own CO₂ is already subtracted from the warming avoided. Contrail warming is converted to CO₂e with
-                    efficacy 0.42 and GWP-100, as pre-registered; other metrics give other numbers. Not modelled: air traffic control, schedules, and whether a
-                    level is free. Defaults (24 Oct 2026): ATF in Delhi from 1 Oct, EU carbon allowance mid-October, reference rate of 19 Oct; change them above.
+                    How: our decision layer redone with STRATUM's probabilities (second analysis D-006, descriptive) flagged {dec!.alerts} altitude changes on{" "}
+                    {dec!.days} days over India; on average each used {Math.round(p.fuelKg)} kg of extra fuel and avoided about {(p.avoidedKg / 1000).toFixed(1)} t CO₂e of
+                    modelled warming (the average of each change's 100-year median; 20 years: {(p.avoided20Kg / 1000).toFixed(1)} t). Fuel at {ATF_KG_PER_L} kg per litre;
+                    the extra fuel's own CO₂ is already subtracted. Contrail warming is converted to CO₂e with efficacy 0.42 and GWP-100, as pre-registered; other
+                    metrics give other numbers. Not modelled: air traffic control, schedules, and whether a level is free.
                   </>}
               </p>
             </>

@@ -7,7 +7,7 @@ import { T } from "../i18n";
 const NAV = [
   ["/", "Home", "Move the plane. Lose the cloud."],
   ["/map", "Map", "Contrails, flights and the satellite proof"],
-  ["/now", "Live advice", "Which planes should move, right now"],
+  ["/now", "Live advice", "Experimental outlook: which planes could avoid a lasting contrail"],
   ["/flight", "Your flight", "Its hidden contrail footprint"],
   ["/spot", "Spot a contrail", "Your photo → the plane that drew it"],
   ["/replay", "What if we'd listened?", "One real day, replayed both ways"],

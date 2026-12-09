@@ -3577,3 +3577,40 @@ a.contact-big:hover {
   font-size: 15px;
   border-left-color: var(--teal);
 }
+.now-status {
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+.j-glance {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 10px;
+}
+.j-glance > div {
+  padding: 14px 16px;
+  background: var(--card);
+  border-top: 2px solid var(--orange);
+}
+.j-glance p:not(.label) {
+  margin: 6px 0 0;
+}
+@media (max-width: 860px) {
+  .j-glance {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .j-glance {
+    grid-template-columns: 1fr;
+  }
+}
+.rc-ahead {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+}
+.rc-ahead p:not(.label) {
+  margin: 6px 0 0;
+}

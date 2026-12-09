@@ -1,7 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { PageHead } from "../components/PageHead";
 import type { ReportDay, ReportIndex } from "../data/contract";
-import { loadReportDay, loadReportIndex } from "../data/load";
+import { loadAheadIndex, loadReportDay, loadReportIndex } from "../data/load";
 import { T } from "../i18n";
 import "../styles/map.css";
 
@@ -25,6 +25,17 @@ export function Report() {
   const [day, setDay] = useState<string | null>(null);
   const [card, setCard] = useState<ReportDay | null | undefined>(undefined);
   const [shapes, setShapes] = useState<{ india: boolean; d: string }[]>([]);
+  // stricter, descriptive re-score: the same lines against the forecast issued before the day began
+  type Pool = { days: number; lines: number; hits: number; hit_rate: number | null; chance_grid: number | null; lift_grid: number | null };
+  const [ahead, setAhead] = useState<{ same_day: Pool; day_ahead: Pool; days_with_both: number } | null>(null);
+  const [aheadIdx, setAheadIdx] = useState<ReportIndex | null>(null);
+  useEffect(() => {
+    loadAheadIndex().then(setAheadIdx);
+    fetch(`${BASE}/data/report/day_ahead.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => setAhead(j && j.day_ahead && j.same_day ? j : null))
+      .catch(() => setAhead(null));
+  }, []);
 
   useEffect(() => {
     loadReportIndex().then((i) => {
@@ -58,7 +69,7 @@ export function Report() {
         label="Report card · once a day"
         note={idx ? `${idx.totals.days} days scored · last updated ${idx.updated}` : idx === null ? "Not published yet" : "Loading…"}
         lines={["Was yesterday's", "forecast right?"]}
-        lede="Once a day STRATUM checks yesterday's contrail forecast against the contrails the satellite actually saw, and keeps the score here, in public, good days and bad. The check runs in the morning or early afternoon, India time, depending on when GitHub starts the job."
+        lede="Once a day STRATUM checks the contrail forecast for yesterday against the contrails the satellite actually saw, and keeps the score here, in public, good days and bad. The forecast is each day's own ECMWF run; a stricter score against the forecast published the day before is further down. Descriptive, physics only."
       />
       <div class="wrap">
         {idx === null && <p class="muted mono">{T("The first report card is written the morning after the daily check starts.")}</p>}
@@ -104,6 +115,19 @@ export function Report() {
                 </div>
                 <Record idx={idx} onPick={setDay} />
                 <p class="mono-s muted">{T("Each day: dot = share of contrails in forecast air, tick = chance. Click a day to open it.")}</p>
+                {ahead && ahead.day_ahead.lines > 0 && (
+                  <div class="rc-ahead">
+                    <p class="label">{T("A stricter test: forecasts issued before the day began")}</p>
+                    <p>
+                      {`The forecast above is each day's own ECMWF run, which is usually published during that day, after some of its satellite images. So we also scored the same contrail lines against the previous day's forecast, kept only when it was published before the day began (${ahead.day_ahead.days} days, ${ahead.day_ahead.lines.toLocaleString()} contrails): ${pc(ahead.day_ahead.hit_rate)} were in its forecast air, against ${pc(ahead.same_day.hit_rate)} for the same-day forecast on the same method. Chance, measured here as the share of the whole map in forecast air at each contrail's hour (an approximation): ${pc(ahead.day_ahead.chance_grid)} and ${pc(ahead.same_day.chance_grid)}. Less impressive than the headline above, and the fairer test.`}
+                    </p>
+                    {aheadIdx && aheadIdx.totals.days > 0 && (
+                      <p>
+                        {`Scored exactly, against the same clear, checkable sky as the headline, since ${aheadIdx.days[aheadIdx.days.length - 1].date}: ${pc(aheadIdx.totals.hit_rate)} of ${aheadIdx.totals.contrails_seen.toLocaleString()} contrails in the day-ahead forecast air, against ${pc(aheadIdx.totals.chance)} by chance (${times(aheadIdx.totals.lift)}, ${aheadIdx.totals.days} days).`}
+                      </p>
+                    )}
+                  </div>
+                )}
               </section>
             )}
           </>

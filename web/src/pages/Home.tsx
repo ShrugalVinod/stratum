@@ -138,6 +138,32 @@ export function Home() {
               <span>Who pays, who uses it, the price and the costs</span>
             </a>
           </nav>
+          <div class="j-glance rv" aria-label="STRATUM in one minute">
+            <div>
+              <p class="label">Problem</p>
+              <p>Some contrails spread into heat-trapping cloud. Forecasts of which flights make them are weak on humidity, and we found no published check of them over India against satellite images.</p>
+            </div>
+            <div>
+              <p class="label">Product</p>
+              <p>A research tool that checks contrail forecasts over India against Meteosat-9 images and models the fuel and warming of a different flight level.</p>
+            </div>
+            <div>
+              <p class="label">Customer</p>
+              <p>First, an Indian airline that flies to Europe: its sustainability team sponsors, dispatch reviews. EU non-CO₂ reporting covers its Europe flights from 2027.</p>
+            </div>
+            <div>
+              <p class="label">Ask</p>
+              <p>One airline or research partner for a free three-month shadow study: forecasts recorded before the satellite check, no flight changed.</p>
+            </div>
+          </div>
+          <p class="small muted rv">
+            What it can't do yet: no real flight has been changed; 12 sample days; the model's probabilities are no better than a constant guess (it ranks
+            flights better than physics); the monsoon is untested. Plan locked 13 Oct 2026 · code and data:{" "}
+            <a href="https://doi.org/10.5281/zenodo.23480201" target="_blank" rel="noopener">
+              DOI 10.5281/zenodo.23480201
+            </a>{" "}
+            · <a href="/results#check">check our numbers yourself</a>
+          </p>
         </div>
       </section>
 
@@ -405,7 +431,7 @@ export function Home() {
             {(
               [
                 ["/3d", "The sky in 3D", "One real day over India: watch lasting contrails being born behind the planes, then switch on STRATUM's advice and watch the planes dodge the humid air. With a one-minute story."],
-                ["/now", "Live advice", "Every airliner over India right now, and the flights expected next: which ones are heading into air where their contrail would last, and the level that avoids it."],
+                ["/now", "Live advice", "An experimental, physics-only outlook for airliners over India and the flights expected next: which ones are heading into air where their contrail would last, and the level that avoids it."],
                 ["/replay", "What if we'd listened?", "One real day over India, played twice side by side: as flown, and as if every STRATUM alert had been followed. Watch the lasting contrails disappear and the warming avoided add up."],
                 ["/flight", "Your flight", "Pick a trip and see its hidden footprint: the minutes it cruises through air where contrails last, its fuel CO₂ next to its contrail's warming, and the level that avoids it."],
                 ["/spot", "Spot a contrail", "Took a photo of a contrail? Find the airliner that drew it. Your photo stays on your phone."],

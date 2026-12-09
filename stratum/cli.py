@@ -733,6 +733,7 @@ def report_card_cmd(
     card = rc.score_day(d, objs, rc.forecast_mask(b1), obs, grid, advisories)
     card.update(
         forecast_run=info.get("run"),
+        forecast_issued=info.get("issued"),
         detector="learned v3 (D-005)" if track == "nn3" else track,
         images=len(keep),
     )

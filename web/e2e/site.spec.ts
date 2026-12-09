@@ -288,7 +288,7 @@ test("For airlines: the rule's dates and a cost in rupees that follows the input
   const errors = collectErrors(page);
   await page.goto("/airlines");
   await expect(page.locator(".al-time")).toContainText("2027");
-  const cost = page.locator(".al-tiles > div").nth(1).locator("b");
+  const cost = page.locator(".al-tiles > div").nth(2).locator("b");
   await expect(cost).toContainText("₹");
   const before = await cost.textContent();
   await page.getByLabel("Jet fuel, ₹ per litre").fill("274");
@@ -354,7 +354,7 @@ test("Live advice: real-looking feeds give advice for a plane in the air and an 
   await expect(card).toContainText("as airliners on this route fly now");
   await expect(card).toContainText("Departs");
 
-  // the live feed goes down: the recorded sky is shown, and says so
+  // the live feed goes down: the recorded sky is shown, says so, and the advice pauses
   await page.unroute("**/api/live**");
   await page.route("**/api/live**", (r) =>
     r.fulfill({
@@ -366,9 +366,11 @@ test("Live advice: real-looking feeds give advice for a plane in the air and an 
     }),
   );
   await page.goto("/now");
-  await expect(page.locator(".now-recorded")).toContainText("The live feed is down.");
-  await expect(page.locator(".now-recorded")).toContainText("only 16 airliners");
-  await expect(board).toContainText("IGO5001");
+  await expect(page.locator(".now-recorded").last()).toContainText("The live feed is down.");
+  await expect(page.locator(".now-recorded").last()).toContainText("only 16 airliners");
+  await expect(page.locator(".now-recorded").first()).toContainText("Out of date: advice paused.");
+  await expect(page.locator(".now-board")).toContainText("Advice paused");
+  await expect(page.locator(".now-table")).toHaveCount(0);
   expect(errors, errors.join("\n")).toHaveLength(0);
 });
 

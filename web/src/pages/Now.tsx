@@ -300,15 +300,24 @@ export function Now() {
   };
 
   const shown = all ? ranked : ranked.filter((r) => r.advice?.alert || (r.advice?.nLasting ?? 0) > 0).slice(0, 40);
+
+  // Freshness gate: advice is paused when the inputs are old or the sky is a recording (audit, Dec 2026).
+  const runT = ol?.info.run ? Date.parse(ol.info.run.length <= 17 ? ol.info.run.replace("Z", ":00Z") : ol.info.run) : NaN;
+  const runAgeH = Number.isFinite(runT) ? (Date.now() - runT) / 3.6e6 : null;
+  const staleWhy: string[] = [];
+  if (live && !live.fb && live.age != null && live.age > 20) staleWhy.push(`the aircraft positions are ${live.age} minutes old`);
+  if (live?.fb && live.fb.reason !== "asked") staleWhy.push("the live aircraft feed is down (the sky shown is a recording)");
+  if (runAgeH != null && runAgeH > 36) staleWhy.push(`the forecast run is ${Math.round(runAgeH)} hours old`);
+  const stale = staleWhy.length > 0;
   const end = (live?.at ?? Date.now()) + HOURS * HOUR;
 
   return (
     <div class="page now">
       <PageHead
-        label="Live advice · today's forecast"
+        label="Experimental outlook · physics only"
         note={ol?.info.run ? `Forecast: ECMWF run ${ol.info.run.slice(0, 10)} ${ol.info.run.slice(11, 13)} UTC` : "Loading…"}
-        lines={["Which planes", "should move", "right now?"]}
-        lede="Every airliner over India right now, and the flights expected in the next 12 hours, checked against today's weather forecast. Where a plane is about to fly through air in which its contrail would last, and a level 2,000 or 4,000 ft away avoids it for less CO₂ than the contrail's warming, STRATUM says which level, and for how long."
+        lines={["Which planes", "could avoid", "a lasting contrail?"]}
+        lede="An experimental outlook: the airliners over India in the latest position data, and the flights expected in the next 12 hours, checked against the latest ECMWF forecast with physics only. Where a plane is heading into air in which its contrail would last, and a level 2,000 or 4,000 ft away avoids it for less CO₂ than the contrail's warming, STRATUM shows which level and for how long. The forecast run and the age of the data are shown below; when they are out of date, the advice pauses."
       />
       <div class="wrap">
         <div class="now-bar">
@@ -341,6 +350,15 @@ export function Now() {
           </label>
         </div>
 
+        <p class="now-status mono-s">
+          {`Experimental outlook, physics only, not validated as flight advice · Forecast: ${ol?.info.run ? `ECMWF run ${ol.info.run.slice(0, 10)} ${ol.info.run.slice(11, 13)} UTC${runAgeH != null ? ` (${Math.round(runAgeH)} h old)` : ""}` : "loading"} · Positions: ${live?.fb ? `recorded ${utc(live.fb.recorded_t)} UTC` : live?.age != null ? `${live.age} min old` : live ? "just loaded" : "loading"} · ${live ? `${live.ac.length} airliners in the feed (OpenSky does not see every flight)` : ""}`}
+        </p>
+        {stale && (
+          <p class="now-warn now-recorded">
+            <b>{T("Out of date: advice paused.")}</b>{" "}
+            {`Because ${staleWhy.join(" and ")}, this page shows no level advice until fresh data arrive. The map still shows the sky as last recorded.`}
+          </p>
+        )}
         {geoErr && <p class="now-warn mono-s">{T("Your location is not available. Pick a city instead.")}</p>}
         {ol === null && <p class="now-warn mono-s">{T("The forecast cannot be loaded right now. Try again in a minute.")}</p>}
         {ol && !covered && (
@@ -351,7 +369,7 @@ export function Now() {
         {live?.fb && (
           <p class="now-warn now-recorded">
             <b>{live.fb.reason === "asked" ? T("Demo mode: a recorded sky.") : T("The live feed is down.")}</b>{" "}
-            {`${live.fb.reason === "thin" ? `The OpenSky Network shows only ${live.fb.live_count} airliners over India right now, so this ` : "This "}is the real sky recorded at ${utc(live.fb.recorded_t)} UTC on ${new Date(live.fb.recorded_t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}: ${live.ac.length} airliners with their positions, levels and routes as recorded, shown as if it were now and checked against today's forecast.`}{" "}
+            {`${live.fb.reason === "thin" ? `The OpenSky Network shows only ${live.fb.live_count} airliners over India right now, so this ` : "This "}is the real sky recorded at ${utc(live.fb.recorded_t)} UTC on ${new Date(live.fb.recorded_t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}: ${live.ac.length} airliners with their positions, levels and routes as recorded, shown for reference.`}{" "}
             {live.fb.reason === "asked" && <a href="/now">{T("Back to the live sky")}</a>}
           </p>
         )}
@@ -477,13 +495,15 @@ export function Now() {
         <section class="now-board" aria-labelledby="board-title">
           <div class="now-board-head">
             <h2 id="board-title" class="display d-s">
-              {mode === "now" ? T("Advice for the planes in the air") : T("Advice for the flights expected next")}
+              {mode === "now" ? T("Outlook for the planes in the air") : T("Outlook for the flights expected next")}
             </h2>
             <button class="tool" onClick={() => setAll(!all)}>
               {all ? T("Only those crossing lasting-contrail air") : `Show all ${rows.length}`}
             </button>
           </div>
-          {!ready || !rows.length ? (
+          {stale ? (
+            <p class="now-empty">{T("Advice paused: the data are out of date (see the notice above).")}</p>
+          ) : !ready || !rows.length ? (
             <p class="mono-s muted">{!ready ? T("Reading today's forecast…") : mode === "now" ? T("Loading the airliners…") : T("Loading the expected flights…")}</p>
           ) : !shown.length ? (
             <p class="now-empty">
@@ -561,7 +581,7 @@ export function Now() {
             <b>{T("A research demonstration: no advice is sent to any pilot, airline or air traffic controller, and none should be acted on.")}</b>
           </p>
           <p class="mono-s muted">
-            {`Positions ${live?.fb ? `recorded at ${utc(live.fb.recorded_t)} UTC` : live?.age != null ? `${live.age} min old` : "…"} · refreshed every minute · Live aircraft: The OpenSky Network · Routes: adsb.lol (ODbL) · Types: Mictronics · Airports: OurAirports · Forecast: ECMWF open data (CC BY 4.0)`}
+            {`Positions ${live?.fb ? `recorded at ${utc(live.fb.recorded_t)} UTC` : live?.age != null ? `${live.age} min old` : "…"} · the page checks for new positions every minute · Live aircraft: The OpenSky Network · Routes: adsb.lol (ODbL) · Types: Mictronics · Airports: OurAirports · Forecast: ECMWF open data (CC BY 4.0)`}
           </p>
         </div>
       </div>

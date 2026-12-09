@@ -81,6 +81,11 @@ export function AboutData() {
                 "What is ours: the research question, the hypotheses and every decision. We approved each change to the plan, and each one is logged with a reason. The detector's main check uses contrails drawn by human experts (the DLR dataset), not by AI. We reviewed and tested the work, and we take responsibility for everything published.",
               )}
             </p>
+            <p>
+              {T(
+                "In short, as the Conrad Challenge asks: Tools: Anthropic Claude Code (Claude Opus 5.5 and Claude Fable 5.2), October to December 2026. How: code generation and debugging, this website, our film (an HTML animation, whose aircraft livery and scenes are illustrations), first-draft satellite labels, finding and summarising papers, and editing text. Extent: large for code, website and film; first drafts only for labels and writing. How we checked it: automated tests and known-answer physics tests that must not be edited to pass, a hand review of every AI-drafted label, a recount of our published numbers from the public data release, and our own rewriting of every text we publish.",
+              )}
+            </p>
           </section>
           <section class="note rv" id="code">
             <p class="label red">§5 · {T("Code, data and how to cite")}</p>

@@ -10,7 +10,7 @@ export function Innovation() {
         label="What's new"
         note={`Updated ${updated}`}
         lines={["What only", "STRATUM does."]}
-        lede="Other teams forecast contrails. Nobody we found checks those forecasts over India against what a satellite sees. Here is what is new, how it compares with tools that already exist, and what can be protected."
+        lede="Other teams forecast contrails, and airlines have started avoidance trials, in Asia too. We have not found a published check of those forecasts over India against satellite images. Here is what is new, how it compares with tools that already exist, and what can be protected."
       />
       <div class="wrap">
         <section class="section pt0" aria-labelledby="new">
