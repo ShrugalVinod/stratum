@@ -1,14 +1,14 @@
 {
  "contract_version": "2.0.0",
  "build_id": "outlook",
- "created_at": "2026-12-09T00:23:55+00:00",
- "git_commit": "4e40c2e8fb6478800b633204817ea59140c8b20a",
+ "created_at": "2026-12-09T13:24:14+00:00",
+ "git_commit": "e7a778aebb412c97c2e46f5aeb3446ead718a17c",
  "config_hash": "n/a",
  "pipeline_version": "outlook-v1",
- "model_version": "ECMWF IFS open-data forecast, run 2026-12-08 00 UTC; physics only (experimental)",
+ "model_version": "ECMWF IFS open-data forecast, run 2026-12-09 00 UTC; physics only (experimental)",
  "days": [
-  "2026-12-08",
-  "2026-12-09"
+  "2026-12-09",
+  "2026-12-10"
  ],
  "days_with_flights": [],
  "flight_levels": [
