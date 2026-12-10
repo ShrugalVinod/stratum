@@ -1,8 +1,8 @@
 {
  "contract_version": "2.0.0",
  "build_id": "outlook",
- "created_at": "2026-12-09T13:24:14+00:00",
- "git_commit": "e7a778aebb412c97c2e46f5aeb3446ead718a17c",
+ "created_at": "2026-12-10T00:13:13+00:00",
+ "git_commit": "b7515615d2e1eb6dc2762c8611c216f4e8166eae",
  "config_hash": "n/a",
  "pipeline_version": "outlook-v1",
  "model_version": "ECMWF IFS open-data forecast, run 2026-12-09 00 UTC; physics only (experimental)",
