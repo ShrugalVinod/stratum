@@ -1,9 +1,9 @@
 {
- "run": "2026-12-12T00:00Z",
- "issued": "2026-12-13T05:26Z",
+ "run": "2026-12-13T00:00Z",
+ "issued": "2026-12-14T01:09Z",
  "days": [
-  "2026-12-12",
-  "2026-12-13"
+  "2026-12-13",
+  "2026-12-14"
  ],
  "credit": "Forecast: ECMWF open data (IFS, CC BY 4.0), processed by STRATUM",
  "threshold": 0.5,
@@ -11,708 +11,141 @@
  "advisories": [
   {
    "id": "C001/26",
-   "valid_from": "2026-12-12T00:00Z",
-   "valid_to": "2026-12-12T06:00Z",
-   "b": "2612120000",
-   "c": "2612120600",
+   "valid_from": "2026-12-13T00:00Z",
+   "valid_to": "2026-12-13T06:00Z",
+   "b": "2612130000",
+   "c": "2612130600",
+   "fl_low": 300,
+   "fl_high": 300,
+   "bbox": [
+    34.12,
+    88.88,
+    37.12,
+    97.88
+   ],
+   "centre": [
+    35.62,
+    93.38
+   ],
+   "near": "Guwahati",
+   "near_km": 1065,
+   "mean_fraction": 0.87,
+   "drier_fls": [
+    340,
+    360
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3408N08852E - 3708N09752E (1070 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C002/26",
+   "valid_from": "2026-12-13T00:00Z",
+   "valid_to": "2026-12-13T06:00Z",
+   "b": "2612130000",
+   "c": "2612130600",
    "fl_low": 400,
    "fl_high": 400,
    "bbox": [
-    10.12,
-    67.88,
     13.12,
+    67.88,
+    16.12,
     73.88
    ],
    "centre": [
-    11.62,
+    14.62,
     70.88
    ],
    "near": "Goa",
-   "near_km": 527,
+   "near_km": 329,
+   "mean_fraction": 0.63,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 1308N06752E - 1608N07352E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C003/26",
+   "valid_from": "2026-12-13T00:00Z",
+   "valid_to": "2026-12-13T06:00Z",
+   "b": "2612130000",
+   "c": "2612130600",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    5.88,
+    88.88,
+    7.12,
+    97.88
+   ],
+   "centre": [
+    6.5,
+    93.38
+   ],
+   "near": "Port Blair",
+   "near_km": 574,
    "mean_fraction": 0.95,
    "drier_fls": [
     360,
     380
    ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 1008N06752E - 1308N07352E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C002/26",
-   "valid_from": "2026-12-12T00:00Z",
-   "valid_to": "2026-12-12T06:00Z",
-   "b": "2612120000",
-   "c": "2612120600",
-   "fl_low": 300,
-   "fl_high": 300,
-   "bbox": [
-    34.12,
-    85.88,
-    37.12,
-    91.88
-   ],
-   "centre": [
-    35.62,
-    88.88
-   ],
-   "near": "Guwahati",
-   "near_km": 1086,
-   "mean_fraction": 0.63,
-   "drier_fls": [
-    340,
-    360
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3408N08552E - 3708N09152E (1090 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C003/26",
-   "valid_from": "2026-12-12T00:00Z",
-   "valid_to": "2026-12-12T06:00Z",
-   "b": "2612120000",
-   "c": "2612120600",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    13.12,
-    70.88,
-    16.12,
-    76.88
-   ],
-   "centre": [
-    14.62,
-    73.88
-   ],
-   "near": "Goa",
-   "near_km": 84,
-   "mean_fraction": 0.52,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 1308N07052E - 1608N07652E (NEAR GOA). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N08852E - 0708N09752E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
   },
   {
    "id": "C004/26",
-   "valid_from": "2026-12-12T00:00Z",
-   "valid_to": "2026-12-12T06:00Z",
-   "b": "2612120000",
-   "c": "2612120600",
+   "valid_from": "2026-12-13T00:00Z",
+   "valid_to": "2026-12-13T06:00Z",
+   "b": "2612130000",
+   "c": "2612130600",
    "fl_low": 400,
    "fl_high": 400,
    "bbox": [
-    7.12,
-    67.88,
     10.12,
+    67.88,
+    13.12,
     70.88
    ],
    "centre": [
-    8.62,
+    11.62,
     69.38
    ],
-   "near": "Kochi",
-   "near_km": 772,
-   "mean_fraction": 0.77,
+   "near": "Goa",
+   "near_km": 640,
+   "mean_fraction": 0.8,
    "drier_fls": [
     340,
     360
    ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N06752E - 1008N07052E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 1008N06752E - 1308N07052E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
   },
   {
    "id": "C005/26",
-   "valid_from": "2026-12-12T00:00Z",
-   "valid_to": "2026-12-12T06:00Z",
-   "b": "2612120000",
-   "c": "2612120600",
-   "fl_low": 300,
-   "fl_high": 320,
-   "bbox": [
-    34.12,
-    91.88,
-    37.12,
-    94.88
-   ],
-   "centre": [
-    35.62,
-    93.38
-   ],
-   "near": "Guwahati",
-   "near_km": 1065,
-   "mean_fraction": 0.59,
-   "drier_fls": [
-    280,
-    360
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300-FL320 WI AREA 3408N09152E - 3708N09452E (1070 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL280 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C006/26",
-   "valid_from": "2026-12-12T06:00Z",
-   "valid_to": "2026-12-12T12:00Z",
-   "b": "2612120600",
-   "c": "2612121200",
-   "fl_low": 300,
-   "fl_high": 300,
-   "bbox": [
-    34.12,
-    88.88,
-    37.12,
-    97.88
-   ],
-   "centre": [
-    35.62,
-    93.38
-   ],
-   "near": "Guwahati",
-   "near_km": 1065,
-   "mean_fraction": 0.71,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3408N08852E - 3708N09752E (1070 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C007/26",
-   "valid_from": "2026-12-12T06:00Z",
-   "valid_to": "2026-12-12T12:00Z",
-   "b": "2612120600",
-   "c": "2612121200",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    10.12,
-    67.88,
-    13.12,
-    73.88
-   ],
-   "centre": [
-    11.62,
-    70.88
-   ],
-   "near": "Goa",
-   "near_km": 527,
-   "mean_fraction": 0.7,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 1008N06752E - 1308N07352E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C008/26",
-   "valid_from": "2026-12-12T06:00Z",
-   "valid_to": "2026-12-12T12:00Z",
-   "b": "2612120600",
-   "c": "2612121200",
+   "valid_from": "2026-12-13T00:00Z",
+   "valid_to": "2026-12-13T06:00Z",
+   "b": "2612130000",
+   "c": "2612130600",
    "fl_low": 400,
    "fl_high": 400,
    "bbox": [
     5.88,
-    76.88,
+    79.88,
     7.12,
-    85.88
-   ],
-   "centre": [
-    6.5,
-    81.38
-   ],
-   "near": "Thiruvananthapuram",
-   "near_km": 539,
-   "mean_fraction": 0.8,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N07652E - 0708N08552E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C009/26",
-   "valid_from": "2026-12-12T06:00Z",
-   "valid_to": "2026-12-12T12:00Z",
-   "b": "2612120600",
-   "c": "2612121200",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    5.88,
-    88.88,
-    7.12,
-    97.88
-   ],
-   "centre": [
-    6.5,
-    93.38
-   ],
-   "near": "Port Blair",
-   "near_km": 574,
-   "mean_fraction": 0.72,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N08852E - 0708N09752E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C010/26",
-   "valid_from": "2026-12-12T06:00Z",
-   "valid_to": "2026-12-12T12:00Z",
-   "b": "2612120600",
-   "c": "2612121200",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    5.88,
-    67.88,
-    7.12,
-    73.88
-   ],
-   "centre": [
-    6.5,
-    70.88
-   ],
-   "near": "Thiruvananthapuram",
-   "near_km": 707,
-   "mean_fraction": 0.78,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N06752E - 0708N07352E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C011/26",
-   "valid_from": "2026-12-12T12:00Z",
-   "valid_to": "2026-12-12T18:00Z",
-   "b": "2612121200",
-   "c": "2612121800",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    7.12,
-    73.88,
-    10.12,
-    79.88
-   ],
-   "centre": [
-    8.62,
-    76.88
-   ],
-   "near": "Thiruvananthapuram",
-   "near_km": 14,
-   "mean_fraction": 0.66,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N07352E - 1008N07952E (NEAR THIRUVANANTHAPURAM). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C012/26",
-   "valid_from": "2026-12-12T12:00Z",
-   "valid_to": "2026-12-12T18:00Z",
-   "b": "2612121200",
-   "c": "2612121800",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    5.88,
-    88.88,
-    7.12,
-    97.88
-   ],
-   "centre": [
-    6.5,
-    93.38
-   ],
-   "near": "Port Blair",
-   "near_km": 574,
-   "mean_fraction": 0.94,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N08852E - 0708N09752E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C013/26",
-   "valid_from": "2026-12-12T12:00Z",
-   "valid_to": "2026-12-12T18:00Z",
-   "b": "2612121200",
-   "c": "2612121800",
-   "fl_low": 300,
-   "fl_high": 300,
-   "bbox": [
-    34.12,
-    85.88,
-    37.12,
-    91.88
-   ],
-   "centre": [
-    35.62,
     88.88
    ],
-   "near": "Guwahati",
-   "near_km": 1086,
-   "mean_fraction": 0.53,
-   "drier_fls": [
-    320,
-    340
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3408N08552E - 3708N09152E (1090 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL320 OR FL340. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C014/26",
-   "valid_from": "2026-12-12T12:00Z",
-   "valid_to": "2026-12-12T18:00Z",
-   "b": "2612121200",
-   "c": "2612121800",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    5.88,
-    67.88,
-    7.12,
-    76.88
-   ],
    "centre": [
     6.5,
-    72.38
+    84.38
    ],
    "near": "Thiruvananthapuram",
-   "near_km": 552,
-   "mean_fraction": 0.84,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N06752E - 0708N07652E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C015/26",
-   "valid_from": "2026-12-12T12:00Z",
-   "valid_to": "2026-12-12T18:00Z",
-   "b": "2612121200",
-   "c": "2612121800",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    5.88,
-    76.88,
-    7.12,
-    82.88
-   ],
-   "centre": [
-    6.5,
-    79.88
-   ],
-   "near": "Thiruvananthapuram",
-   "near_km": 394,
-   "mean_fraction": 0.99,
-   "drier_fls": [
-    340,
-    360
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N07652E - 0708N08252E (390 KM FROM THIRUVANANTHAPURAM). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C016/26",
-   "valid_from": "2026-12-12T18:00Z",
-   "valid_to": "2026-12-13T00:00Z",
-   "b": "2612121800",
-   "c": "2612130000",
-   "fl_low": 300,
-   "fl_high": 300,
-   "bbox": [
-    34.12,
-    85.88,
-    37.12,
-    94.88
-   ],
-   "centre": [
-    35.62,
-    90.38
-   ],
-   "near": "Guwahati",
-   "near_km": 1062,
-   "mean_fraction": 0.93,
-   "drier_fls": [
-    340,
-    360
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3408N08552E - 3708N09452E (1060 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C017/26",
-   "valid_from": "2026-12-12T18:00Z",
-   "valid_to": "2026-12-13T00:00Z",
-   "b": "2612121800",
-   "c": "2612130000",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    7.12,
-    67.88,
-    10.12,
-    76.88
-   ],
-   "centre": [
-    8.62,
-    72.38
-   ],
-   "near": "Kochi",
-   "near_km": 452,
-   "mean_fraction": 0.84,
-   "drier_fls": [
-    340,
-    360
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N06752E - 1008N07652E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C018/26",
-   "valid_from": "2026-12-12T18:00Z",
-   "valid_to": "2026-12-13T00:00Z",
-   "b": "2612121800",
-   "c": "2612130000",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    7.12,
-    91.88,
-    10.12,
-    98.12
-   ],
-   "centre": [
-    8.62,
-    95.0
-   ],
-   "near": "Port Blair",
-   "near_km": 416,
-   "mean_fraction": 0.57,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N09152E - 1008N09808E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C019/26",
-   "valid_from": "2026-12-12T18:00Z",
-   "valid_to": "2026-12-13T00:00Z",
-   "b": "2612121800",
-   "c": "2612130000",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    5.88,
-    88.88,
-    7.12,
-    97.88
-   ],
-   "centre": [
-    6.5,
-    93.38
-   ],
-   "near": "Port Blair",
-   "near_km": 574,
-   "mean_fraction": 0.94,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N08852E - 0708N09752E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C020/26",
-   "valid_from": "2026-12-12T18:00Z",
-   "valid_to": "2026-12-13T00:00Z",
-   "b": "2612121800",
-   "c": "2612130000",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    5.88,
-    67.88,
-    7.12,
-    76.88
-   ],
-   "centre": [
-    6.5,
-    72.38
-   ],
-   "near": "Thiruvananthapuram",
-   "near_km": 552,
-   "mean_fraction": 0.9,
-   "drier_fls": [
-    340,
-    360
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N06752E - 0708N07652E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C021/26",
-   "valid_from": "2026-12-13T00:00Z",
-   "valid_to": "2026-12-13T06:00Z",
-   "b": "2612130000",
-   "c": "2612130600",
-   "fl_low": 300,
-   "fl_high": 300,
-   "bbox": [
-    34.12,
-    85.88,
-    37.12,
-    94.88
-   ],
-   "centre": [
-    35.62,
-    90.38
-   ],
-   "near": "Guwahati",
-   "near_km": 1062,
-   "mean_fraction": 0.79,
-   "drier_fls": [
-    340,
-    360
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3408N08552E - 3708N09452E (1060 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C022/26",
-   "valid_from": "2026-12-13T00:00Z",
-   "valid_to": "2026-12-13T06:00Z",
-   "b": "2612130000",
-   "c": "2612130600",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    10.12,
-    67.88,
-    13.12,
-    76.88
-   ],
-   "centre": [
-    11.62,
-    72.38
-   ],
-   "near": "Goa",
-   "near_km": 447,
+   "near_km": 852,
    "mean_fraction": 0.6,
    "drier_fls": [
     360,
     380
    ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 1008N06752E - 1308N07652E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N07952E - 0708N08852E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
   },
   {
-   "id": "C023/26",
-   "valid_from": "2026-12-13T00:00Z",
-   "valid_to": "2026-12-13T06:00Z",
-   "b": "2612130000",
-   "c": "2612130600",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    7.12,
-    67.88,
-    10.12,
-    73.88
-   ],
-   "centre": [
-    8.62,
-    70.88
-   ],
-   "near": "Kochi",
-   "near_km": 611,
-   "mean_fraction": 0.75,
-   "drier_fls": [
-    340,
-    360
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N06752E - 1008N07352E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C024/26",
-   "valid_from": "2026-12-13T00:00Z",
-   "valid_to": "2026-12-13T06:00Z",
-   "b": "2612130000",
-   "c": "2612130600",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    7.12,
-    91.88,
-    10.12,
-    98.12
-   ],
-   "centre": [
-    8.62,
-    95.0
-   ],
-   "near": "Port Blair",
-   "near_km": 416,
-   "mean_fraction": 0.59,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N09152E - 1008N09808E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C025/26",
-   "valid_from": "2026-12-13T00:00Z",
-   "valid_to": "2026-12-13T06:00Z",
-   "b": "2612130000",
-   "c": "2612130600",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    5.88,
-    88.88,
-    7.12,
-    97.88
-   ],
-   "centre": [
-    6.5,
-    93.38
-   ],
-   "near": "Port Blair",
-   "near_km": 574,
-   "mean_fraction": 0.9,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N08852E - 0708N09752E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C026/26",
-   "valid_from": "2026-12-13T06:00Z",
-   "valid_to": "2026-12-13T12:00Z",
-   "b": "2612130600",
-   "c": "2612131200",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    10.12,
-    67.88,
-    13.12,
-    76.88
-   ],
-   "centre": [
-    11.62,
-    72.38
-   ],
-   "near": "Goa",
-   "near_km": 447,
-   "mean_fraction": 0.79,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 1008N06752E - 1308N07652E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C027/26",
+   "id": "C006/26",
    "valid_from": "2026-12-13T06:00Z",
    "valid_to": "2026-12-13T12:00Z",
    "b": "2612130600",
@@ -731,15 +164,96 @@
    ],
    "near": "Guwahati",
    "near_km": 1055,
-   "mean_fraction": 0.84,
+   "mean_fraction": 0.8,
    "drier_fls": [
-    340,
-    360
+    360,
+    380
    ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3408N08852E - 3708N09452E (1050 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3408N08852E - 3708N09452E (1050 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
   },
   {
-   "id": "C028/26",
+   "id": "C007/26",
+   "valid_from": "2026-12-13T06:00Z",
+   "valid_to": "2026-12-13T12:00Z",
+   "b": "2612130600",
+   "c": "2612131200",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    13.12,
+    67.88,
+    16.12,
+    73.88
+   ],
+   "centre": [
+    14.62,
+    70.88
+   ],
+   "near": "Goa",
+   "near_km": 329,
+   "mean_fraction": 0.69,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 1308N06752E - 1608N07352E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C008/26",
+   "valid_from": "2026-12-13T06:00Z",
+   "valid_to": "2026-12-13T12:00Z",
+   "b": "2612130600",
+   "c": "2612131200",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    5.88,
+    88.88,
+    7.12,
+    97.88
+   ],
+   "centre": [
+    6.5,
+    93.38
+   ],
+   "near": "Port Blair",
+   "near_km": 574,
+   "mean_fraction": 0.79,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N08852E - 0708N09752E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C009/26",
+   "valid_from": "2026-12-13T06:00Z",
+   "valid_to": "2026-12-13T12:00Z",
+   "b": "2612130600",
+   "c": "2612131200",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    10.12,
+    67.88,
+    13.12,
+    70.88
+   ],
+   "centre": [
+    11.62,
+    69.38
+   ],
+   "near": "Goa",
+   "near_km": 640,
+   "mean_fraction": 0.87,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 1008N06752E - 1308N07052E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C010/26",
    "valid_from": "2026-12-13T06:00Z",
    "valid_to": "2026-12-13T12:00Z",
    "b": "2612130600",
@@ -758,123 +272,42 @@
    ],
    "near": "Guwahati",
    "near_km": 1139,
-   "mean_fraction": 0.89,
+   "mean_fraction": 0.79,
    "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300-FL320 WI AREA 3408N09452E - 3708N09808E (1140 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C029/26",
-   "valid_from": "2026-12-13T06:00Z",
-   "valid_to": "2026-12-13T12:00Z",
-   "b": "2612130600",
-   "c": "2612131200",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    5.88,
-    67.88,
-    7.12,
-    76.88
-   ],
-   "centre": [
-    6.5,
-    72.38
-   ],
-   "near": "Thiruvananthapuram",
-   "near_km": 552,
-   "mean_fraction": 0.65,
-   "drier_fls": [
-    340,
+    280,
     360
    ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N06752E - 0708N07652E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300-FL320 WI AREA 3408N09452E - 3708N09808E (1140 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL280 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
   },
   {
-   "id": "C030/26",
-   "valid_from": "2026-12-13T06:00Z",
-   "valid_to": "2026-12-13T12:00Z",
-   "b": "2612130600",
-   "c": "2612131200",
+   "id": "C011/26",
+   "valid_from": "2026-12-13T12:00Z",
+   "valid_to": "2026-12-13T18:00Z",
+   "b": "2612131200",
+   "c": "2612131800",
    "fl_low": 400,
    "fl_high": 400,
    "bbox": [
     7.12,
-    67.88,
+    91.88,
     10.12,
-    70.88
+    98.12
    ],
    "centre": [
     8.62,
-    69.38
+    95.0
    ],
-   "near": "Kochi",
-   "near_km": 772,
-   "mean_fraction": 0.52,
-   "drier_fls": [
-    340,
-    360
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N06752E - 1008N07052E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C031/26",
-   "valid_from": "2026-12-13T12:00Z",
-   "valid_to": "2026-12-13T18:00Z",
-   "b": "2612131200",
-   "c": "2612131800",
-   "fl_low": 400,
-   "fl_high": 400,
-   "bbox": [
-    13.12,
-    67.88,
-    16.12,
-    73.88
-   ],
-   "centre": [
-    14.62,
-    70.88
-   ],
-   "near": "Goa",
-   "near_km": 329,
-   "mean_fraction": 0.64,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 1308N06752E - 1608N07352E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C032/26",
-   "valid_from": "2026-12-13T12:00Z",
-   "valid_to": "2026-12-13T18:00Z",
-   "b": "2612131200",
-   "c": "2612131800",
-   "fl_low": 300,
-   "fl_high": 300,
-   "bbox": [
-    31.12,
-    88.88,
-    34.12,
-    94.88
-   ],
-   "centre": [
-    32.62,
-    91.88
-   ],
-   "near": "Guwahati",
-   "near_km": 721,
+   "near": "Port Blair",
+   "near_km": 416,
    "mean_fraction": 0.56,
    "drier_fls": [
     360,
     380
    ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3108N08852E - 3408N09452E (720 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N09152E - 1008N09808E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
   },
   {
-   "id": "C033/26",
+   "id": "C012/26",
    "valid_from": "2026-12-13T12:00Z",
    "valid_to": "2026-12-13T18:00Z",
    "b": "2612131200",
@@ -893,7 +326,7 @@
    ],
    "near": "Guwahati",
    "near_km": 1139,
-   "mean_fraction": 0.78,
+   "mean_fraction": 0.93,
    "drier_fls": [
     360,
     380
@@ -901,7 +334,61 @@
    "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300-FL340 WI AREA 3408N09452E - 3708N09808E (1140 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
   },
   {
-   "id": "C034/26",
+   "id": "C013/26",
+   "valid_from": "2026-12-13T12:00Z",
+   "valid_to": "2026-12-13T18:00Z",
+   "b": "2612131200",
+   "c": "2612131800",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    5.88,
+    76.88,
+    7.12,
+    85.88
+   ],
+   "centre": [
+    6.5,
+    81.38
+   ],
+   "near": "Thiruvananthapuram",
+   "near_km": 539,
+   "mean_fraction": 0.76,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N07652E - 0708N08552E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C014/26",
+   "valid_from": "2026-12-13T12:00Z",
+   "valid_to": "2026-12-13T18:00Z",
+   "b": "2612131200",
+   "c": "2612131800",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    5.88,
+    85.88,
+    7.12,
+    94.88
+   ],
+   "centre": [
+    6.5,
+    90.38
+   ],
+   "near": "Port Blair",
+   "near_km": 626,
+   "mean_fraction": 0.76,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N08552E - 0708N09452E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C015/26",
    "valid_from": "2026-12-13T12:00Z",
    "valid_to": "2026-12-13T18:00Z",
    "b": "2612131200",
@@ -920,42 +407,42 @@
    ],
    "near": "Guwahati",
    "near_km": 1065,
-   "mean_fraction": 0.7,
+   "mean_fraction": 0.9,
    "drier_fls": [
-    340,
-    360
+    360,
+    380
    ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3408N09152E - 3708N09452E (1070 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3408N09152E - 3708N09452E (1070 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
   },
   {
-   "id": "C035/26",
-   "valid_from": "2026-12-13T12:00Z",
-   "valid_to": "2026-12-13T18:00Z",
-   "b": "2612131200",
-   "c": "2612131800",
+   "id": "C016/26",
+   "valid_from": "2026-12-13T18:00Z",
+   "valid_to": "2026-12-14T00:00Z",
+   "b": "2612131800",
+   "c": "2612140000",
    "fl_low": 400,
    "fl_high": 400,
    "bbox": [
     7.12,
-    67.88,
+    91.88,
     10.12,
-    70.88
+    98.12
    ],
    "centre": [
     8.62,
-    69.38
+    95.0
    ],
-   "near": "Kochi",
-   "near_km": 772,
-   "mean_fraction": 0.54,
+   "near": "Port Blair",
+   "near_km": 416,
+   "mean_fraction": 0.74,
    "drier_fls": [
-    340,
-    360
+    360,
+    380
    ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N06752E - 1008N07052E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N09152E - 1008N09808E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
   },
   {
-   "id": "C036/26",
+   "id": "C017/26",
    "valid_from": "2026-12-13T18:00Z",
    "valid_to": "2026-12-14T00:00Z",
    "b": "2612131800",
@@ -966,23 +453,23 @@
     31.12,
     91.88,
     34.12,
-    97.88
+    98.12
    ],
    "centre": [
     32.62,
-    94.88
+    95.0
    ],
    "near": "Guwahati",
-   "near_km": 779,
-   "mean_fraction": 0.68,
+   "near_km": 783,
+   "mean_fraction": 0.62,
    "drier_fls": [
     360,
     380
    ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3108N09152E - 3408N09752E (780 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3108N09152E - 3408N09808E (780 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
   },
   {
-   "id": "C037/26",
+   "id": "C018/26",
    "valid_from": "2026-12-13T18:00Z",
    "valid_to": "2026-12-14T00:00Z",
    "b": "2612131800",
@@ -1001,7 +488,7 @@
    ],
    "near": "Goa",
    "near_km": 329,
-   "mean_fraction": 0.65,
+   "mean_fraction": 0.62,
    "drier_fls": [
     360,
     380
@@ -1009,11 +496,281 @@
    "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 1308N06752E - 1608N07352E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
   },
   {
-   "id": "C038/26",
+   "id": "C019/26",
    "valid_from": "2026-12-13T18:00Z",
    "valid_to": "2026-12-14T00:00Z",
    "b": "2612131800",
    "c": "2612140000",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    5.88,
+    88.88,
+    7.12,
+    97.88
+   ],
+   "centre": [
+    6.5,
+    93.38
+   ],
+   "near": "Port Blair",
+   "near_km": 574,
+   "mean_fraction": 0.99,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N08852E - 0708N09752E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C020/26",
+   "valid_from": "2026-12-13T18:00Z",
+   "valid_to": "2026-12-14T00:00Z",
+   "b": "2612131800",
+   "c": "2612140000",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    5.88,
+    79.88,
+    7.12,
+    88.88
+   ],
+   "centre": [
+    6.5,
+    84.38
+   ],
+   "near": "Thiruvananthapuram",
+   "near_km": 852,
+   "mean_fraction": 0.8,
+   "drier_fls": [
+    340,
+    360
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N07952E - 0708N08852E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C021/26",
+   "valid_from": "2026-12-14T00:00Z",
+   "valid_to": "2026-12-14T06:00Z",
+   "b": "2612140000",
+   "c": "2612140600",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    7.12,
+    91.88,
+    10.12,
+    98.12
+   ],
+   "centre": [
+    8.62,
+    95.0
+   ],
+   "near": "Port Blair",
+   "near_km": 416,
+   "mean_fraction": 0.91,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N09152E - 1008N09808E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C022/26",
+   "valid_from": "2026-12-14T00:00Z",
+   "valid_to": "2026-12-14T06:00Z",
+   "b": "2612140000",
+   "c": "2612140600",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    7.12,
+    82.88,
+    10.12,
+    91.88
+   ],
+   "centre": [
+    8.62,
+    87.38
+   ],
+   "near": "Port Blair",
+   "near_km": 676,
+   "mean_fraction": 0.6,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N08252E - 1008N09152E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C023/26",
+   "valid_from": "2026-12-14T00:00Z",
+   "valid_to": "2026-12-14T06:00Z",
+   "b": "2612140000",
+   "c": "2612140600",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    5.88,
+    88.88,
+    7.12,
+    97.88
+   ],
+   "centre": [
+    6.5,
+    93.38
+   ],
+   "near": "Port Blair",
+   "near_km": 574,
+   "mean_fraction": 0.97,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N08852E - 0708N09752E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C024/26",
+   "valid_from": "2026-12-14T00:00Z",
+   "valid_to": "2026-12-14T06:00Z",
+   "b": "2612140000",
+   "c": "2612140600",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    16.12,
+    79.88,
+    19.12,
+    85.88
+   ],
+   "centre": [
+    17.62,
+    82.88
+   ],
+   "near": "Visakhapatnam",
+   "near_km": 37,
+   "mean_fraction": 0.4,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 1608N07952E - 1908N08552E (NEAR VISAKHAPATNAM). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C025/26",
+   "valid_from": "2026-12-14T00:00Z",
+   "valid_to": "2026-12-14T06:00Z",
+   "b": "2612140000",
+   "c": "2612140600",
+   "fl_low": 300,
+   "fl_high": 320,
+   "bbox": [
+    34.12,
+    94.88,
+    37.12,
+    98.12
+   ],
+   "centre": [
+    35.62,
+    96.5
+   ],
+   "near": "Guwahati",
+   "near_km": 1139,
+   "mean_fraction": 0.7,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300-FL320 WI AREA 3408N09452E - 3708N09808E (1140 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C026/26",
+   "valid_from": "2026-12-14T06:00Z",
+   "valid_to": "2026-12-14T12:00Z",
+   "b": "2612140600",
+   "c": "2612141200",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    7.12,
+    88.88,
+    10.12,
+    97.88
+   ],
+   "centre": [
+    8.62,
+    93.38
+   ],
+   "near": "Port Blair",
+   "near_km": 341,
+   "mean_fraction": 0.72,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N08852E - 1008N09752E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C027/26",
+   "valid_from": "2026-12-14T06:00Z",
+   "valid_to": "2026-12-14T12:00Z",
+   "b": "2612140600",
+   "c": "2612141200",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    7.12,
+    67.88,
+    10.12,
+    73.88
+   ],
+   "centre": [
+    8.62,
+    70.88
+   ],
+   "near": "Kochi",
+   "near_km": 611,
+   "mean_fraction": 0.64,
+   "drier_fls": [
+    340,
+    360
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N06752E - 1008N07352E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C028/26",
+   "valid_from": "2026-12-14T06:00Z",
+   "valid_to": "2026-12-14T12:00Z",
+   "b": "2612140600",
+   "c": "2612141200",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    13.12,
+    70.88,
+    16.12,
+    76.88
+   ],
+   "centre": [
+    14.62,
+    73.88
+   ],
+   "near": "Goa",
+   "near_km": 84,
+   "mean_fraction": 0.55,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 1308N07052E - 1608N07652E (NEAR GOA). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C029/26",
+   "valid_from": "2026-12-14T06:00Z",
+   "valid_to": "2026-12-14T12:00Z",
+   "b": "2612140600",
+   "c": "2612141200",
    "fl_low": 400,
    "fl_high": 400,
    "bbox": [
@@ -1028,7 +785,7 @@
    ],
    "near": "Port Blair",
    "near_km": 626,
-   "mean_fraction": 0.94,
+   "mean_fraction": 0.87,
    "drier_fls": [
     360,
     380
@@ -1036,58 +793,301 @@
    "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N08552E - 0708N09452E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
   },
   {
-   "id": "C039/26",
-   "valid_from": "2026-12-13T18:00Z",
-   "valid_to": "2026-12-14T00:00Z",
-   "b": "2612131800",
-   "c": "2612140000",
-   "fl_low": 300,
-   "fl_high": 340,
-   "bbox": [
-    34.12,
-    94.88,
-    37.12,
-    98.12
-   ],
-   "centre": [
-    35.62,
-    96.5
-   ],
-   "near": "Guwahati",
-   "near_km": 1139,
-   "mean_fraction": 0.78,
-   "drier_fls": [
-    360,
-    380
-   ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300-FL340 WI AREA 3408N09452E - 3708N09808E (1140 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
-  },
-  {
-   "id": "C040/26",
-   "valid_from": "2026-12-13T18:00Z",
-   "valid_to": "2026-12-14T00:00Z",
-   "b": "2612131800",
-   "c": "2612140000",
-   "fl_low": 380,
+   "id": "C030/26",
+   "valid_from": "2026-12-14T06:00Z",
+   "valid_to": "2026-12-14T12:00Z",
+   "b": "2612140600",
+   "c": "2612141200",
+   "fl_low": 400,
    "fl_high": 400,
    "bbox": [
-    7.12,
+    5.88,
     67.88,
-    10.12,
-    70.88
+    7.12,
+    73.88
    ],
    "centre": [
-    8.62,
-    69.38
+    6.5,
+    70.88
    ],
-   "near": "Kochi",
-   "near_km": 772,
-   "mean_fraction": 0.7,
+   "near": "Thiruvananthapuram",
+   "near_km": 707,
+   "mean_fraction": 0.97,
    "drier_fls": [
     340,
     360
    ],
-   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL380-FL400 WI AREA 0708N06752E - 1008N07052E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N06752E - 0708N07352E (OVER THE ARABIAN SEA). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C031/26",
+   "valid_from": "2026-12-14T12:00Z",
+   "valid_to": "2026-12-14T18:00Z",
+   "b": "2612141200",
+   "c": "2612141800",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    7.12,
+    85.88,
+    10.12,
+    94.88
+   ],
+   "centre": [
+    8.62,
+    90.38
+   ],
+   "near": "Port Blair",
+   "near_km": 422,
+   "mean_fraction": 0.74,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N08552E - 1008N09452E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C032/26",
+   "valid_from": "2026-12-14T12:00Z",
+   "valid_to": "2026-12-14T18:00Z",
+   "b": "2612141200",
+   "c": "2612141800",
+   "fl_low": 300,
+   "fl_high": 300,
+   "bbox": [
+    31.12,
+    91.88,
+    34.12,
+    98.12
+   ],
+   "centre": [
+    32.62,
+    95.0
+   ],
+   "near": "Guwahati",
+   "near_km": 783,
+   "mean_fraction": 0.61,
+   "drier_fls": [
+    320,
+    340
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3108N09152E - 3408N09808E (780 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL320 OR FL340. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C033/26",
+   "valid_from": "2026-12-14T12:00Z",
+   "valid_to": "2026-12-14T18:00Z",
+   "b": "2612141200",
+   "c": "2612141800",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    5.88,
+    82.88,
+    7.12,
+    91.88
+   ],
+   "centre": [
+    6.5,
+    87.38
+   ],
+   "near": "Port Blair",
+   "near_km": 821,
+   "mean_fraction": 0.91,
+   "drier_fls": [
+    340,
+    360
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N08252E - 0708N09152E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C034/26",
+   "valid_from": "2026-12-14T12:00Z",
+   "valid_to": "2026-12-14T18:00Z",
+   "b": "2612141200",
+   "c": "2612141800",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    5.88,
+    91.88,
+    7.12,
+    98.12
+   ],
+   "centre": [
+    6.5,
+    95.0
+   ],
+   "near": "Port Blair",
+   "near_km": 622,
+   "mean_fraction": 0.99,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N09152E - 0708N09808E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C035/26",
+   "valid_from": "2026-12-14T12:00Z",
+   "valid_to": "2026-12-14T18:00Z",
+   "b": "2612141200",
+   "c": "2612141800",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    7.12,
+    94.88,
+    10.12,
+    98.12
+   ],
+   "centre": [
+    8.62,
+    96.5
+   ],
+   "near": "Port Blair",
+   "near_km": 532,
+   "mean_fraction": 0.72,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N09452E - 1008N09808E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C036/26",
+   "valid_from": "2026-12-14T18:00Z",
+   "valid_to": "2026-12-15T00:00Z",
+   "b": "2612141800",
+   "c": "2612150000",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    7.12,
+    85.88,
+    10.12,
+    94.88
+   ],
+   "centre": [
+    8.62,
+    90.38
+   ],
+   "near": "Port Blair",
+   "near_km": 422,
+   "mean_fraction": 0.83,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N08552E - 1008N09452E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C037/26",
+   "valid_from": "2026-12-14T18:00Z",
+   "valid_to": "2026-12-15T00:00Z",
+   "b": "2612141800",
+   "c": "2612150000",
+   "fl_low": 300,
+   "fl_high": 300,
+   "bbox": [
+    31.12,
+    91.88,
+    34.12,
+    98.12
+   ],
+   "centre": [
+    32.62,
+    95.0
+   ],
+   "near": "Guwahati",
+   "near_km": 783,
+   "mean_fraction": 0.61,
+   "drier_fls": [
+    320,
+    340
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL300 WI AREA 3108N09152E - 3408N09808E (780 KM FROM GUWAHATI). DRIER LEVELS NEARBY: FL320 OR FL340. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C038/26",
+   "valid_from": "2026-12-14T18:00Z",
+   "valid_to": "2026-12-15T00:00Z",
+   "b": "2612141800",
+   "c": "2612150000",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    5.88,
+    85.88,
+    7.12,
+    94.88
+   ],
+   "centre": [
+    6.5,
+    90.38
+   ],
+   "near": "Port Blair",
+   "near_km": 626,
+   "mean_fraction": 1.0,
+   "drier_fls": [
+    340,
+    360
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N08552E - 0708N09452E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C039/26",
+   "valid_from": "2026-12-14T18:00Z",
+   "valid_to": "2026-12-15T00:00Z",
+   "b": "2612141800",
+   "c": "2612150000",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    7.12,
+    94.88,
+    10.12,
+    98.12
+   ],
+   "centre": [
+    8.62,
+    96.5
+   ],
+   "near": "Port Blair",
+   "near_km": 532,
+   "mean_fraction": 0.99,
+   "drier_fls": [
+    360,
+    380
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0708N09452E - 1008N09808E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL360 OR FL380. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
+  },
+  {
+   "id": "C040/26",
+   "valid_from": "2026-12-14T18:00Z",
+   "valid_to": "2026-12-15T00:00Z",
+   "b": "2612141800",
+   "c": "2612150000",
+   "fl_low": 400,
+   "fl_high": 400,
+   "bbox": [
+    5.88,
+    76.88,
+    7.12,
+    85.88
+   ],
+   "centre": [
+    6.5,
+    81.38
+   ],
+   "near": "Thiruvananthapuram",
+   "near_km": 539,
+   "mean_fraction": 0.78,
+   "drier_fls": [
+    340,
+    360
+   ],
+   "text": "ICE-SUPERSATURATED LAYER: PERSISTENT CONTRAILS LIKELY FL400 WI AREA 0552N07652E - 0708N08552E (OVER THE BAY OF BENGAL). DRIER LEVELS NEARBY: FL340 OR FL360. EXPERIMENTAL, NOT FOR OPERATIONAL USE."
   }
  ]
 }
