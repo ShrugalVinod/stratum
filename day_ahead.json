@@ -639,6 +639,12 @@
    "same_day_issued": "2026-12-13T01:19Z",
    "same_day_hits": 2,
    "same_day_chance_grid": 0.14275757575757575
+  },
+  {
+   "date": "2026-12-14",
+   "lines": 10,
+   "same_day_run": "2026-12-13T00:00Z",
+   "same_day_hits_logged": 2
   }
  ],
  "exact": {
