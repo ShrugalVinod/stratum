@@ -2,12 +2,12 @@
  "made": "scripts/report_day_ahead.py (descriptive)",
  "note": "chance_grid = share of the whole study grid in tolerance-grown forecast air at each line's hour (an approximation; the report card's own chance uses the checkable sky)",
  "same_day": {
-  "days": 49,
-  "lines": 3143,
-  "hits": 1701,
-  "hit_rate": 0.5412026726057907,
-  "chance_grid": 0.35204398597960046,
-  "lift_grid": 1.537315489426231
+  "days": 51,
+  "lines": 3164,
+  "hits": 1711,
+  "hit_rate": 0.5407711757269279,
+  "chance_grid": 0.3515179864383404,
+  "lift_grid": 1.538388351634986
  },
  "day_ahead": {
   "days": 45,
@@ -644,7 +644,19 @@
    "date": "2026-12-14",
    "lines": 10,
    "same_day_run": "2026-12-13T00:00Z",
-   "same_day_hits_logged": 2
+   "same_day_hits_logged": 2,
+   "same_day_issued": "2026-12-15T06:50Z",
+   "same_day_hits": 6,
+   "same_day_chance_grid": 0.2536793388429752
+  },
+  {
+   "date": "2026-12-15",
+   "lines": 11,
+   "same_day_run": "2026-12-15T00:00Z",
+   "same_day_hits_logged": 4,
+   "same_day_issued": "2026-12-15T11:03Z",
+   "same_day_hits": 4,
+   "same_day_chance_grid": 0.2901697971450038
   }
  ],
  "exact": {
