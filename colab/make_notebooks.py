@@ -224,7 +224,10 @@ evaluation year (`MONTHS = "2025-03:2026-02"`; months already done are skipped).
 * **When finished:** copy the block starting `=== STRATUM RUN SUMMARY ===` back to Claude.
 """,
     ),
-    settings("01a_era5_download", 'MONTHS = "2025-03:2026-02"   # whole evaluation year; finished months are skipped\n'),
+    settings(
+        "01a_era5_download",
+        'MONTHS = "2025-03:2026-02"   # whole evaluation year; finished months are skipped\n',
+    ),
     *SETUP,
     code("""
 # ── 7. CDS key from Colab Secrets (never printed) ──────────────────────────
@@ -299,25 +302,25 @@ Also stores the dated OpenSky aircraft-database snapshot in `raw/aircraft_db/`.
     ),
     settings(
         "01b_adsb_ingest",
-        '# The 1st of every month of the evaluation year (Mar 2025 – Feb 2026).\n'
+        "# The 1st of every month of the evaluation year (Mar 2025 – Feb 2026).\n"
         'DAYS = ["2025-03-01", "2025-04-01", "2025-05-01", "2025-06-01", "2025-07-01", "2025-08-01",\n'
         '        "2025-09-01", "2025-10-01", "2025-11-01", "2025-12-01", "2026-01-01", "2026-02-01"]\n'
         "WORKERS = 32\n",
     ),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Aircraft database snapshot (once; skipped if already on Drive) ──────
 assert stratum("ingest-aircraft-db --snapshot 2025-08") == 0
-'''),
-    code('''
+"""),
+    code("""
 # ── 8. Ingest each day (long; streams progress; resumable) ─────────────────
 codes = {}
 for d in DAYS:
     print(f"\\n===== {d} =====")
     codes[d] = stratum(f"ingest-adsb --day {d} --workers {WORKERS}", live=True)
 print("exit codes:", codes)
-'''),
-    code('''
+"""),
+    code("""
 # ── 9. Collect per-day results from the manifests on Drive ─────────────────
 days_out, missing = {}, []
 for d in DAYS:
@@ -329,13 +332,13 @@ for d in DAYS:
     days_out[d] = {k: st.get(k) for k in ("snapshots_ok", "snapshots_missing", "rows_kept", "dropped_non_icao")}
     days_out[d]["gb"] = round(int(sh(f"du -sb '{p}' | cut -f1")) / 1e9, 3)
 print(json.dumps(days_out, indent=1))
-'''),
-    summary_cell('''    "exit_codes": codes,
+"""),
+    summary_cell("""    "exit_codes": codes,
     "days_done": len(days_out),
     "days_missing": missing,
     "gb_written_total": round(sum(v["gb"] for v in days_out.values()), 3),
     "days": days_out,
-'''),
+"""),
 ]
 
 
@@ -374,7 +377,7 @@ and stores 6 infrared channels + the cloud mask on Drive:
         "EXTEND_HOURS = 2\n",
     ),
     *SETUP,
-    code('''
+    code("""
 # ── 7. EUMETSAT key from Colab Secrets (never printed) ─────────────────────
 for name in ("EUMETSAT_KEY", "EUMETSAT_SECRET"):
     val = userdata.get(name)
@@ -382,8 +385,8 @@ for name in ("EUMETSAT_KEY", "EUMETSAT_SECRET"):
     run_env[name] = val
 del val
 print("EUMETSAT key loaded.")
-'''),
-    code('''
+"""),
+    code("""
 # ── 8. Choose the 2 clearest January 2026 days from ERA5 (objective) ────────
 r = subprocess.run(f"{VENV}/bin/stratum select-clear-days --month 2026-01 --n 2 --exclude 2026-01-01",
                    shell=True, cwd=SRC, env=run_env, capture_output=True, text=True)
@@ -392,16 +395,16 @@ assert r.returncode == 0, r.stderr[-1500:]
 CLEAR_DAYS = next(l.split("=", 1)[1].strip() for l in r.stdout.splitlines() if l.startswith("CLEAR_DAYS=")).split(",")
 DAYS = sorted(set(["2026-01-01", *CLEAR_DAYS, *ADSBX_DAYS]))
 print("Days to ingest:", DAYS)
-'''),
-    code('''
+"""),
+    code("""
 # ── 9. Ingest each day (long; streams progress; resumable) ─────────────────
 codes = {}
 for d in DAYS:
     print(f"\\n===== {d} =====")
     codes[d] = stratum(f"meteosat-day --day {d} --extend-hours {EXTEND_HOURS}", live=True)
 print("exit codes:", codes)
-'''),
-    code('''
+"""),
+    code("""
 # ── 10. Collect per-day results from the manifests on Drive ────────────────
 days_out, missing = {}, []
 for d in DAYS:
@@ -415,15 +418,15 @@ for d in DAYS:
                    "missing_first": st["missing"][:5], "cloudy_frac": st["clm_fraction"].get("cloudy"),
                    "gb": round(gb, 3)}
 print(json.dumps(days_out, indent=1))
-'''),
-    summary_cell('''    "exit_codes": codes,
+"""),
+    summary_cell("""    "exit_codes": codes,
     "clear_days_chosen": CLEAR_DAYS,
     "days_done": len(days_out),
     "days_missing": missing,
     "static_grid_exists": os.path.exists(f"{DRIVE_ROOT}/raw/meteosat/static_grid.zarr"),
     "gb_written_total": round(sum(v["gb"] for v in days_out.values()), 2),
     "days": days_out,
-'''),
+"""),
 ]
 
 
@@ -458,13 +461,13 @@ them ever writing the same month. Each finished day is saved, so a disconnect lo
         "WORKERS = 16                 # hours fetched in parallel (~0.3 GB RAM each)\n",
     ),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Download from ARCO, newest month first (long; streams progress; resumable) ─
 rc = stratum(f"download-era5 --month {MONTHS} --route arco --reverse --workers {WORKERS}", live=True)
 print("exit code:", rc)
-'''),
-    ERA5[-2],   # same per-month collection cell as 01a
-    ERA5[-1],   # same summary cell as 01a
+"""),
+    ERA5[-2],  # same per-month collection cell as 01a
+    ERA5[-1],  # same summary cell as 01a
 ]
 
 
@@ -502,25 +505,25 @@ Reads (already on Drive): `raw/adsb/adsbx/2026-01-01`, `raw/era5/{pl,sl,tropo_T}
         "FORCE = True          # recompute days already done (needed once after the 15 Oct fixes)\n",
     ),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Segments + ERA5 features + η + SAC flags (per ADS-B day in the month) ──
 rc_seg = stratum(f"build-segments --month {MONTH} --corridor DEL-BOM" + (" --force" if FORCE else ""), live=True)
 print("exit code:", rc_seg)
-'''),
-    code('''
+"""),
+    code("""
 # ── 8. CoCiP for B1, B2, B3 with Monte Carlo ranges ─────────────────────────
 rc_cocip = stratum(f"run-cocip --month {MONTH} --scaling all --members {MEMBERS} --max-age-h {MAX_AGE_H}" + (" --force" if FORCE else ""), live=True)
 print("exit code:", rc_cocip)
-'''),
-    code('''
+"""),
+    code("""
 # ── 9. Convergence check (N = 100 vs 200, B1, first day) + sanity report ──
 import glob
 first_day = sorted(glob.glob(f"{DRIVE_ROOT}/interim/segments_met/{MONTH}/*/_SUCCESS"))[0].split("/")[-2]
 rc_conv = stratum(f"cocip-convergence --day {first_day} --scaling B1 --max-age-h {MAX_AGE_H} --n-small {MEMBERS} --n-large {2 * MEMBERS}", live=True)
 rc_rep = stratum(f"phase2-report --month {MONTH}", live=True)
 print("exit codes:", rc_conv, rc_rep)
-'''),
-    code('''
+"""),
+    code("""
 # ── 10. Collect per-day manifests for the summary ────────────────────────────
 def _stats(pattern):
     out = {}
@@ -535,7 +538,7 @@ conv_path = f"{DRIVE_ROOT}/interim/cocip/convergence/{MONTH}.csv"
 conv = open(conv_path).read() if os.path.exists(conv_path) else None
 rep_path = f"{DRIVE_ROOT}/reports/phase2_sanity/{MONTH}/report.md"
 report_flags = [l for l in open(rep_path).read().splitlines() if l.startswith("- ")][-6:] if os.path.exists(rep_path) else None
-'''),
+"""),
     summary_cell("""    "exit_codes": {"build_segments": rc_seg, "run_cocip": rc_cocip, "convergence": rc_conv, "report": rc_rep},
     "segments_met": seg_stats,
     "cocip": cocip_stats,
@@ -582,22 +585,22 @@ Writes: `interim/detections/<day>/objects.parquet`, `reports/phase3_overlays/202
         "FORCE = False                # recompute detection days already done\n",
     ),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Detector on every slot of each day ────────────────────────────────────
 rc_det = stratum(f"detect --days {DETECT_DAYS}" + (" --force" if FORCE else ""), live=True)
 print("exit code:", rc_det)
-'''),
-    code('''
+"""),
+    code("""
 # ── 8. Overlay figures + time-lapse for the flight day ──────────────────────
 rc_ov = stratum(f"phase3-overlays --day {OVERLAY_DAY} --top {TOP} --lapse-hours {LAPSE_HOURS}", live=True)
 print("exit code:", rc_ov)
-'''),
-    code('''
+"""),
+    code("""
 # ── 8b. Detector showcase figures for the satellite days without flights ─────
 rc_sc = stratum(f"phase3-showcase --days {SHOWCASE_DAYS} --per-day 2", live=True)
 print("exit code:", rc_sc)
-'''),
-    code('''
+"""),
+    code("""
 # ── 9. Collect manifests and the overlay summary ─────────────────────────────
 import glob
 det_stats = {}
@@ -611,7 +614,7 @@ if overlay:
     overlay = {k: v for k, v in overlay.items() if k != "figures"} | {
         "figures": [{k: v for k, v in f.items() if k != "png"} for f in overlay.get("figures", [])]
     }
-'''),
+"""),
     summary_cell("""    "exit_codes": {"detect": rc_det, "overlays": rc_ov, "showcase": rc_sc},
     "showcase_pngs": sorted(os.path.basename(p) for p in glob.glob(f"{DRIVE_ROOT}/reports/phase3_overlays/showcase/*.png")),
     "detections": det_stats,
@@ -648,7 +651,7 @@ Writes: `web_exports/<build_id>/` and `web_exports/<build_id>.zip` (a few MB).
         'MONTH = "2026-01"     # the dashboard month (development month)\n',
     ),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Salt for hashed flight ids, from Colab Secrets (never printed) ───────
 salt = userdata.get("STRATUM_ID_SALT")
 assert salt and len(salt) >= 16, "Add a Colab secret STRATUM_ID_SALT (16+ characters) and enable notebook access"
@@ -656,13 +659,13 @@ SECRETS.append(salt)
 run_env["STRATUM_ID_SALT"] = salt
 del salt
 print("Salt loaded.")
-'''),
-    code('''
+"""),
+    code("""
 # ── 8. Export ────────────────────────────────────────────────────────────────
 rc_exp = stratum(f"export-web --month {MONTH}", live=True)
 print("exit code:", rc_exp)
-'''),
-    code('''
+"""),
+    code("""
 # ── 9. Zip the newest build for download + collect the summary ──────────────
 import glob, shutil
 builds = sorted(glob.glob(f"{DRIVE_ROOT}/web_exports/{MONTH}-*/manifest.json"), key=os.path.getmtime)
@@ -673,7 +676,7 @@ if build_dir:
     man = json.load(open(f"{build_dir}/manifest.json"))
     day_sizes = {d: round(sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(f"{build_dir}/days/{d}") for f in fs) / 1e6, 3)
                  for d in man["days"]}
-'''),
+"""),
     summary_cell("""    "exit_codes": {"export": rc_exp},
     "build_id": man and man["build_id"],
     "days": man and len(man["days"]),
@@ -716,7 +719,7 @@ Reads (already on Drive): `raw/adsb/adsbx/<12 days>`, `raw/era5/{pl,tropo_T}/<mo
         'FORCE_MONTHS = ["2026-01"]   # rebuilt once in whole-domain mode (was corridor-only)\n',
     ),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Segments for every flight in the domain, month by month (resumable per day) ──
 rcs = {}
 for m in MONTHS:
@@ -725,8 +728,8 @@ for m in MONTHS:
     if m in FORCE_MONTHS and rcs[m] == 0:
         open(f"{DRIVE_ROOT}/interim/segments_met/{m}/.domain_done", "w").write("ok")
 print("exit codes:", rcs)
-'''),
-    code('''
+"""),
+    code("""
 # ── 8. Collect per-day manifests for the summary ─────────────────────────────
 import glob
 days = {}
@@ -742,7 +745,7 @@ for mf in sorted(glob.glob(f"{DRIVE_ROOT}/interim/segments_met/*/*/manifest.json
         "share_persists_raw": met.get("share_persists_raw") and round(met["share_persists_raw"], 5),
         "met_out_of_domain": met.get("met_out_of_domain"),
     }
-'''),
+"""),
     summary_cell("""    "exit_codes": rcs,
     "days": days,
     "n_days_domain": sum(1 for d in days.values() if d["scope"] == "domain"),
@@ -778,23 +781,23 @@ Reads: `interim/segments_met/*/*`, `raw/meteosat/{l15_crop,clm}/*`, `raw/meteosa
     ),
     settings("05b_scenes"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Draw the scenes (once) ────────────────────────────────────────────────
 rc_sample = stratum("sample-scenes", live=True)
 print("exit code:", rc_sample)
-'''),
-    code('''
+"""),
+    code("""
 # ── 8. Labeller packages ─────────────────────────────────────────────────────
 rc_pkg = stratum("export-scene-packages", live=True) if rc_sample == 0 else None
 print("exit code:", rc_pkg)
-'''),
-    code('''
+"""),
+    code("""
 # ── 9. Collect for the summary ───────────────────────────────────────────────
 import glob
 sdir = f"{DRIVE_ROOT}/labels/scenes"
 man = json.load(open(f"{sdir}/manifest.json")) if os.path.exists(f"{sdir}/manifest.json") else {}
 zips = {os.path.basename(z): round(os.path.getsize(z) / 1e6, 1) for z in glob.glob(f"{sdir}/*.zip")}
-'''),
+"""),
     summary_cell("""    "exit_codes": {"sample": rc_sample, "packages": rc_pkg},
     "sampling": man.get("stats"),
     "zips_MB": zips,
@@ -824,7 +827,7 @@ Downloads the DLR dataset (≈ 450 MB) from Zenodo to the Colab disk (not to Dri
     ),
     settings("05c_label_sets"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. DLR expert dataset (Zenodo, CC BY-NC 4.0) → Colab disk ───────────────
 import urllib.request, zipfile
 DLR = "/content/work/dlr"
@@ -835,13 +838,13 @@ for name in ["data.zip", "geojson.zip"]:
         urllib.request.urlretrieve(f"https://zenodo.org/api/records/23008709/files/{name}/content", dst)
     zipfile.ZipFile(dst).extractall(DLR)
 print(sorted(os.listdir(DLR)), len(os.listdir(f"{DLR}/data")), "scene files")
-'''),
-    code('''
+"""),
+    code("""
 # ── 8. test.zip + calibration.zip ────────────────────────────────────────────
 rc_sets = stratum(f"make-labelling-sets --dlr-dir {DLR}", live=True)
 print("exit code:", rc_sets)
-'''),
-    code('''
+"""),
+    code("""
 # ── 9. Collect for the summary ───────────────────────────────────────────────
 sdir = f"{DRIVE_ROOT}/labels/scenes"
 import glob
@@ -850,7 +853,7 @@ cmap = f"{DRIVE_ROOT}/labels/calibration/calibration_map.json"
 cal = json.load(open(cmap)) if os.path.exists(cmap) else {}
 with zipfile.ZipFile(f"{sdir}/test.zip") as z:
     n_test = sum(1 for n in z.namelist() if n.endswith("meta.json"))
-'''),
+"""),
     summary_cell("""    "exit_code": rc_sets,
     "zips_MB": zips,
     "test_scenes": n_test,
@@ -892,12 +895,12 @@ Reads: `interim/segments_met/*/*`, `raw/meteosat/{l15_crop,clm}/*`, `raw/meteosa
     ),
     settings("05d_match_year"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Detection + matching + labels for every flight day, then the year summary ─
 rc_match = stratum("match-year", live=True)
 print("exit code:", rc_match)
-'''),
-    code('''
+"""),
+    code("""
 # ── 8. Collect for the summary ───────────────────────────────────────────────
 import glob
 rep = f"{DRIVE_ROOT}/reports/phase5/labels_summary.json"
@@ -906,7 +909,7 @@ per_day = {}
 for mf in sorted(glob.glob(f"{DRIVE_ROOT}/interim/matches/*/*/manifest.json")):
     j = json.load(open(mf)); st = j.get("stats") or {}
     per_day[j.get("unit")] = {k: st.get(k) for k in ("candidates", "y1", "y0", "missing", "observable_fraction_of_slots")}
-'''),
+"""),
     summary_cell("""    "exit_code": rc_match,
     "per_day": per_day,
     "totals": {k: ls.get(k) for k in ("candidates", "y1", "y0", "missing", "known_fraction", "y1_events", "y1_flights")},
@@ -933,12 +936,12 @@ chance rate. No new detection; reads only.
     ),
     settings("05e_label_diagnostics"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Label-rule variants on real vs wrong-day runs ─────────────────────────
 rc = stratum("label-diagnostics", live=True)
 rep = f"{DRIVE_ROOT}/reports/phase5/label_diagnostics.json"
 diag = json.load(open(rep)) if os.path.exists(rep) else {}
-'''),
+"""),
     summary_cell("""    "exit_code": rc,
     "diagnostics": diag,
 """),
@@ -966,18 +969,18 @@ PHASE5_FINISH = [
     ),
     settings("05f_phase5_finish"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Final segment labels (recomputed with the fixed D-004 rule) ───────────
 rc_match = stratum("match-year", live=True)
 rep_l = f"{DRIVE_ROOT}/reports/phase5/labels_summary.json"
 ls = json.load(open(rep_l)) if os.path.exists(rep_l) else {}
-'''),
-    code('''
+"""),
+    code("""
 # ── 8. Detector vs the reviewed India labels ─────────────────────────────────
 rc_india = stratum("india-detector-check", live=True)
 rep_f = f"{DRIVE_ROOT}/reports/labelling/india_detector_check.json"
 india = json.load(open(rep_f)) if os.path.exists(rep_f) else {}
-'''),
+"""),
     summary_cell("""    "exit_codes": {"match_year": rc_match, "india_check": rc_india},
     "totals": {k: ls.get(k) for k in ("candidates", "y1", "y0", "missing", "known_fraction", "y1_events", "y1_flights")},
     "min_labels_check": ls.get("min_labels_check"),
@@ -1007,15 +1010,15 @@ PHASE6_INPUTS = [
     ),
     settings("06a_phase6_inputs"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. B0 climatology grids (12 months) ──────────────────────────────────────
 rc_clim = stratum("climatology", live=True)
-'''),
-    code('''
+"""),
+    code("""
 # ── 8. CoCiP B1 over the whole domain, all flight days ───────────────────────
 rc_cocip = stratum("run-cocip-domain", live=True)
-'''),
-    code('''
+"""),
+    code("""
 # ── 9. Collect for the summary ───────────────────────────────────────────────
 import glob
 clim_months = sorted(os.path.basename(f)[:7] for f in glob.glob(f"{DRIVE_ROOT}/interim/climatology/*.nc"))
@@ -1023,7 +1026,7 @@ cocip = {}
 for mf in sorted(glob.glob(f"{DRIVE_ROOT}/interim/cocip_domain/B1/*/*/manifest.json")):
     j = json.load(open(mf)); st = j.get("stats") or {}
     cocip[j.get("unit")] = {k: st.get(k) for k in ("flights", "share_sac", "share_persistent_1") if k in st} or {"done": True}
-'''),
+"""),
     summary_cell("""    "exit_codes": {"climatology": rc_clim, "cocip_domain": rc_cocip},
     "climatology_months": clim_months,
     "cocip_domain_days": cocip,
@@ -1050,13 +1053,13 @@ each. Detections are reused. Run after 06a, before 06b.
     ),
     settings("06a2_match_sensitivity"),
     *SETUP,
-    code('''
+    code("""
 # ── 7a. B0 climatology grids (12 months) ─────────────────────────────────────
 rc_clim = stratum("climatology", live=True)
 import glob
 clim_months = sorted(os.path.basename(f)[:7] for f in glob.glob(f"{DRIVE_ROOT}/interim/climatology/*.nc"))
-'''),
-    code('''
+"""),
+    code("""
 # ── 7b. Re-match with the four tolerance variants ────────────────────────────
 rc_sens = stratum("match-sensitivity", live=True)
 import glob
@@ -1066,7 +1069,7 @@ for mf in sorted(glob.glob(f"{DRIVE_ROOT}/interim/matches_sens/*/*/*/manifest.js
     v = mf.split("/matches_sens/")[1].split("/")[0]
     agg = sens.setdefault(v, {"days": 0, "y1": 0, "y0": 0})
     agg["days"] += 1; agg["y1"] += st.get("y1", 0); agg["y0"] += st.get("y0", 0)
-'''),
+"""),
     summary_cell("""    "exit_codes": {"climatology": rc_clim, "match_sensitivity": rc_sens},
     "climatology_months": clim_months,
     "variants": sens,
@@ -1094,14 +1097,14 @@ west/east split with 1,000 day-bootstrap resamples, tests H1, and writes
     ),
     settings("06b_evaluate_final"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. The final evaluation run ──────────────────────────────────────────────
 rc_eval = stratum("evaluate --final --rebuild-table", live=True)
 import glob
 runs = sorted(glob.glob(f"{DRIVE_ROOT}/reports/2*_*/results.json"))
 res = json.load(open(runs[-1])) if runs and rc_eval == 0 else {}
 final_log = open(f"{DRIVE_ROOT}/_locks/final_runs.jsonl").read().splitlines() if os.path.exists(f"{DRIVE_ROOT}/_locks/final_runs.jsonl") else []
-'''),
+"""),
     summary_cell("""    "exit_code": rc_eval,
     "report_dir": os.path.dirname(runs[-1]) if runs else None,
     "final_run_record": json.loads(final_log[-1]) if final_log else None,
@@ -1133,12 +1136,12 @@ season: that is 07b, the logged final run.
     ),
     settings("07a_model_train"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Train (training rows only) ────────────────────────────────────────────
 rc_train = stratum("model-train --trials 50 --force", live=True)
 summ_path = f"{DRIVE_ROOT}/interim/model/summary.json"
 res = json.load(open(summ_path)) if rc_train == 0 and os.path.exists(summ_path) else {}
-'''),
+"""),
     summary_cell("""    "exit_code": rc_train,
     "model_hash": res.get("model_hash"),
     "a_vs_b": res.get("a_vs_b"),
@@ -1168,14 +1171,14 @@ resamples. The record goes to `_locks/final_runs.jsonl` (never deleted). Run it 
     ),
     settings("07b_h2_final"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. The final H2 run ──────────────────────────────────────────────────────
 rc_h2 = stratum("evaluate-h2 --final", live=True)
 import glob
 runs = sorted(glob.glob(f"{DRIVE_ROOT}/reports/2*_*/results.json"))
 res = json.load(open(runs[-1])) if runs and rc_h2 == 0 else {}
 final_log = open(f"{DRIVE_ROOT}/_locks/final_runs.jsonl").read().splitlines() if os.path.exists(f"{DRIVE_ROOT}/_locks/final_runs.jsonl") else []
-'''),
+"""),
     summary_cell("""    "exit_code": rc_h2,
     "report_dir": os.path.dirname(runs[-1]) if runs else None,
     "final_run_record": json.loads(final_log[-1]) if final_log else None,
@@ -1207,7 +1210,7 @@ forcing (record in `_locks/final_runs.jsonl`).
     ),
     settings("07c_corrected_h34"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Humidity correction with detection efficiency (training rows only) ────
 import os
 corr_summary = f"{DRIVE_ROOT}/interim/correction/summary.json"
@@ -1222,7 +1225,7 @@ rc_h34 = stratum("evaluate-h34 --final", live=True) if rc_cocip == 0 and len(don
 runs = sorted(glob.glob(f"{DRIVE_ROOT}/reports/2*_*/results_h34.json"))
 res = json.load(open(runs[-1])) if runs and rc_h34 == 0 else {}
 final_log = open(f"{DRIVE_ROOT}/_locks/final_runs.jsonl").read().splitlines() if os.path.exists(f"{DRIVE_ROOT}/_locks/final_runs.jsonl") else []
-'''),
+"""),
     summary_cell("""    "exit_codes": {"fit_correction": rc_fit, "corrected_cocip": rc_cocip, "h34": rc_h34},
     "correction": {"a_vs_b": corr.get("a_vs_b"),
                    "folds": {f: {k: v.get(k) for k in ("detection_efficiency", "de_draws_p05_p95", "brier_scaling_b_de", "s_band", "s_band_literal", "s_draws_p05_p95")}
@@ -1255,7 +1258,7 @@ horizons. It writes a ranked list (paper Table 3 fields) per day and a summary, 
     ),
     settings("07d_decide"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. How much work? (counts per day, times one Monte Carlo member) ─────────
 stratum("decide --estimate", live=True)
 # ── 8. Decisions, every evaluation day (resumable) ───────────────────────────
@@ -1263,7 +1266,7 @@ rc_dec = stratum("decide --members 100", live=True)
 rc_rep = stratum("report-v2", live=True) if rc_dec == 0 else None
 sp_ = f"{DRIVE_ROOT}/reports/phase7_decisions/summary.json"
 res = json.load(open(sp_)) if os.path.exists(sp_) else {}
-'''),
+"""),
     summary_cell("""    "exit_codes": {"decide": rc_dec, "report_v2": rc_rep},
     "decisions": res,
 """),
@@ -1287,7 +1290,7 @@ rebuilds evaluation report v2 with a context table. Resumable.
     ),
     settings("07e_h34_context"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Context physics (resumable), then the descriptive statistics ─────────
 rc = {}
 for sc_ in ("B1", "B3"):
@@ -1296,7 +1299,7 @@ for sc_ in ("B1", "B3"):
 rc["report_v2"] = stratum("report-v2", live=True)
 import glob
 ctx = {os.path.basename(f)[:-5]: json.load(open(f)) for f in glob.glob(f"{DRIVE_ROOT}/reports/phase7_h34_context/*.json")}
-'''),
+"""),
     summary_cell("""    "exit_codes": rc,
     "context": {k: {"h3": {kk: vv for kk, vv in v.get("h3", {}).items() if kk != "curve"}, "h4": v.get("h4"), "info": v.get("info")} for k, v in ctx.items()},
 """),
@@ -1315,12 +1318,12 @@ saved summaries. Nothing is re-scored and nothing is logged as a final run.
     ),
     settings("07f_report_v2"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Rebuild report v2 ─────────────────────────────────────────────────────
 rc_rep = stratum("report-v2", live=True)
 p_ = f"{DRIVE_ROOT}/reports/evaluation_report_v2/paper_paragraphs_h2_h4.md"
 paras = open(p_).read() if os.path.exists(p_) else ""
-'''),
+"""),
     summary_cell("""    "exit_code": rc_rep,
     "h3_paragraph_starts": paras.split("**H3.**")[1][:160] if "**H3.**" in paras else None,
 """),
@@ -1345,7 +1348,7 @@ the logged runs. Writes `web_exports/v1-<sha>/` and a zip.
     ),
     settings("08a_web_export_v1"),
     *SETUP,
-    code('''
+    code("""
 # ── 7. Salt for hashed flight ids, from Colab Secrets (never printed) ───────
 salt = userdata.get("STRATUM_ID_SALT")
 assert salt and len(salt) >= 16, "Add a Colab secret STRATUM_ID_SALT (16+ characters) and enable notebook access"
@@ -1353,8 +1356,8 @@ SECRETS.append(salt)
 run_env["STRATUM_ID_SALT"] = salt
 del salt
 print("Salt loaded.")
-'''),
-    code('''
+"""),
+    code("""
 # ── 8. Export ────────────────────────────────────────────────────────────────
 rc_exp = stratum("export-web-v1", live=True)
 import glob
@@ -1362,7 +1365,7 @@ builds = sorted(glob.glob(f"{DRIVE_ROOT}/web_exports/v1-*/manifest.json"), key=o
 man = json.load(open(builds[-1])) if builds and rc_exp == 0 else {}
 bdir = os.path.dirname(builds[-1]) if builds else None
 def mb(p): return round(sum(os.path.getsize(os.path.join(a, f)) for a, _, fs in os.walk(p) for f in fs) / 1e6, 2)
-'''),
+"""),
     summary_cell("""    "exit_code": rc_exp,
     "build_id": man.get("build_id"),
     "days": len(man.get("days", [])),
@@ -1373,6 +1376,53 @@ def mb(p): return round(sum(os.path.getsize(os.path.join(a, f)) for a, _, fs in 
     "per_flight_day": {d: json.load(open(f"{bdir}/days/{d}/day.json")).get("n_flagged_by_model") for d in man.get("days_with_flights", [])} if bdir else None,
 """),
 ]
+
+# ── 13a · humidity interpolation check (advice from a contrail researcher) ──
+
+HUMIDITY = [
+    header(
+        "13a · Does the 6× result depend on how we read humidity? (descriptive check)",
+        """
+**What this does:** ERA5 gives humidity only at certain heights. STRATUM reads between them with the
+rule we locked in our plan. This notebook repeats the H1 count with three other ways of reading the
+same humidity, including the two that the pycontrails library offers, and shows whether the
+"about six times too many" result holds. It also fetches a few hours of the finer **model-level**
+ERA5 data to see what it changes and how long a full run would take.
+
+**The logged H1 result does not change**, whatever this shows. We report the outcome either way.
+
+Reads (already on Drive): `interim/evaluation/table.parquet`, `raw/era5/pl/<months>`.
+Writes: `reports/humidity_check/` (a few MB).
+
+* **Runtime:** CPU, **High-RAM** if offered. No GPU needed.
+* **Secrets** (🔑): `GITHUB_TOKEN` only.
+* **Time:** not timed yet. A similar job over the same 12 days took 58 minutes; this one does less.
+* **If it disconnects:** *Runtime → Run all* again. Finished days are skipped.
+* **When finished:** copy the block starting `=== STRATUM RUN SUMMARY ===` back to Claude.
+""",
+    ),
+    settings(
+        "13a_humidity_check",
+        "MODEL_LEVEL_HOURS = 3   # 0 skips the model-level sample\n",
+    ),
+    *SETUP,
+    code("""
+# ── 7. The check on all 12 days (resumable per day) ─────────────────────────
+rc = stratum("humidity-check", live=True)
+assert rc == 0, "paste the output above to Claude"
+"""),
+    code("""
+# ── 8. A few hours of model-level ERA5 (from Google's public copy) ──────────
+rc_ml = 0
+if MODEL_LEVEL_HOURS:
+    rc_ml = stratum(f"humidity-check --model-level-hours {MODEL_LEVEL_HOURS}", live=True)
+res = json.load(open(f"{DRIVE_ROOT}/reports/humidity_check/summary.json"))
+"""),
+    summary_cell("""    "exit_codes": [rc, rc_ml],
+    "result": res,
+"""),
+]
+
 
 def write(name: str, cells: list[dict]) -> None:
     nb = {
@@ -1413,4 +1463,5 @@ if __name__ == "__main__":
     write("07e_h34_context.ipynb", PHASE7_CONTEXT)
     write("07f_report_v2.ipynb", PHASE7_REPORT)
     write("08a_web_export_v1.ipynb", PHASE8_EXPORT)
+    write("13a_humidity_check.ipynb", HUMIDITY)
     print("written:", sorted(p.name for p in HERE.glob("*.ipynb")))

@@ -1500,6 +1500,63 @@ def _ci(r: dict[str, float], supported: bool) -> str:
     return f"{r['value']:.4f} [{r['lo']:.4f}, {r['hi']:.4f}] → {verdict}"
 
 
+@app.command("humidity-check")
+def humidity_check(
+    model_level_hours: Annotated[
+        int, typer.Option(help="also sample ERA5 model levels for this many hours (0 = skip)")
+    ] = 0,
+    model_level_start: Annotated[
+        str, typer.Option(help="UTC start of the model-level sample")
+    ] = "2026-02-01T19:00",
+) -> None:
+    """Descriptive: repeat the H1 count with four ways of reading ERA5 humidity between levels.
+
+    Reads the evaluation table and the ERA5 pressure-level files; changes no logged result."""
+    import json
+
+    import pandas as pd
+
+    from stratum.evaluate import humidity_check as hc
+    from stratum.met.interp import MetGrid
+    from stratum.phase2 import era5_window
+
+    root = drive_root()
+    tf = root / "interim" / "evaluation" / "table.parquet"
+    if not tf.exists():
+        console.print(f"[red]Missing {tf}: run `stratum evaluate` first.[/red]")
+        raise typer.Exit(1)
+    cols = [
+        "segment_id", "day", "time_mid", "lat_mid", "lon_mid", "pressure_pa", "temperature_k",
+        "engine_efficiency", "rhi", "y",
+    ]  # fmt: skip
+    table = pd.read_parquet(tf, columns=cols)
+    table["time_mid"] = pd.to_datetime(table["time_mid"], utc=True).dt.tz_localize(None)
+    pre = cfg.load_preregistered()
+    out = root / "reports" / "humidity_check"
+    (out / "days").mkdir(parents=True, exist_ok=True)
+    parts = []
+    for day, seg in table.groupby("day", sort=True):
+        f = out / "days" / f"{day}.parquet"
+        if not f.exists():
+            t0 = pd.Timestamp(str(day))
+            met = era5_window(root, "pl", t0, t0 + pd.Timedelta(hours=25))[["specific_humidity"]]
+            grid = MetGrid.from_dataset(met.load(), ["specific_humidity"])
+            hc.day_flags(seg.reset_index(drop=True), grid).to_parquet(f, index=False)
+        parts.append(pd.read_parquet(f))
+        console.print(f"{day}: {len(parts[-1]):,} segments")
+    res = hc.summarise_flags(
+        pd.concat(parts, ignore_index=True),
+        pre.bootstrap.n_resamples,
+        pre.detection.labelled_split.seed or 0,
+    )
+    if model_level_hours:
+        res["model_level_sample"] = hc.model_level_sample(
+            table, pd.Timestamp(model_level_start), model_level_hours
+        )
+    (out / "summary.json").write_text(json.dumps(res, indent=2))
+    _summary("humidity check", res)
+
+
 def _h34_segments(
     root: Path, days: list[str], kind: str = "cocip_domain/STRATUM"
 ) -> tuple[Any, dict[str, int]]:
