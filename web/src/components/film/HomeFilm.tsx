@@ -220,6 +220,14 @@ export function HomeFilm({ skipTo }: { skipTo: string }) {
           </a>
         </div>
       </div>
+      <nav class="h-jump" aria-label="Jump to">
+        <a href="#why-title-sec">Problem</a>
+        <a href="/how-it-works">Method</a>
+        <a href="#found">Results</a>
+        <a href="#limits">Limits</a>
+        <a href="/next">Roadmap</a>
+        <a href="/team">Team</a>
+      </nav>
       <p class="h-scroll mono-s" aria-hidden="true">
         <span class="h-scroll-line" />
         {`Scroll · the story in ${scenes.length} scenes`}

@@ -164,15 +164,21 @@ export function Home() {
         </div>
       </section>
 
-      <section class="section pt0" aria-labelledby="found-title">
+      <section class="section pt0" id="found" aria-labelledby="found-title">
         <div class="wrap">
           <div class="sec-head rv">
             <p class="label red" id="found-title">
               What we found
             </p>
-            <a class="mono-s link" href="/results">
-              all four results →
-            </a>
+            <span class="mono-s">
+              <a class="link" href="/examples">
+                two real flights →
+              </a>{" "}
+              ·{" "}
+              <a class="link" href="/results">
+                all four results →
+              </a>
+            </span>
           </div>
           <div class="j-grid rv stagger">
             <article class="j-card j-no" style={{ "--i": 0 }}>
@@ -200,7 +206,7 @@ export function Home() {
               <p>In the logged test, night flights (18:00–06:00 local solar time) carried 84 % of the warming for 49 % of the distance, but the test's range dipped below zero, so it did not pass. With standard physics the night share is 73–75 %.</p>
             </article>
           </div>
-          <div class="j-limits rv" style={{ "margin-top": "18px" }}>
+          <div class="j-limits rv" id="limits" style={{ "margin-top": "18px" }}>
             <p class="label">What STRATUM can't do yet</p>
             <ul>
               {cantDo.map((c) => (

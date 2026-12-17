@@ -2496,3 +2496,16 @@
     max-height: 70%;
   }
 }
+
+/* no WebGL: the reason, and where the same facts are in words */
+.no-gl {
+  position: relative;
+  z-index: 3;
+  max-width: 520px;
+  margin: 12vh auto 0;
+  padding: 24px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  display: grid;
+  gap: 10px;
+}

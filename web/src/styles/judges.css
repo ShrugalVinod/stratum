@@ -650,3 +650,125 @@ html.reduce-motion .sky-traffic {
 .j-grid-5 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
 }
+
+/* Home: jump straight to a part of the story */
+.h-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 18px;
+}
+.h-jump a {
+  font: 500 0.86rem var(--font-mono);
+  color: var(--ink);
+  padding: 8px 0;
+  text-decoration: underline;
+  text-decoration-color: var(--red-text);
+  text-underline-offset: 5px;
+}
+.h-jump a:hover,
+.h-jump a:focus-visible {
+  color: var(--red-text);
+}
+#found,
+#limits,
+#why-title-sec {
+  scroll-margin-top: 90px;
+}
+
+/* /examples */
+.ex-steps {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.ex-steps li {
+  border-top: 2px solid var(--red);
+  padding-top: 12px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.ex-steps b {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+.ex-steps span {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.ex-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.ex-strip figure {
+  margin: 0;
+}
+.ex-strip figcaption {
+  margin-top: 8px;
+}
+/* the predicted place as a wide band, the detected line thin on top: both stay visible */
+.ex-strip .pr-drift {
+  stroke-width: 9;
+  opacity: 0.6;
+}
+.ex-strip .pr-det.matched {
+  stroke-width: 2;
+}
+.ex-toggle {
+  margin-top: 14px;
+}
+.ex-key {
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 24px;
+  margin: 16px 0 10px;
+}
+.ex-unseen {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.ex-unseen svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.ex-facts {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+.ex-facts dt {
+  font: 500 0.74rem var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red-text);
+}
+.ex-facts dd {
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+.ex-more {
+  padding: 10px 0 60px;
+}
+@media (max-width: 900px) {
+  .ex-steps,
+  .ex-unseen {
+    grid-template-columns: 1fr;
+  }
+  .ex-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ex-key {
+    grid-auto-flow: row;
+    gap: 6px;
+  }
+}

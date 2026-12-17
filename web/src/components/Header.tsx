@@ -17,6 +17,7 @@ const NAV = [
   ["/how-it-works", "How it works", "From a ping to a decision"],
   ["/glossary", "Glossary", "The science words, in plain English"],
   ["/results", "Results", "H1–H4 and what we found"],
+  ["/examples", "Two real flights", "One we can check, one we can't"],
   ["/innovation", "What's new", "What only STRATUM does, and what exists"],
   ["/next", "What's next", "Roadmap, dates and limits"],
   ["/airlines", "For airlines", "The EU rule, the warming and the cost"],
@@ -30,7 +31,7 @@ const NAV = [
 const GROUPS: [string, number, number][] = [
   ["Things you can do", 0, 9],
   ["Things to learn", 9, 11],
-  ["Research, plans and us", 11, 20],
+  ["Research, plans and us", 11, 21],
 ];
 // the few links that live in the bar itself on wide screens
 const QUICK = ["/map", "/now", "/3d", "/how-it-works", "/results"];

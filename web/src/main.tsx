@@ -85,6 +85,7 @@ const Business = lazy(reloadOnce(() => import("./pages/Business").then((m) => m.
 const Next = lazy(reloadOnce(() => import("./pages/Next").then((m) => m.Next)));
 const Glossary = lazy(reloadOnce(() => import("./pages/Glossary").then((m) => m.Glossary)));
 const References = lazy(reloadOnce(() => import("./pages/References").then((m) => m.References)));
+const Examples = lazy(reloadOnce(() => import("./pages/Examples").then((m) => m.Examples)));
 const NotFound = lazy(
   reloadOnce(() => import("./pages/NotFound").then((m) => m.NotFound)),
 );
@@ -135,6 +136,7 @@ function Shell() {
             <Route path="/how-it-works" component={HowItWorks} />
             <Route path="/progress" component={Progress} />
             <Route path="/results" component={Results} />
+            <Route path="/examples" component={Examples} />
             <Route path="/methods" component={Methods} />
             <Route path="/team" component={Team} />
             <Route path="/about-data" component={AboutData} />

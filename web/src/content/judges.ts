@@ -3,7 +3,7 @@
 // invented facts. Every number is from our own logged runs or from a source listed in `references`.
 // Plans and proposals (price, budget, dates ahead) are labelled as plans.
 
-export const updated = "9 Dec 2026";
+export const updated = "17 Dec 2026";
 
 // ---------------------------------------------------------------- story, mission, values
 export const story = [

@@ -7,6 +7,7 @@ import { gridUrl, layerUrl, type Lists, loadContrailDay, loadContrailIndex, load
 import { WhyPanel } from "../components/WhyPanel";
 import { T } from "../i18n";
 import { ContrailProof } from "../components/ContrailProof";
+import { hasWebGL2, NoWebGL } from "../components/NoWebGL";
 import type { ContrailMap as ContrailMapT, Layers } from "../map/ContrailMap";
 import "../styles/map.css";
 
@@ -621,8 +622,9 @@ export function MapPage() {
           </nav>
 
           <div class="map-wrap">
-            {!ContrailMap && <div class="map-loading mono-s">{T("Loading map…")}</div>}
-            {man && ContrailMap && (
+            {!hasWebGL2() && <NoWebGL what="The map" />}
+            {hasWebGL2() && !ContrailMap && <div class="map-loading mono-s">{T("Loading map…")}</div>}
+            {man && ContrailMap && hasWebGL2() && (
               <ContrailMap
                 manifest={man}
                 corridor={corridor}

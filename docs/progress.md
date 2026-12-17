@@ -2,6 +2,15 @@
 
 Newest first. What was done, what's next, blockers.
 
+## 2026-12-17 — Example flights page, quick menu, no-WebGL fallback
+
+- **/examples** (open item 26): THA901 (1 Feb 2026, FL410; physics stretch 19:27–20:34 UTC; detector v3 matched a line in
+  4 of 4 images, 1.2–1.7 px) and UAE353 (1 Sep 2025, FL400; 91 flagged minutes, ERA5 high cloud 0.98; absent from the labelled
+  release, so "unknown"). Numbers from the web build, `explain/` and release v1.0.0.
+- **Home:** quick menu in the hero (Problem, Method, Results, Limits, Roadmap, Team).
+- **Audit of 27 pages at 390 px** (names, labels, alt text, duplicate ids, headings, overflow) and of 8 pages without WebGL: /map and
+  /now crashed without WebGL2 (the map page rendered four times); now `components/NoWebGL.tsx` says why and links to the text pages.
+
 ## 2026-12-09 — Corrections after an independent review; day-ahead report card score
 
 Requested by Shrugal ("fix everything which we have left"), working from an outside audit (7 Dec) and four

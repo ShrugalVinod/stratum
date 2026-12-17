@@ -8,6 +8,7 @@ import { loadSchedule } from "../data/load";
 import { T, useLang } from "../i18n";
 import { applyMoves, type GamePlane, gamePlanes, type Move, score } from "../lib/controller";
 import type { SkyContrail, SkyFlight, SkyHandle, SkyMove, SkyPick, SkyProof, SkyView } from "../three/sky";
+import { hasWebGL2, NoWebGL } from "../components/NoWebGL";
 import "../styles/map.css";
 
 /** /3d — the sky over India in 3D: one real day, minute by minute, with the sun where it was,
@@ -122,7 +123,7 @@ export function Sky3D() {
 
   // the scene (once)
   useEffect(() => {
-    if (!man || !box.current) return;
+    if (!man || !box.current || !hasWebGL2()) return;
     let stop = false;
     const el = box.current;
     Promise.all([import("../three/sky"), ...["countries", "india_states", "cities"].map((n) => fetch(`${BASE}/geo/${n}.geojson`).then((r) => r.json()))])
@@ -637,8 +638,13 @@ export function Sky3D() {
   return (
     <div class="sky3d">
       <div class={`s3-stage ${tour ? "touring" : ""} ${game ? "gaming" : ""}`} ref={box}>
+        {!hasWebGL2() && (
+          <div style={{ paddingTop: "210px" }}>
+            <NoWebGL what="The 3D sky" />
+          </div>
+        )}
         {err && <p class="s3-msg mono">{err}</p>}
-        {(!ready || loading) && !err && <p class="s3-msg mono s3-loading">{T("Building the sky over India…")}</p>}
+        {(!ready || loading) && !err && hasWebGL2() && <p class="s3-msg mono s3-loading">{T("Building the sky over India…")}</p>}
 
         <div class="s3-top">
           <div class="s3-title">

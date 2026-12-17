@@ -111,7 +111,7 @@ test("map: STRATUM list and card, model switcher, flights, controls", async ({ p
 
 test("every page renders without errors", async ({ page }) => {
   const errors = collectErrors(page);
-  for (const path of ["/", "/how-it-works", "/progress", "/results", "/methods", "/team", "/about-data", "/contact", "/game", "/3d", "/airlines", "/sandbox", "/report", "/replay", "/now", "/innovation", "/business", "/next", "/glossary", "/references"]) {
+  for (const path of ["/", "/how-it-works", "/progress", "/results", "/examples", "/methods", "/team", "/about-data", "/contact", "/game", "/3d", "/airlines", "/sandbox", "/report", "/replay", "/now", "/innovation", "/business", "/next", "/glossary", "/references"]) {
     await page.goto(path);
     await expect(page.locator("h1").first()).toBeVisible();
   }

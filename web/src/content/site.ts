@@ -65,7 +65,7 @@ export const facts = [
 
 // Phase status: update as phases are accepted (source: docs/phase_reports).
 export type PhaseState = "done" | "current" | "upcoming";
-export const statusUpdated = "13 Nov 2026";
+export const statusUpdated = "17 Dec 2026";
 // logged = date of the progress-log entry that finished the phase (docs/progress.md)
 export const phases: { n: number; name: string; state: PhaseState; logged?: string }[] = [
   { n: 0, name: "Setup & pre-registration", state: "done", logged: "13 OCT" },
@@ -262,6 +262,7 @@ export const didntWork: string[] = [
 
 // Dated lab diary (source: docs/progress.md). Newest first.
 export const progress = [
+  { date: "2026-12-17", phase: 8, title: "Two real flights, side by side", body: "A new page follows two flights from our public data: THA901, whose predicted contrail the satellite could check in four images, and UAE353, flown over monsoon cloud, which stays “unknown”. Home now has a quick menu, and the map, the live advice and the 3D sky explain themselves on devices that cannot draw 3D graphics." },
   { date: "2026-12-09", phase: 8, title: "Corrections after an independent review", body: "An independent review of our submission, and our own re-check of the public data release, found claims that said more than our evidence shows. We fixed them across the site and the brief: the efficiency-adjusted H1 ratio (1.05) is now described as an assumption-dependent check, not proof that physics and satellite agree; the detector's 82.5 % is a share of pixels, not of contrails; the 241 map contrails are detector matches, about 14 % of which may be chance; H2 is shown next to a constant guess (−0.19) and a calibrated physics flag (about zero); the EU rule is described as non-CO₂ reporting for flights to and from the European Economic Area from 2027; the fuel cost per tonne is labelled as coming from the descriptive second analysis (D-006); and the competitor list now includes the 2026 American Airlines randomised trial and Google's trial with Cathay Pacific. A new table shows the full-run and public-release counts side by side. The logged results themselves are unchanged." },
   { date: "2026-11-13", phase: 8, title: "For the judges: story, plans and plain words", body: "New pages: What's new (with a comparison against tools that already exist and what can be protected), What's next (a dated roadmap, why we use Meteosat-9, and what STRATUM can't do yet), a Business plan (customers, price, costs, funding), a Glossary and References. Home now starts with a path for judges and the four results in one sentence each; the Team page tells our story." },
   { date: "2026-11-11", phase: 8, title: "Coverage audit: the free flight data are not enough", body: "We checked whether free trackers see Delhi–Mumbai flights from end to end. On 10 Nov OpenSky saw 52 of 128 scheduled flights end to end (41 %, our rule needed 50 %); the free adsb.lol archive saw none on 5–8 and 10 Nov. So the research keeps its 12 ADS-B Exchange days, and a daily service would need a paid or partner feed (D-007)." },

@@ -9,6 +9,7 @@ import { type Advice, contrailsUntil, LIFE_H, type Live, routePosition, type Sam
 import { AIRPORTS, FLS, type Point } from "../lib/footprint";
 import { deg, dirName, distBearing, move, R_EARTH } from "../lib/geo";
 import type { NowMap as NowMapT } from "../map/NowMap";
+import { hasWebGL2, NoWebGL } from "../components/NoWebGL";
 import "../styles/map.css";
 
 /** /now — live contrail advice: every airliner over India now, and the flights expected in the
@@ -419,8 +420,9 @@ export function Now() {
         </p>
 
         <div class="map-wrap now-map">
-          {(!NowMap || !ol) && <div class="map-loading mono-s">{T("Loading map…")}</div>}
-          {NowMap && ol && (
+          {!hasWebGL2() && <NoWebGL what="The map" />}
+          {hasWebGL2() && (!NowMap || !ol) && <div class="map-loading mono-s">{T("Loading map…")}</div>}
+          {NowMap && ol && hasWebGL2() && (
             <NowMap
               manifest={ol.manifest}
               risk={risk}
@@ -434,7 +436,7 @@ export function Now() {
               label={T("Map of airliners over India and the air where their contrails would last")}
             />
           )}
-          {ol && !sample && <div class="map-loading mono-s">{T("Reading today's forecast…")}</div>}
+          {hasWebGL2() && ol && !sample && <div class="map-loading mono-s">{T("Reading today's forecast…")}</div>}
           <div class="legend now-legend">
             <div class="legend-row">
               <span class="sw ramp" />

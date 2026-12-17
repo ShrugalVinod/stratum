@@ -95,6 +95,8 @@ export function createSky(el: HTMLElement, geo: { countries: GeoJSON.FeatureColl
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.55;
   renderer.outputColorSpace = T.SRGBColorSpace;
+  renderer.domElement.setAttribute("role", "img");
+  renderer.domElement.setAttribute("aria-label", "3D view of one real day of flights over India, with lasting contrails drawn behind the planes");
   el.appendChild(renderer.domElement);
 
   const scene = new T.Scene();
