@@ -222,7 +222,7 @@ export function Results() {
                 <p class="rv j-prose">
                   The weather data gives humidity only at certain heights, so we have to read between them. A contrail researcher told us this choice matters.
                   It does: with other accepted methods the ratio falls to between 3.0 and 5.4. Physics still predicts clearly more contrails than the
-                  satellite matches, so H1 stays unsupported, but “six times” is the top of a range, not a fixed number.
+                  satellite matches, so H1 stays unsupported, but “six times” is not a fixed number (with our newer detector's labels, in §4, it is higher).
                 </p>
                 <div class="table-wrap rv rv-fade">
                   <table class="src-table res-table">
