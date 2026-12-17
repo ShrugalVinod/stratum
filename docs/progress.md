@@ -2,6 +2,21 @@
 
 Newest first. What was done, what's next, blockers.
 
+## 2026-12-17 — Humidity interpolation check: H1's size depends on it
+
+A contrail researcher advised checking how specific humidity is read between ERA5 levels. Descriptive; the logged H1
+(6.44 [4.92, 12.1], not supported) is unchanged.
+
+- `stratum/evaluate/humidity_check.py` (+ tests, checked against pycontrails' own `log-q-log-p` and `cubic-spline`),
+  CLI `stratum humidity-check`, Colab `13a_humidity_check` (exact version on Drive data; **not run yet**).
+- `scripts/humidity_check_public.py`: the same check from release v1.0.0 and public ERA5, run locally on all 12 days
+  (`reports/humidity_check/public_release.json`; 309,771 labelled segments, 1,460 positives). Ratio: pre-registered
+  linear in ln p **6.0** [4.7, 10.7] (6.58 with exact positions), linear in p **5.4** [4.4, 9.3], cubic spline **3.6**
+  [2.8, 5.1], ln q–ln p **3.0** [2.0, 3.9]. The whole interval stays above 1 for every method.
+- Wording changed from "about six times" to "about three to six times" where it is a headline; /results §3 has the table.
+- **Model levels:** one hour fetched in ~40 s per time step on a laptop, so ~3–4 h for 12 days; in a one-hour sample (1 Feb
+  2026, 19 UTC) model levels flagged 127 segments vs 178 (our rule) and 112–129 (the two finer methods). Full run: after 7 Jan.
+
 ## 2026-12-17 — Example flights page, quick menu, no-WebGL fallback
 
 - **/examples** (open item 26): THA901 (1 Feb 2026, FL410; physics stretch 19:27–20:34 UTC; detector v3 matched a line in

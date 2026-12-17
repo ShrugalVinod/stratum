@@ -9,7 +9,7 @@
 //    in our CoCiP runs over India (B1, raw ERA5, 12 days, 3,284 flight pieces; 25th / 50th / 75th
 //    percentile), converted to CO₂e like the decision layer (stratum/decide/climate_metric.py):
 //    CO₂e = EF × efficacy 0.42 / (AGWP_CO₂(H) × A_earth × s_yr), IPCC AR5.
-// It is a physics-only estimate; the page says so, and that physics flags about six times more
+// It is a physics-only estimate; the page says so, and that physics flags about three to six times more
 // lasting contrails than the satellite sees (H1).
 
 import { distBearing, move } from "./geo";

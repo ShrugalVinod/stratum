@@ -152,8 +152,8 @@ export function HomeFilm({ skipTo }: { skipTo: string }) {
     },
     {
       k: `H1 · 12 flight days · ${h1 ? nf(h1.segments) : "334,211"} segments`,
-      t: `Physics predicted ${R}× more lasting contrails than the satellite saw.`,
-      b: "We expected the opposite, and we report it as found. Most predicted contrails are too thin for Meteosat to see; so STRATUM learns from the satellite where the physics goes wrong.",
+      t: `Physics predicted ${R}× more lasting contrails than the satellite matched.`,
+      b: "We expected the opposite, and we report it as found. With other ways of reading humidity it is about 3 to 5 times. Many may be too thin for Meteosat to see, so forecasts here need checking.",
     },
     {
       k: "The decision",

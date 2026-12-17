@@ -113,7 +113,7 @@ export function Airlines() {
             <div>
               <p class="label">{T("What we found over India")}</p>
               <p>
-                {T("Raw physics flagged about six times more lasting contrails over India than the satellite matched on our 12 days (our test H1), and the humidity it relies on is poorly measured at cruise height here. Estimates for India's skies need checking against India's skies.")}{" "}
+                {T("Raw physics flagged about three to six times more lasting contrails over India than the satellite matched on our 12 days (our test H1 and a follow-up check), and the humidity it relies on is poorly measured at cruise height here. Estimates for India's skies need checking against India's skies.")}{" "}
                 <a href="/results#h1">H1 →</a>
               </p>
             </div>

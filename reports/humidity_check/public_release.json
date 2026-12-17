@@ -1,0 +1,82 @@
+{
+ "kind": "descriptive; the logged H1 result is unchanged",
+ "labelled_segments": 309771,
+ "reference": "linear-lnp",
+ "methods": {
+  "linear-lnp": {
+   "predicted_B1": 8765,
+   "observed_y1": 1460,
+   "ratio": {
+    "value": 6.0034246575342465,
+    "lo": 4.737839261519067,
+    "hi": 10.735929877047468
+   },
+   "flagged_only_here": 0,
+   "flagged_only_by_reference": 0,
+   "rhi_minus_reference": {
+    "median": 0.0,
+    "p05": 0.0,
+    "p95": 0.0
+   },
+   "hits": 273
+  },
+  "linear-p": {
+   "predicted_B1": 7904,
+   "observed_y1": 1460,
+   "ratio": {
+    "value": 5.413698630136986,
+    "lo": 4.361870347807391,
+    "hi": 9.323411688950191
+   },
+   "flagged_only_here": 0,
+   "flagged_only_by_reference": 861,
+   "rhi_minus_reference": {
+    "median": -0.0017413622016755892,
+    "p05": -0.00947054360144406,
+    "p95": -2.6317897443561833e-06
+   },
+   "hits": 243
+  },
+  "log-q-log-p": {
+   "predicted_B1": 4356,
+   "observed_y1": 1460,
+   "ratio": {
+    "value": 2.9835616438356163,
+    "lo": 2.012908146667906,
+    "hi": 3.929096425697134
+   },
+   "flagged_only_here": 0,
+   "flagged_only_by_reference": 4409,
+   "rhi_minus_reference": {
+    "median": -0.007746272150801703,
+    "p05": -0.07247667904852034,
+    "p95": -0.0002601876742649861
+   },
+   "hits": 178
+  },
+  "cubic-spline": {
+   "predicted_B1": 5208,
+   "observed_y1": 1460,
+   "ratio": {
+    "value": 3.5671232876712327,
+    "lo": 2.751779197080292,
+    "hi": 5.1414488428339995
+   },
+   "flagged_only_here": 0,
+   "flagged_only_by_reference": 3557,
+   "rhi_minus_reference": {
+    "median": -0.008497340121308705,
+    "p05": -0.045780491887257246,
+    "p95": -1.1874754997143189e-05
+   },
+   "hits": 182
+  }
+ },
+ "input": "public release v1.0.0 (commercial flights; positions rounded to 0.25 deg, time to the hour, engine efficiency 0.35) + ERA5 pressure levels (ARCO)",
+ "logged_on_the_same_rows": {
+  "predicted_B1": 9607,
+  "observed_y1": 1460,
+  "ratio": 6.58
+ },
+ "made": "scripts/humidity_check_public.py, 17 Dec 2026"
+}

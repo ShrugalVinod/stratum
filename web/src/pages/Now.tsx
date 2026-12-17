@@ -413,7 +413,7 @@ export function Now() {
 
         <p class="small muted now-caveat">
           {T("Low estimate here = the 25th percentile, a lighter rule than the 5th percentile our study calls cautious.")}{" "}
-          {T("Physics only. Our test H1 found this physics predicts about six times more lasting contrails over India than Meteosat-9 sees, so read these counts as an upper estimate.")}{" "}
+          {T("Physics only. Our test H1 found this physics predicts about three to six times more lasting contrails over India than Meteosat-9 matches, so read these counts as an upper estimate.")}{" "}
           <a href="/results#h1">H1 →</a>
           {live && !live.fb ? ` Aircraft positions: ${live.age == null ? "just now" : live.age <= 1 ? "under 2 minutes old" : `${live.age} minutes old`} (snapshot loaded ${new Date(live.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST).` : ""}
           {ol?.info.run ? ` Forecast run ${ol.info.run.slice(0, 10)}, ${ol.info.run.slice(11, 13)}:00 UTC.` : ""}
@@ -563,7 +563,7 @@ export function Now() {
           <p class="label">{T("How this works, and its limits")}</p>
           <p>
             {T(
-              "Weather: today's ECMWF open-data forecast, physics only (Schmidt–Appleman with ice supersaturation, hour by hour, every 2,000 ft); our learned correction is not applied, because the open forecast lacks the cloud fields it needs, and this physics flags about six times more lasting contrails over India than the satellite sees (H1). Odd flight levels are judged between the forecast's levels.",
+              "Weather: today's ECMWF open-data forecast, physics only (Schmidt–Appleman with ice supersaturation, hour by hour, every 2,000 ft); our learned correction is not applied, because the open forecast lacks the cloud fields it needs, and this physics flags about three to six times more lasting contrails over India than the satellite matches (H1). Odd flight levels are judged between the forecast's levels.",
             )}
           </p>
           <p>

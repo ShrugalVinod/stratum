@@ -185,7 +185,7 @@ export function Home() {
               <span class="j-k">
                 <b class="mono">H1</b> <span class="j-verdict">· not supported</span>
               </span>
-              <p>We expected the physics to miss contrails over India. It predicts about 6 times more lasting contrails than the satellite sees, mostly because thin ones are invisible from space.</p>
+              <p>We expected the physics to miss contrails over India. It predicted 6.4 times more lasting contrails than the satellite matched (about 3 times with the most cautious reading of humidity). Many may be too thin to see from space.</p>
             </article>
             <article class="j-card j-yes" style={{ "--i": 1 }}>
               <span class="j-k">

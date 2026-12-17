@@ -4,7 +4,7 @@ import { PageHead } from "../components/PageHead";
 import type { Results as ResultsT } from "../data/contract";
 import { loadManifest, loadResults, loadWeightedSummary } from "../data/load";
 import { T } from "../i18n";
-import { crosswalk, detectorCheck as DC, fairBaselines, hypotheses as HYP, literature as LIT, secondAnalysis as SA } from "../content/site";
+import { crosswalk, detectorCheck as DC, fairBaselines, humidityCheck, hypotheses as HYP, literature as LIT, secondAnalysis as SA } from "../content/site";
 
 type Est = { value?: number; lo?: number; hi?: number } | null | undefined;
 type Curve = { distance_share: number[]; ef_share: number[] } | null | undefined;
@@ -216,6 +216,39 @@ export function Results() {
                     </tbody>
                   </table>
                 </div>
+                <h3 class="display d-s rv hum-h" id="humidity">
+                  The biggest lever: how humidity is read
+                </h3>
+                <p class="rv j-prose">
+                  The weather data gives humidity only at certain heights, so we have to read between them. A contrail researcher told us this choice matters.
+                  It does: with other accepted methods the ratio falls to between 3.0 and 5.4. Physics still predicts clearly more contrails than the
+                  satellite matches, so H1 stays unsupported, but “six times” is the top of a range, not a fixed number.
+                </p>
+                <div class="table-wrap rv rv-fade">
+                  <table class="src-table res-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">How humidity is read between levels</th>
+                        <th scope="col">Predicted</th>
+                        <th scope="col">Ratio [95 % CI]</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {humidityCheck.map(([name, n, v]) => (
+                        <tr>
+                          <th scope="row">{name}</th>
+                          <td class="mono">{n}</td>
+                          <td class="mono">{v}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p class="small muted rv">
+                  A descriptive check run on 17 Dec 2026, after the logged test, which it does not change. It uses our public data (1,460 matched
+                  segments), whose positions are rounded to 0.25°, so it is approximate: our own rule gives 6.0 here and 6.58 with exact positions. Code:
+                  scripts/humidity_check_public.py.
+                </p>
               </section>
             )}
 

@@ -468,7 +468,7 @@ function Result({ r, shapes, onCopy, copied, fly }: { r: Done; shapes: { india: 
       <p class="small muted fp-note">
         {<>
             How sure is this? It is a physics-only forecast (ECMWF open data through the same Schmidt–Appleman and ice-supersaturation test as our B1
-            baseline), and our own test H1 found that physics flags about six times more lasting contrails than the satellite sees, mostly thin ones. The
+            baseline), and our own test H1 found that physics flags about three to six times more lasting contrails than the satellite matches; many may be too thin to see. The
             warming range is the middle half of the warming contrails in our CoCiP runs over India ({(co2eKg(EF_PER_MIN_J.p25) | 0).toLocaleString()}–
             {(co2eKg(EF_PER_MIN_J.p75) | 0).toLocaleString()} kg CO₂e per minute, 100-year horizon; over 20 years it is about 3.7 times larger). By day a
             contrail can also cool by reflecting sunlight; at night it only warms. Fuel: OpenAP at 80 % of maximum take-off weight. Air traffic control and

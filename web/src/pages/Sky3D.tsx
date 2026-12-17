@@ -469,7 +469,7 @@ export function Sky3D() {
       [43000, () => {
         stopRide();
         setSpeed("tour");
-        setCaption(T("Physics alone flags about six times more lasting contrails than the satellite sees. STRATUM checks the forecast against the satellite every day."));
+        setCaption(T("Physics alone flags three to six times more lasting contrails than the satellite matches. STRATUM checks the forecast against the satellite every day."));
       }],
       [52000, () => {
         setView("listened");
@@ -728,7 +728,7 @@ export function Sky3D() {
                 <p class="label">{T("What the satellite saw")}</p>
                 <b class="display">{seenSoFar}</b>
                 <span>{`contrails matched in Meteosat-9 images so far today, of ${seenRef.current.length}`}</span>
-                <span class="mono-s">{T("Over our 12 days, physics flags about 6× more lasting contrails than the satellite sees (H1): most are too thin to detect.")}</span>
+                <span class="mono-s">{T("Over our 12 days, physics flags 3–6× more lasting contrails than the satellite matches (H1): many may be too thin to detect.")}</span>
               </div>
             )}
             {listened && (

@@ -57,7 +57,7 @@ export const supervisorRole =
 export const whatsNew: [string, string][] = [
   [
     "A satellite check of contrail forecasts over India",
-    "We have not found a published study that checks contrail forecasts over Indian airspace against satellite observations. STRATUM does it for 12 days of real traffic, and the answer surprised us: the standard physics predicts about six times more lasting contrails than Meteosat-9 sees (test H1).",
+    "We have not found a published study that checks contrail forecasts over Indian airspace against satellite observations. STRATUM does it for 12 days of real traffic, and the answer surprised us: the standard physics predicted 6.4 times more lasting contrails than Meteosat-9 matched in our locked test (H1), and still about three times more when the humidity data is read in the most cautious way we tried.",
   ],
   [
     "A model trained on Indian skies",
@@ -155,7 +155,7 @@ export const tools: Tool[] = [
     where: "Flights to and from the European Economic Area (from 2027)",
     satIndia: "No",
     open: "Public rules",
-    vs: "STRATUM does not replace the airline's approved method. It shows how far the same physics can be trusted over India: raw physics flagged about six times more lasting contrails than Meteosat-9 matched on our 12 days.",
+    vs: "STRATUM does not replace the airline's approved method. It shows how far the same physics can be trusted over India: raw physics flagged about three to six times more lasting contrails than Meteosat-9 matched on our 12 days, depending on how the humidity data is read.",
     src: "European Commission",
     href: "https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-aviation_en",
   },
@@ -233,6 +233,7 @@ export const cantDo: string[] = [
   "No real flight has been changed. Everything is computational.",
   "Air traffic control is not modelled, so every alert is a suggestion for a person to decide on.",
   "The research rests on 12 flight days; the uncertainty ranges per season are wide.",
+  "The size of our main result depends on how humidity is read between weather-model levels: 6.4 times in the locked test, about 3 to 5 times with other accepted methods.",
   "The monsoon cannot be tested yet: cloud hides contrails from the satellite.",
   "Our model ranks risky flights better than physics rules, but its probabilities are no better than a constant guess, and a simple humidity-only model ranks about as well.",
   "No airline uses STRATUM yet.",

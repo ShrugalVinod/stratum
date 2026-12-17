@@ -59,7 +59,7 @@ export const facts = [
   "31 days × 8 flight levels × 24 hours of contrail conditions",
   "Meteosat-9 checks every 15 minutes",
   "Analysis plan locked 13 Oct 2026",
-  "H1 not supported: physics predicts ~6× more persistent contrails than the satellite sees",
+  "H1 not supported: physics predicts 3–6× more persistent contrails than the satellite matches",
   "In our model runs, 0.48 % of the distance flown carried 80 % of contrail warming over India (raw physics)",
 ];
 
@@ -147,7 +147,7 @@ export const hypotheses: { id: string; plain: string; test: string; result?: { v
     result: {
       verdict: "Not supported",
       date: "18 Oct 2026",
-      body: "Ratio 6.44 (95 % CI 4.92–12.12): physics predicts about 6× more persistent contrails than Meteosat-9 sees, the opposite of the hypothesis. Many are likely too thin or narrow to detect: a model-based allowance for that gives 1.05 (0.81–1.91), but it rests on assumptions (with detector v3 it is 1.48), so we do not claim physics and satellite agree. 12 flight days, mostly winter and spring.",
+      body: "Ratio 6.44 (95 % CI 4.92–12.12): physics predicts about 6× more persistent contrails than Meteosat-9 sees, the opposite of the hypothesis. Many are likely too thin or narrow to detect: a model-based allowance for that gives 1.05 (0.81–1.91), but it rests on assumptions (with detector v3 it is 1.48), so we do not claim physics and satellite agree. Read another way, the same humidity data gives about 3 to 5 (§3). 12 flight days, mostly winter and spring.",
     },
   },
   {
@@ -251,7 +251,7 @@ export const didntWork: string[] = [
   "Our pre-registered contrail detector is weak: on expert-labelled scenes it finds about a quarter of the contrails, and over India only about 1 in 20 of its lines is a contrail. Learned detectors added afterwards (D-005) do about twice as well on the same expert scenes (F1 0.49 vs 0.22; the best finds 82.5 % of the pixels all three experts marked, and 39 % of their contrails as whole objects); the logged results still use the original one.",
   "We could not label India's satellite scenes ourselves; AI drafted the lines and we reviewed them, which we disclose.",
   "About a third of the satellite matches would happen by chance, even with two images required.",
-  "H1 went the other way: physics over-predicts the contrails the satellite sees about six times, mostly because thin contrails are invisible.",
+  "H1 went the other way: physics predicts about three to six times more contrails than the satellite matches, probably because many are too thin to see. The exact number depends on how humidity is read.",
   "Calibrating the model (isotonic regression) did not improve it on validation days.",
   "The model's probabilities are no better than a constant guess of the average contrail rate; it is only clearly better than physics rules at ranking which flights are likely to make a visible contrail, and a simple humidity-only model ranks about as well.",
   "Feeding the correction back into the physics as one humidity factor per latitude band hit its limit everywhere and dried the air so much that almost no contrails formed.",
@@ -262,6 +262,7 @@ export const didntWork: string[] = [
 
 // Dated lab diary (source: docs/progress.md). Newest first.
 export const progress = [
+  { date: "2026-12-17", phase: 8, title: "How much does humidity reading matter? A lot", body: "A contrail researcher told us that reading humidity between weather-model levels matters. We repeated H1 with three other methods, from our public data: the ratio falls from about 6 to between 3.0 and 5.4. Physics still predicts clearly more contrails than the satellite matches, so H1 stays unsupported, but “six times” is the top of a range. The logged result is unchanged; the table is on Results, §3." },
   { date: "2026-12-17", phase: 8, title: "Two real flights, side by side", body: "A new page follows two flights from our public data: THA901, whose predicted contrail the satellite could check in four images, and UAE353, flown over monsoon cloud, which stays “unknown”. Home now has a quick menu, and the map, the live advice and the 3D sky explain themselves on devices that cannot draw 3D graphics." },
   { date: "2026-12-09", phase: 8, title: "Corrections after an independent review", body: "An independent review of our submission, and our own re-check of the public data release, found claims that said more than our evidence shows. We fixed them across the site and the brief: the efficiency-adjusted H1 ratio (1.05) is now described as an assumption-dependent check, not proof that physics and satellite agree; the detector's 82.5 % is a share of pixels, not of contrails; the 241 map contrails are detector matches, about 14 % of which may be chance; H2 is shown next to a constant guess (−0.19) and a calibrated physics flag (about zero); the EU rule is described as non-CO₂ reporting for flights to and from the European Economic Area from 2027; the fuel cost per tonne is labelled as coming from the descriptive second analysis (D-006); and the competitor list now includes the 2026 American Airlines randomised trial and Google's trial with Cathay Pacific. A new table shows the full-run and public-release counts side by side. The logged results themselves are unchanged." },
   { date: "2026-11-13", phase: 8, title: "For the judges: story, plans and plain words", body: "New pages: What's new (with a comparison against tools that already exist and what can be protected), What's next (a dated roadmap, why we use Meteosat-9, and what STRATUM can't do yet), a Business plan (customers, price, costs, funding), a Glossary and References. Home now starts with a path for judges and the four results in one sentence each; the Team page tells our story." },
@@ -419,4 +420,12 @@ export const fairBaselines: { season: string; positives: number; vsB3: string; v
   { season: "Monsoon", positives: 1, vsB3: "1.00", vsCalB3: "−0.16", vsRate: "−0.74", aucStratum: "0.82", aucHumidity: "0.78" },
   { season: "Post-monsoon", positives: 206, vsB3: "0.84", vsCalB3: "0.003", vsRate: "0.004", aucStratum: "0.65", aucHumidity: "0.77" },
   { season: "Winter", positives: 1062, vsB3: "0.83", vsCalB3: "0.007", vsRate: "0.011", aucStratum: "0.80", aucHumidity: "0.81" },
+];
+
+/** H1 with four ways of reading ERA5 humidity between levels (reports/humidity_check/public_release.json) */
+export const humidityCheck: [string, string, string][] = [
+  ["Our locked rule (linear in log-pressure)", "8,765", "6.0 [4.7, 10.7]"],
+  ["Linear in pressure (pycontrails default)", "7,904", "5.4 [4.4, 9.3]"],
+  ["Cubic spline (pycontrails option)", "5,208", "3.6 [2.8, 5.1]"],
+  ["Logarithm of humidity (pycontrails option)", "4,356", "3.0 [2.0, 3.9]"],
 ];
