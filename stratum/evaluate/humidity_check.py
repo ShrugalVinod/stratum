@@ -136,7 +136,12 @@ def model_level_sample(
 ) -> dict[str, Any]:
     """B1 and RHi from ERA5 model levels for ``hours`` hours from ``start`` against ``seg``'s stored
     pressure-level values, and the time one hour of data took to fetch."""
+    import fsspec  # type: ignore[import-untyped]
     from pycontrails.datalib.ecmwf import ERA5ARCO
+
+    # the bucket is public: without this, gcsfs first searches for a Google sign-in and can hang
+    for protocol in ("gs", "gcs"):
+        fsspec.config.conf.setdefault(protocol, {})["token"] = "anon"
 
     end = start + pd.Timedelta(hours=hours)
     s = seg[(seg["time_mid"] >= start) & (seg["time_mid"] <= end)].reset_index(drop=True)
