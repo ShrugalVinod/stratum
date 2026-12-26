@@ -1,16 +1,31 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "totals": {
-  "days": 60,
-  "contrails_seen": 4370,
-  "contrails_in_forecast_air": 2545,
-  "hit_rate": 0.5824,
-  "chance": 0.2323,
-  "lift": 2.507,
-  "notices_checked": 528,
-  "notices_confirmed": 220
+  "days": 61,
+  "contrails_seen": 4559,
+  "contrails_in_forecast_air": 2614,
+  "hit_rate": 0.5734,
+  "chance": 0.2293,
+  "lift": 2.501,
+  "notices_checked": 540,
+  "notices_confirmed": 231
  },
  "days": [
+  {
+   "date": "2026-12-25",
+   "contrails_seen": 189,
+   "contrails_in_forecast_air": 69,
+   "hit_rate": 0.3651,
+   "chance": 0.1598,
+   "lift": 2.285,
+   "notices": 20,
+   "notices_checked": 12,
+   "notices_confirmed": 11,
+   "checkable_share": 0.7926,
+   "forecast_run": "2026-12-25T00:00Z",
+   "forecast_issued": "2026-12-25T16:42Z",
+   "detector": "learned v3 (D-005)"
+  },
   {
    "date": "2026-12-24",
    "contrails_seen": 250,
