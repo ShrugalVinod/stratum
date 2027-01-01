@@ -2,22 +2,22 @@
  "made": "scripts/report_day_ahead.py (descriptive)",
  "note": "chance_grid = share of the whole study grid in tolerance-grown forecast air at each line's hour (an approximation; the report card's own chance uses the checkable sky)",
  "same_day": {
-  "days": 66,
-  "lines": 4902,
-  "hits": 2869,
-  "hit_rate": 0.5852713178294574,
-  "chance_grid": 0.37349224300420475,
-  "lift_grid": 1.567024024707438
+  "days": 67,
+  "lines": 5040,
+  "hits": 2956,
+  "hit_rate": 0.5865079365079365,
+  "chance_grid": 0.3733665354847173,
+  "lift_grid": 1.5708636976436887
  },
  "day_ahead": {
-  "days": 60,
-  "lines": 4625,
-  "hits": 2309,
-  "hit_rate": 0.49924324324324326,
-  "chance_grid": 0.36511765557292836,
-  "lift_grid": 1.3673489507371268
+  "days": 61,
+  "lines": 4763,
+  "hits": 2390,
+  "hit_rate": 0.5017845895444047,
+  "chance_grid": 0.3670333059759892,
+  "lift_grid": 1.3671363916418822
  },
- "days_with_both": 60,
+ "days_with_both": 61,
  "rows": [
   {
    "date": "2026-10-25",
@@ -852,17 +852,30 @@
    "ahead_issued": "2026-12-29T17:25Z",
    "ahead_hits": 13,
    "ahead_chance_grid": 0.4062534435261708
+  },
+  {
+   "date": "2026-12-31",
+   "lines": 138,
+   "same_day_run": "2026-12-31T00:00Z",
+   "same_day_hits_logged": 87,
+   "same_day_issued": "2026-12-31T17:21Z",
+   "same_day_hits": 87,
+   "same_day_chance_grid": 0.36890118577075104,
+   "ahead_run": "2026-12-30T00:00Z",
+   "ahead_issued": "2026-12-30T17:08Z",
+   "ahead_hits": 81,
+   "ahead_chance_grid": 0.43123535752784764
   }
  ],
  "exact": {
-  "days": 18,
-  "contrails_seen": 2019,
-  "contrails_in_forecast_air": 1152,
-  "hit_rate": 0.5706,
-  "chance": 0.2621,
-  "lift": 2.177,
-  "notices_checked": 193,
-  "notices_confirmed": 127,
+  "days": 19,
+  "contrails_seen": 2157,
+  "contrails_in_forecast_air": 1233,
+  "hit_rate": 0.5716,
+  "chance": 0.2669,
+  "lift": 2.142,
+  "notices_checked": 212,
+  "notices_confirmed": 138,
   "since": "2026-12-08"
  }
 }
